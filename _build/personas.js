@@ -110,7 +110,7 @@ const STEP_PERSONAS = {
   1: [{ id: 'patient', label: '📱 Divya (Caregiver)' }, { id: 'admin', label: '🖥️ Front Desk Admin' }],
   2: [{ id: 'patient', label: '📱 Divya (Caregiver)' }, { id: 'admin', label: '🖥️ Scheduling Admin' }],
   3: [{ id: 'patient', label: '📱 Divya (Caregiver)' }, { id: 'admin', label: '🖥️ Gate Concierge Desk' }],
-  4: [{ id: 'patient', label: '📱 Divya (Phone & Map)' }, { id: 'kiosk', label: '🗺️ Lobby Kiosk & Map' }, { id: 'admin', label: '🖥️ Gate & Queue Admin' }, { id: 'nurse', label: '🩺 Triage Nurse' }],
+  4: [{ id: 'patient', label: '📱 Divya (Phone & Map)' }, { id: 'kiosk', label: '🗺️ Lobby Kiosk & Map' }, { id: 'admin', label: '🖥️ Gate & Queue Admin' }, { id: 'nurse', label: '🩺 Triage Nurse' }, { id: 'queue', label: '📋 Queue Manager' }],
   5: [{ id: 'doctor', label: '👨‍⚕️ Dr. Arvind (Doctor)' }, { id: 'patient', label: '📱 Divya (In Cabin)' }],
   6: [{ id: 'doctor', label: '👩‍⚕️ Nurse & Dr. Arvind' }, { id: 'pharmacy', label: '💊 Pharmacy & Lab Desk' }],
   7: [{ id: 'lab', label: '🧪 Lab Tech & Doctor' }, { id: 'patient', label: '📱 Divya (At Home)' }],
@@ -235,7 +235,18 @@ function renderPersonaDemo() {
   // STEP 4: 3 Personas (Patient at Gate | Gate & Queue Admin | Triage Nurse)
   if (S.step === 4) {
     if (p === 'patient') {
-      const ev = WAIT_EVTS[S.waitEvt || 0];
+      const qDone = S.queueDoneCount || 0;
+      const qAl = S.queueAlert || 'normal';
+      const customEv = (qDone >= 3)
+        ? { t: 'Live', title: "It's Raghavan's turn — Cabin 04", body: 'Previous consultation finished. Please proceed to Dr. Arvind Menon.', p50: 0, p80: 0, badge: 'Go in now', cls: 'b', why: 'Queue Manager marked previous consultation complete.' }
+        : (qAl === 'doc_late')
+        ? { t: 'Live', title: 'Delay notice: Doctor arriving shortly', body: `Dr. Arvind is delayed by ~15 min (ward round). Typical wait ${18 - qDone * 4} min (at most ${24 - qDone * 4} min).`, p50: Math.max(4, 18 - qDone * 4), p80: Math.max(8, 24 - qDone * 4), badge: '▲ +15m delay', cls: 'r', why: 'Queue Manager broadcast: Doctor delayed on ward round.' }
+        : (qAl === 'emergency')
+        ? { t: 'Live', title: 'Urgent emergency case prioritized', body: `Staff moved an emergency patient ahead. Thank you for your patience. Typical wait ${15 - qDone * 3} min (at most ${20 - qDone * 3} min).`, p50: Math.max(4, 15 - qDone * 3), p80: Math.max(8, 20 - qDone * 3), badge: '▲ Emergency +10m', cls: 'a', why: 'Human override: Queue Manager prioritized an emergency case.' }
+        : (qAl === 'fast' || qDone > 0)
+        ? { t: 'Live', title: `Queue moving — ${3 - qDone} patient(s) ahead`, body: `Typical wait about ${Math.max(2, (3 - qDone) * 3)} min (at most ${Math.max(4, (3 - qDone) * 5)} min).`, p50: Math.max(2, (3 - qDone) * 3), p80: Math.max(4, (3 - qDone) * 5), badge: '▼ Moving faster', cls: 'g', why: `Queue Manager completed ${qDone} consultation(s).` }
+        : null;
+      const ev = customEv || WAIT_EVTS[S.waitEvt || 0];
       const maxW = 25;
       const waitWidget = S.qrScanned ? `
         <div class="wbox">
@@ -387,6 +398,61 @@ function renderPersonaDemo() {
       if ($('#toStep5')) $('#toStep5').onclick = () => { S.step = 5; render(); };
       return;
     }
+    if (p === 'queue') {
+      const qDone = S.queueDoneCount || 0;
+      const qAl = S.queueAlert || 'normal';
+      const rows = [
+        { tok: '#A-11', name: 'Mr. Sundaram (64M)', lane: 'Standard' },
+        { tok: '#A-12', name: 'Mrs. Kavitha (49F)', lane: 'Standard' },
+        { tok: '#A-13', name: 'Mr. Prakash (53M)', lane: 'Walk-in' },
+        { tok: '#A-14', name: 'Raghavan S. (72M)', lane: 'Senior Priority', star: true }
+      ];
+      const alertBanner = {
+        normal: ['ok', 'On Schedule', 'Cabin 04 is running normally. Patients see live wait ranges on their phones.'],
+        doc_late: ['danger', 'Doctor Delayed (+15m)', 'Broadcast sent to all waiting patients: Dr. Arvind is finishing an urgent ward round (+15 min).'],
+        emergency: ['note', 'Emergency Priority (+10m)', 'Urgent case inserted ahead. Waiting families notified transparently so nobody feels ignored.'],
+        fast: ['ok', 'Running Fast (−5m)', 'Consultations finishing ahead of schedule — updated shorter wait times pushed to Divya\'s phone.']
+      }[qAl];
+      desk('Queue Manager • Live Delay, Emergency & Consult Control', 'Cabin 04 (Dr. Arvind Menon) • Syncs live to Patient Phones & Lobby Kiosk', `
+        <div class="card">
+          <h4>1. Broadcast Queue Status to Waiting Patients <span class="pill ${qAl === 'doc_late' ? 'r' : qAl === 'emergency' ? 'a' : 'g'}">${alertBanner[1]}</span></h4>
+          <div class="chips" style="margin-top:8px">
+            <button class="chip ${qAl === 'normal' ? 'sel' : ''}" data-qal="normal">✅ On Schedule</button>
+            <button class="chip ${qAl === 'doc_late' ? 'sel' : ''}" data-qal="doc_late">🕐 Doctor Delayed (+15m)</button>
+            <button class="chip ${qAl === 'emergency' ? 'sel' : ''}" data-qal="emergency">🚑 Emergency Case (+10m)</button>
+            <button class="chip ${qAl === 'fast' ? 'sel' : ''}" data-qal="fast">⚡ Running Fast (−5m)</button>
+          </div>
+          <div class="${alertBanner[0]}" style="margin-top:10px">${alertBanner[2]}</div>
+        </div>
+
+        <div class="card ${qDone >= 3 ? 'green' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <h4 style="margin:0">2. Complete Consultation &amp; Call Next Patient</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn sm ok-btn" id="qNextBtn" ${qDone >= 3 ? 'disabled' : ''}>${qDone >= 3 ? '✓ Raghavan Called to Cabin 04' : '✓ Mark Current Consult Done & Call Next'}</button>
+              ${qDone > 0 || qAl !== 'normal' ? `<button class="btn ghost sm" id="qResetBtn">↺ Reset Queue</button>` : ''}
+            </div>
+          </div>
+          <table style="margin-top:10px">
+            <tr><th>Token</th><th>Patient</th><th>Lane</th><th>Live Status</th></tr>
+            ${rows.map((r, i) => {
+              const stLabel = i < qDone ? ['Completed ✓', 's'] : i === qDone ? ['In Cabin 04 (Now)', 'g'] : i === qDone + 1 ? ['Up Next (Alerted)', 't'] : ['Waiting', 'a'];
+              return `<tr style="${r.star ? 'background:var(--teal-l)' : ''}"><td><b>${r.tok}</b></td><td><b>${r.name}</b></td><td>${r.lane}</td><td><span class="pill ${stLabel[1]}">${stLabel[0]}</span></td></tr>`;
+            }).join('')}
+          </table>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <button class="btn ghost sm" data-persona="patient">View Live Update on Divya's Phone →</button>
+          <button class="btn sm" id="qToStep5">Enter Doctor Cabin (Step 5) →</button>
+        </div>`);
+      document.querySelectorAll('[data-qal]').forEach(b => b.onclick = () => { S.qrScanned = true; S.queueAlert = b.dataset.qal; render(); });
+      if ($('#qNextBtn')) $('#qNextBtn').onclick = () => { S.qrScanned = true; S.queueDoneCount = Math.min(3, (S.queueDoneCount || 0) + 1); render(); };
+      if ($('#qResetBtn')) $('#qResetBtn').onclick = () => { S.queueDoneCount = 0; S.queueAlert = 'normal'; render(); };
+      if ($('#qToStep5')) $('#qToStep5').onclick = () => { S.step = 5; render(); };
+      return;
+    }
+
   }
 
   // STEP 5: Patient view inside cabin
