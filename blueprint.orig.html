@@ -587,6 +587,8 @@ function createInitialState() {
     wheelchair: true,
     // Step 2: Doctor & Slot
     slot: '10:15 AM',
+    rosterFull: false,
+    fullChoice: null,
     // Step 4: Arrive
     qrScanned: false,
     triageLogged: false,
@@ -835,24 +837,44 @@ function step2Slot() {
     { t: '10:35 AM', wait: '5m', ns: '8%' },
     { t: '11:00 AM', wait: '9m', ns: '12%' }
   ];
-  phone('Doctor & Priority Slot', 'K-Means Cluster 3 Routing', `
-    <div class="card">
-      <h4>General Medicine OPD <span class="pill g">96% match</span></h4>
-      <div><b>Dr. Arvind Menon</b> <span class="muted">(Internal Medicine)</span></div>
-      <div style="margin-top:6px"><span class="pill a">Senior, needs extra care</span></div>
-      <div class="muted" style="margin-top:6px">Matched from: ${S.symptoms.join(', ')}</div>
+  const fullHtml = `
+    <div class="danger" style="font-size:.88em">
+      <b>Dr. Arvind Menon: 10/10 slots booked today</b><br>
+      We never auto-switch doctors. Choose how you want to proceed:
     </div>
-    <div class="note">Checked for emergency signs: none found. Raghavan gets a longer <b>15-minute senior slot</b> so he is not rushed.</div>
+    <div class="chips" style="flex-direction:column">
+      <button class="chip ${S.fullChoice === 'alt' ? 'sel' : ''}" data-fc="alt" style="text-align:left"><b>Option A · Same-day alternative:</b> Dr. Kavitha Rao (Internal Medicine) • 11:30 AM</button>
+      <button class="chip ${S.fullChoice === 'wait' ? 'sel' : ''}" data-fc="wait" style="text-align:left"><b>Option B · Keep Dr. Arvind:</b> Tomorrow 10:15 AM + instant cancellation waitlist</button>
+      <button class="chip ${S.fullChoice === 'call' ? 'sel' : ''}" data-fc="call" style="text-align:left"><b>Option C · Call coordinator:</b> Human booking desk / nurse review</button>
+    </div>
+    ${S.fullChoice ? `<div class="ok" style="font-size:.86em">${S.fullChoice === 'alt' ? '✓ Verified profile shown — patient chose Dr. Kavitha Rao (11:30 AM).' : S.fullChoice === 'wait' ? '✓ Added to Dr. Arvind cancellation waitlist; auto-releases if a slot opens.' : '✓ Human booking coordinator notified with intake summary.'}</div>` : ''}`;
+
+  const normalHtml = `
+    <div class="note">Checked for emergency signs: none found (no autonomous diagnosis). Raghavan gets a longer <b>15-minute senior slot</b> so he is not rushed.</div>
     <div><b>Select Priority Slot</b></div>
     <div class="chips">${slots.map(x => `
       <button class="chip ${S.slot === x.t ? 'sel' : ''}" data-slot="${x.t}">
         ${x.t} · ${x.wait} wait · ${x.ns} NS
       </button>`).join('')}
     </div>
-    <div class="ok">A Tamil &amp; Hindi WhatsApp reminder goes out 24 hours before the visit, with easy rescheduling.</div>
-    <button class="btn" id="confSlot">Confirm Slot (${S.slot}) →</button>
+    <div class="ok">24h Tamil &amp; Hindi WhatsApp reminder enabled — cancelled slots auto-release to waitlist.</div>`;
+
+  phone('Doctor & Priority Slot', 'Smart Routing & Transparent Availability', `
+    <div class="card">
+      <h4>General Medicine OPD <span class="pill ${S.rosterFull ? 'r' : 'g'}">${S.rosterFull ? '10/10 Full' : '96% match'}</span></h4>
+      <div><b>Dr. Arvind Menon</b> <span class="muted">(Internal Medicine)</span></div>
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <span class="pill a">Senior, needs extra care</span>
+        <button class="chip ${S.rosterFull ? 'sel' : ''}" id="toggleFullBtn" style="padding:3px 9px;font-size:.76em">${S.rosterFull ? '↺ Back to Open Slots' : 'Test: 10/10 Roster Full'}</button>
+      </div>
+      <div class="muted" style="margin-top:6px">Matched from: ${S.symptoms.join(', ')}</div>
+    </div>
+    ${S.rosterFull ? fullHtml : normalHtml}
+    <button class="btn" id="confSlot">${S.rosterFull ? 'Continue with Choice →' : `Confirm Slot (${S.slot}) →`}</button>
   `);
+  $('#toggleFullBtn').onclick = () => { S.rosterFull = !S.rosterFull; S.fullChoice = null; notifyWorkflowChanged(); render(); };
   document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { S.slot = b.dataset.slot; notifyWorkflowChanged(); render(); });
+  document.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { S.fullChoice = b.dataset.fc; notifyWorkflowChanged(); render(); });
   $('#confSlot').onclick = () => { S.step = 3; notifyWorkflowChanged(); render(); };
 }
 

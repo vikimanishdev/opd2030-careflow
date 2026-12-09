@@ -210,15 +210,15 @@ function getGraph() {
     ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4'), ed('n4', 'n5', 'Yes', true), ed('n4', 'n6', 'No')] };
   }
   if (s === 2) {
-    const after = S.step > 2;
+    const full = !!S.rosterFull;
     return { nodes: [
-      nd('n1', 'rule', '🎯', 'Patient Grouping', 'Groups by age, medicines, history', 0, 1),
-      nd('n2', 'decision', '👴', 'Senior complex case?', 'Cluster 3: 74% seniors, 4+ pills', 1, 1),
-      nd('n3', 'agent', '📅', 'Senior 15-min slot', `Reserved ${S.slot} with Dr. Arvind`, 2, 0),
-      nd('n4', 'rule', '🗓️', 'Standard 8-min slot', 'Not needed for Raghavan', 2, 2, 'dim'),
-      nd('n5', 'agent', '🔔', 'Reminder Service', '24h Tamil & Hindi WhatsApp reminder', 3, 1),
-      nd('n6', 'human', '✅', 'Divya confirms', `Slot ${S.slot}`, 4, 1, 'done')
-    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'Yes'), ed('n2', 'n4', 'No', true), ed('n3', 'n5'), ed('n4', 'n5', '', true), ed('n5', 'n6')] };
+      nd('n1', 'rule', '🎯', 'Patient Grouping', 'K-Means (K=3) flags Senior Complex', 0, 1),
+      nd('n2', 'decision', '📅', 'Doctor slot open?', full ? 'Dr. Arvind 10/10 Full' : 'Verified roster open', 1, 1),
+      nd('n3', 'agent', '✅', 'Senior 15-min slot', `Reserved ${S.slot} with Dr. Arvind`, 2, 0, full ? 'dim' : 'done'),
+      nd('n4', 'human', '🔀', '3 Transparent Choices', 'Peer / Waitlist / Call (never auto-switch)', 2, 2, full ? (S.fullChoice ? 'done' : 'hitl') : 'dim'),
+      nd('n5', 'agent', '🔔', 'Reminder Service', '24h Tamil & Hindi + auto-release cancels', 3, 1),
+      nd('n6', 'human', '🤝', 'Patient confirms', full ? (S.fullChoice ? 'Choice confirmed' : 'Waiting for choice') : `Slot ${S.slot} + audit log`, 4, 1, full && !S.fullChoice ? 'hitl' : 'done')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'Yes', full), ed('n2', 'n4', '10/10 Full', !full), ed('n3', 'n5', '', full), ed('n4', 'n5', '', !full), ed('n5', 'n6')] };
   }
   if (s === 3) {
     const w = S.wheelchair;
@@ -402,6 +402,7 @@ const SLIDES = [
         <div class="num"><b class="a">1 in 4</b><span>visits are long senior cases (148m avg)</span></div>
         <div class="num"><b class="r">21.6%</b><span>no-shows &amp; 15–20% pharmacy leakage</span></div>
       </div>
+      <p class="dnote rv" ${rv(1)}>Published Indian OPD evidence: <b>Datta (IJCM 2024, Kolkata, n=432)</b> observed a <b>98.6-min</b> mean wait—closely matching our 1,000-visit study.</p>
     </div>` },
 
   { stage: -1, tag: 'Our Vision', say: 'What if the hospital worked around the patient instead of the patient chasing the hospital? By combining AI, Agentic AI, and analytical models—while keeping doctors and nurses firmly in charge—we can transform this entire journey. Let us walk Raghavan, 72, and his daughter Divya through all five stages live and see both the patient experience and the hospital impact.',
@@ -449,14 +450,14 @@ const SLIDES = [
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>Book by voice in Tamil or Hindi.<br><em>The hospital prepares before they leave.</em></h2>
-          ${dual('Patient Experience', [
-            '30-second voice or WhatsApp chat in Tamil, Hindi, or English',
-            'No forms—past BP history pulled automatically',
-            'Wheelchair pre-booked & calm 24-hour reminder'
-          ], 'Hospital Value & Conversion', [
-            'Appointment no-shows cut in half: <b>21.6% → 10.7%</b>',
-            'Wrong-department routing drops: <b>7.9% → &lt;2%</b>',
-            'Higher online booking conversion & balanced morning load'
+          ${dual('Patient Experience (Safe & Transparent)', [
+            '30-sec Tamil &amp; Hindi voice booking—no autonomous diagnosis; uncertain cases go to a nurse',
+            'If doctor is <b>10/10 full</b>: transparent 3-option choice (same-day peer, waitlist, or coordinator—never auto-switched)',
+            'Wheelchair pre-booked &amp; 24h reminder with 1-tap reschedule'
+          ], 'Hospital Value, Conversion & Revenue', [
+            'No-shows cut <b>21.6% → 10.7%</b> <i>(Oikonomidi, JAMIA 2023)</i>; wrong routing <b>7.9% → &lt;2%</b>',
+            'Autonomous admin: auto-releases cancelled slots &amp; tracks <b>Booking → Visit conversion</b> (12-wk pilot: −30% drop-off, 100% mobility handoff)',
+            '<b>Optional Express Assistance:</b> opt-in paid human concierge (fee disclosed upfront, no clinical priority)'
           ], 'sol', .2)}
           ${demoBtn('Live Demo: Booking')}
         </div>
@@ -580,7 +581,7 @@ const SLIDES = [
       ], 'Hospital Value & Implementation', [
         'Paperwork cut 62% (<b>5.9m → 2.2m</b>); Rx errors <b>3.7% → &lt;0.5%</b>',
         'Unlocks <b>+35 extra OPD visits/day (+₹63 Lakh/yr)</b>',
-        '<b>Zero rip-and-replace:</b> Pilot (1 wing) → Extend (all OPDs) → Scale'
+        '<b>Zero rip-and-replace:</b> 12-week supervised pilot (audit log &amp; rollback) → Extend → Scale'
       ], 'sol', .2)}
       ${demoBtn('Live Demo: Doctor & Lab')}
     </div>` },

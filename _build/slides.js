@@ -35,6 +35,7 @@ const SLIDES = [
         <div class="num"><b class="a">1 in 4</b><span>visits are long senior cases (148m avg)</span></div>
         <div class="num"><b class="r">21.6%</b><span>no-shows &amp; 15–20% pharmacy leakage</span></div>
       </div>
+      <p class="dnote rv" ${rv(1)}>Published Indian OPD evidence: <b>Datta (IJCM 2024, Kolkata, n=432)</b> observed a <b>98.6-min</b> mean wait—closely matching our 1,000-visit study.</p>
     </div>` },
 
   { stage: -1, tag: 'Our Vision', say: 'What if the hospital worked around the patient instead of the patient chasing the hospital? By combining AI, Agentic AI, and analytical models—while keeping doctors and nurses firmly in charge—we can transform this entire journey. Let us walk Raghavan, 72, and his daughter Divya through all five stages live and see both the patient experience and the hospital impact.',
@@ -82,14 +83,14 @@ const SLIDES = [
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>Book by voice in Tamil or Hindi.<br><em>The hospital prepares before they leave.</em></h2>
-          ${dual('Patient Experience', [
-            '30-second voice or WhatsApp chat in Tamil, Hindi, or English',
-            'No forms—past BP history pulled automatically',
-            'Wheelchair pre-booked & calm 24-hour reminder'
-          ], 'Hospital Value & Conversion', [
-            'Appointment no-shows cut in half: <b>21.6% → 10.7%</b>',
-            'Wrong-department routing drops: <b>7.9% → &lt;2%</b>',
-            'Higher online booking conversion & balanced morning load'
+          ${dual('Patient Experience (Safe & Transparent)', [
+            '30-sec Tamil &amp; Hindi voice booking—no autonomous diagnosis; uncertain cases go to a nurse',
+            'If doctor is <b>10/10 full</b>: transparent 3-option choice (same-day peer, waitlist, or coordinator—never auto-switched)',
+            'Wheelchair pre-booked &amp; 24h reminder with 1-tap reschedule'
+          ], 'Hospital Value, Conversion & Revenue', [
+            'No-shows cut <b>21.6% → 10.7%</b> <i>(Oikonomidi, JAMIA 2023)</i>; wrong routing <b>7.9% → &lt;2%</b>',
+            'Autonomous admin: auto-releases cancelled slots &amp; tracks <b>Booking → Visit conversion</b> (12-wk pilot: −30% drop-off, 100% mobility handoff)',
+            '<b>Optional Express Assistance:</b> opt-in paid human concierge (fee disclosed upfront, no clinical priority)'
           ], 'sol', .2)}
           ${demoBtn('Live Demo: Booking')}
         </div>
@@ -213,7 +214,7 @@ const SLIDES = [
       ], 'Hospital Value & Implementation', [
         'Paperwork cut 62% (<b>5.9m → 2.2m</b>); Rx errors <b>3.7% → &lt;0.5%</b>',
         'Unlocks <b>+35 extra OPD visits/day (+₹63 Lakh/yr)</b>',
-        '<b>Zero rip-and-replace:</b> Pilot (1 wing) → Extend (all OPDs) → Scale'
+        '<b>Zero rip-and-replace:</b> 12-week supervised pilot (audit log &amp; rollback) → Extend → Scale'
       ], 'sol', .2)}
       ${demoBtn('Live Demo: Doctor & Lab')}
     </div>` },

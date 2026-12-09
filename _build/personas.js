@@ -139,13 +139,13 @@ function renderPersonaDemo() {
       <div class="grid2">
         <div class="card green">
           <h4>Smart Slot Assignment <span class="pill g">15-Min Senior Slot</span></h4>
-          <p style="margin:6px 0 0"><b>Raghavan S. (72M)</b> placed in <b>${S.slot}</b> with Dr. Arvind Menon so he is not rushed.</p>
+          <p style="margin:6px 0 0">${S.rosterFull ? '<b>Dr. Arvind 10/10 Full:</b> Patient shown 3 transparent choices (never auto-switched).' : `<b>Raghavan S. (72M)</b> placed in <b>${S.slot}</b> with Dr. Arvind Menon so he is not rushed.`}</p>
           <p class="muted" style="margin:4px 0 0">Emergency red flags: None • Auto-reminder armed (24h before, Tamil &amp; Hindi).</p>
         </div>
         <div class="card">
-          <h4>Morning Rush Load</h4>
+          <h4>Morning Rush &amp; Auto-Release</h4>
           <p style="margin:6px 0 0"><b>9–10 AM:</b> Full (walk-ins buffered)</p>
-          <p style="margin:4px 0 0"><b>10–11 AM:</b> Balanced — Senior slot reserved at <b>${S.slot}</b></p>
+          <p style="margin:4px 0 0"><b>Auto-Release:</b> Cancelled slots return to waitlist • <b>Booking → Visit Conversion</b> tracked live.</p>
         </div>
       </div>
       <table>
