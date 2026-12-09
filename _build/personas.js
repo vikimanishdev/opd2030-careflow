@@ -142,7 +142,7 @@ function personaBarHTML() {
 
 function renderPersonaDemo() {
   const p = activePersona(S.step);
-  const langLabel = LANG_NAME[S.lang] || 'Tamil / Hindi';
+  const langLabel = LANG_NAME[S.lang] || 'Local language';
 
   // STEP 1: Admin view of live intake
   if (S.step === 1 && p === 'admin') {
@@ -185,7 +185,7 @@ function renderPersonaDemo() {
         <div class="card green">
           <h4>Smart Slot Assignment <span class="pill g">15-Min Senior Slot</span></h4>
           <p style="margin:6px 0 0">${S.rosterFull ? '<b>Dr. Arvind 10/10 Full:</b> Patient shown 3 transparent choices (never auto-switched).' : `<b>Raghavan S. (72M)</b> placed in <b>${S.slot}</b> with Dr. Arvind Menon so he is not rushed.`}</p>
-          <p class="muted" style="margin:4px 0 0">Emergency red flags: None • Auto-reminder armed (24h before, Tamil &amp; Hindi).</p>
+          <p class="muted" style="margin:4px 0 0">Emergency red flags: None • Auto-reminder armed (24h before, local language).</p>
         </div>
         <div class="card">
           <h4>Morning Rush &amp; Auto-Release</h4>
@@ -196,7 +196,7 @@ function renderPersonaDemo() {
       <table>
         <tr><th>Slot</th><th>Patient</th><th>Lane</th><th>Reminder</th></tr>
         <tr><td>10:00 AM</td><td>Priya R. (38F)</td><td><span class="pill t">Quick (8 min)</span></td><td>WhatsApp (EN) ✓</td></tr>
-        <tr style="background:var(--teal-l)"><td><b>${S.slot}</b></td><td><b>Raghavan S. (72M)</b></td><td><span class="pill a">Senior (15 min)</span></td><td>WhatsApp (Tamil / Hindi) ✓</td></tr>
+        <tr style="background:var(--teal-l)"><td><b>${S.slot}</b></td><td><b>Raghavan S. (72M)</b></td><td><span class="pill a">Senior (15 min)</span></td><td>WhatsApp (Local language) ✓</td></tr>
         <tr><td>10:30 AM</td><td>Suresh K. (45M)</td><td><span class="pill b">Standard (10 min)</span></td><td>WhatsApp (HI) ✓</td></tr>
       </table>
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -456,7 +456,7 @@ function renderPersonaDemo() {
     phone('CareFlow • Medicines & Payment', 'Divya (Waiting Area)', `
       ${pharmacyChoiceChips()}
       ${outside ? `
-        <div class="ok"><b>Buying outside selected</b><br>Use Dr. Arvind's signed prescription at any pharmacy. Your Tamil/Hindi care plan &amp; Day-3 check-in stay active.</div>
+        <div class="ok"><b>Buying outside selected</b><br>Use Dr. Arvind's signed prescription at any pharmacy. Your local-language care plan &amp; Day-3 check-in stay active.</div>
       ` : `
         <div class="card ${S.paid ? 'green' : 'amber'}">
           <h4>Bag Ready at Counter #P-14 <span class="pill ${S.paid ? 'g' : 'a'}">${S.paid ? 'Paid ✓' : 'Ready in 2 min'}</span></h4>
@@ -491,7 +491,7 @@ function renderPersonaDemo() {
         <div class="card ${d === 'worse' ? 'red' : 'green'}">
           <h4>Raghavan S. (72M) <span class="pill ${d === 'worse' ? 'r' : d ? 'g' : 'a'}">${d === 'worse' ? '🚨 Escalated — Call in 30m' : d ? 'On Track (' + d + ')' : 'Awaiting Day-3 Reply'}</span></h4>
           <p style="margin:6px 0 0"><b>Care Plan Sent:</b> App + WhatsApp (${langLabel}) • <i>Active regardless of where medicines were bought</i></p>
-          <p class="muted" style="margin:4px 0 0">${d === 'worse' ? 'Divya reported symptoms are WORSE. Urgent nurse callback triggered with 30-minute SLA.' : d ? `Divya replied "${d.toUpperCase()}". Review stays booked for 15 Dec.` : 'Automated Day-3 message sent in Tamil, Hindi & English.'}</p>
+          <p class="muted" style="margin:4px 0 0">${d === 'worse' ? 'Divya reported symptoms are WORSE. Urgent nurse callback triggered with 30-minute SLA.' : d ? `Divya replied "${d.toUpperCase()}". Review stays booked for 15 Dec.` : 'Automated Day-3 message sent in local languages & English.'}</p>
         </div>
         <div class="card">
           <h4>Active Monitoring Queue</h4>

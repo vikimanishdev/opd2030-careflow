@@ -77,14 +77,14 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 0, tag: 'Stage 1 · CareFlow Solution', src: 'Basis: Modelled no-show drop (21.6% → 10.7%) backed by Oikonomidi (JAMIA 2023: SMS RR 0.91, phone RR 0.61); 12-wk supervised pilot targets.', say: 'With CareFlow, Divya speaks in Tamil or Hindi for 30 seconds. The AI books the right doctor, reserves a wheelchair, and sends a 24-hour reminder. For the hospital, no-shows drop in half and booking conversion rises. Let us see both Divya and Front Desk Admin live.',
+  { stage: 0, tag: 'Stage 1 · CareFlow Solution', src: 'Basis: Modelled no-show drop (21.6% → 10.7%) backed by Oikonomidi (JAMIA 2023: SMS RR 0.91, phone RR 0.61); 12-wk supervised pilot targets.', say: 'With CareFlow, Divya speaks in her local language for 30 seconds. The AI books the right doctor, reserves a wheelchair, and sends a 24-hour reminder. For the hospital, no-shows drop in half and booking conversion rises. Let us see both Divya and Front Desk Admin live.',
     html: () => `<div class="sl">
       ${stageKick(1, 'Booking · CareFlow Solution')}
       <div class="story-grid">
         <div class="story-copy">
-          <h2 class="hh rv" ${rv(.1)}>Book by voice in Tamil or Hindi.<br><em>The hospital prepares before they leave.</em></h2>
+          <h2 class="hh rv" ${rv(.1)}>Book by voice in local languages.<br><em>The hospital prepares before they leave.</em></h2>
           ${dual('Patient Experience (Safe & Transparent)', [
-            '30-sec Tamil &amp; Hindi voice booking—no autonomous diagnosis; uncertain cases go to a nurse',
+            '30-sec local-language voice booking—no autonomous diagnosis; uncertain cases go to a nurse',
             'If doctor is <b>10/10 full</b>: transparent 3-option choice (same-day peer, waitlist, or coordinator—never auto-switched)',
             'Wheelchair pre-booked &amp; 24h reminder with 1-tap reschedule'
           ], 'Hospital Value, Conversion & Revenue', [
@@ -141,7 +141,7 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 3: TRIAGE & SAFETY ---------------- */
-  { stage: 2, tag: 'Stage 3 · Problem Today', src: 'Source: OPD 2030 Dataset (n = 1,000: 60+ missing meds 26.7% vs <60 9.2% = 2.9×; language 56.8% Tamil, 33.9% English, 9.3% Hindi/Telugu).', say: 'At triage, Divya is asked to repeat her father symptoms all over again while digging through a thick folder of old prescriptions. Our 1,000-visit analysis shows 26.7% of seniors arrive with missing medicine lists—nearly three times higher than younger patients—and over half of caregivers prefer Tamil or Hindi.',
+  { stage: 2, tag: 'Stage 3 · Problem Today', src: 'Source: OPD 2030 Dataset (n = 1,000: 60+ missing meds 26.7% vs <60 9.2% = 2.9×; 66.1% prefer local languages vs 33.9% English).', say: 'At triage, Divya is asked to repeat her father symptoms all over again while digging through a thick folder of old prescriptions. Our 1,000-visit analysis shows 26.7% of seniors arrive with missing medicine lists—nearly three times higher than younger patients—and over half of caregivers prefer local languages.',
     html: () => `<div class="sl">
       ${stageKick(3, 'Triage · The Problem Today')}
       <div class="story-grid">
@@ -150,7 +150,7 @@ const SLIDES = [
           ${dual('Patient View (Stress & Repetition)', [
             'Forced to repeat symptoms and carry thick plastic folders',
             'Easy to forget daily BP or diabetes pills when stressed',
-            '<b>56.8%</b> of caregivers prefer Tamil or Hindi over English'
+            '<b>66.1%</b> of caregivers prefer local languages over English'
           ], 'Hospital View (Clinical Risk)', [
             '<b>26.7%</b> of senior visits miss medicine history (<b>2.9×</b> higher)',
             '<b>2 full minutes</b> wasted re-asking history inside the doctor cabin',
@@ -161,7 +161,7 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 2, tag: 'Stage 3 · CareFlow Solution', src: 'Basis: Pre-loaded intake + deterministic clinical range rules (no AI diagnosis); simulated missing meds 26.7% → <5% & cabin rework 2m → 30s.', say: 'With CareFlow, Divya tells us once—never twice. The triage nurse sees home symptoms and Raghavan daily BP pill pre-loaded in Tamil or Hindi, logs vitals in one tap, and pushes a 15-second brief straight to Dr. Arvind desk before the door opens.',
+  { stage: 2, tag: 'Stage 3 · CareFlow Solution', src: 'Basis: Pre-loaded intake + deterministic clinical range rules (no AI diagnosis); simulated missing meds 26.7% → <5% & cabin rework 2m → 30s.', say: 'With CareFlow, Divya tells us once—never twice. The triage nurse sees home symptoms and Raghavan daily BP pill pre-loaded in their local language, logs vitals in one tap, and pushes a 15-second brief straight to Dr. Arvind desk before the door opens.',
     html: () => `<div class="sl">
       ${stageKick(3, 'Triage · CareFlow Solution')}
       <div class="story-grid">
@@ -169,7 +169,7 @@ const SLIDES = [
           <h2 class="hh rv" ${rv(.1)}>Tell us once.<br><em>The doctor knows before the door opens.</em></h2>
           ${dual('Patient Experience', [
             'Zero repeat questioning—home intake flows right into triage',
-            'Comfortable Tamil &amp; Hindi interaction with the nurse',
+            'Comfortable local-language interaction with the nurse',
             'High-risk fever + BP combo flagged immediately for safety'
           ], 'Hospital Value & Safety', [
             'Missing senior medicine history drops: <b>26.7% → &lt;5%</b>',
@@ -245,16 +245,16 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 4, tag: 'Stage 5 · CareFlow Solution', src: 'Basis: In-cabin swap + #P-14 pre-pack simulation (stock-out capture 47.5% → 82.5%; overall 83.1% → 94.5%); care plan stays active if bought outside.', say: 'With CareFlow, stock is swapped inside the cabin, so the order goes straight to Senior Counter P-14. Divya picks up a pre-packed bag in 2 minutes while Dad stays seated, and receives a calm Tamil and Hindi WhatsApp care plan with a Day-3 nurse check-in.',
+  { stage: 4, tag: 'Stage 5 · CareFlow Solution', src: 'Basis: In-cabin swap + #P-14 pre-pack simulation (stock-out capture 47.5% → 82.5%; overall 83.1% → 94.5%); care plan stays active if bought outside.', say: 'With CareFlow, stock is swapped inside the cabin, so the order goes straight to Senior Counter P-14. Divya picks up a pre-packed bag in 2 minutes while Dad stays seated, and receives a calm local-language WhatsApp care plan with a Day-3 nurse check-in.',
     html: () => `<div class="sl">
       ${stageKick(5, 'Pharmacy & Home · CareFlow Solution')}
       <div class="story-grid">
         <div class="story-copy">
-          <h2 class="hh rv" ${rv(.1)}>Pre-packed in 2 minutes.<br><em>Calm recovery in Tamil &amp; Hindi.</em></h2>
+          <h2 class="hh rv" ${rv(.1)}>Pre-packed in 2 minutes.<br><em>Calm recovery in local languages.</em></h2>
           ${dual('Patient Experience', [
             'Pre-packed at Senior Counter #P-14 in <b>2 min</b> while Dad stays seated',
             'One unified UPI bill—no running between billing &amp; pharmacy',
-            'Tamil &amp; Hindi WhatsApp plan: <i>“96% recover in 5–7 days”</i> + Day-3 check-in'
+            'Local-language WhatsApp plan: <i>“96% recover in 5–7 days”</i> + Day-3 check-in'
           ], 'Hospital Value & Revenue', [
             'Stock-out capture recovers: <b>47.5% → 82.5%</b> (+35 pp)',
             'Overall in-house pharmacy capture lifts: <b>83.1% → 94.5%</b>',
@@ -294,13 +294,13 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- 14. CLOSE ---------------- */
-  { stage: 4, tag: 'Closing', src: 'OPD 2030 · CareFlow — Figures from n = 1,000 modelled dataset & published Indian OPD studies (Datta IJCM 2024; Oikonomidi JAMIA 2023).', say: 'Raghavan and Divya are back home in under an hour—medicines in hand, instructions in Tamil and Hindi, and zero repeat lines. Same doctors, same paper pad—we just gave patients their time back. Thank you, we are happy to take questions.',
+  { stage: 4, tag: 'Closing', src: 'OPD 2030 · CareFlow — Figures from n = 1,000 modelled dataset & published Indian OPD studies (Datta IJCM 2024; Oikonomidi JAMIA 2023).', say: 'Raghavan and Divya are back home in under an hour—medicines in hand, instructions in local languages, and zero repeat lines. Same doctors, same paper pad—we just gave patients their time back. Thank you, we are happy to take questions.',
     html: () => `<div class="sl">
       <div class="story-grid">
         <div class="story-copy">
           <div class="kick rv">OPD 2030 · CareFlow</div>
           <h1 class="mega rv" ${rv(.1)} style="font-size:clamp(32px,5vw,76px)">Home in <em>under an hour.</em></h1>
-          <p class="sub rv" ${rv(.25)}>Medicines in hand. Instructions in Tamil &amp; Hindi. Zero repeat lines.</p>
+          <p class="sub rv" ${rv(.25)}>Medicines in hand. Instructions in local languages. Zero repeat lines.</p>
           <p class="sub rv" ${rv(.4)}><b>Same doctors. Same paper pad. Time given back to every patient.</b></p>
           <p class="sub rv" ${rv(.55)} style="margin-top:1vh;color:var(--tl);font-weight:700">Thank you. Questions?</p>
         </div>

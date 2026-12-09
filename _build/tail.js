@@ -47,7 +47,7 @@ const TECH = {
   'Wait Estimator': 'Queue model: pandas, statsmodels · Redis',
   'Which lane?': 'KMeans cluster label',
   'Gate Concierge': 'Gate dashboard · WebSocket',
-  'Triage Nurse': 'React tablet UI · Tamil & Hindi tap buttons',
+  'Triage Nurse': 'React tablet UI · Local-language tap buttons',
   'Medicine Check': 'FHIR MedicationStatement · Gemini extraction',
   'High risk?': 'Rules + XGBoost risk score',
   'Priority flag': 'WebSocket push to cabin screen',
@@ -78,7 +78,7 @@ const TECH = {
   'Pre-pack the bag': 'Pharmacy dashboard',
   'One unified bill': 'Billing API · Razorpay UPI',
   'Divya pays by UPI': 'Razorpay / UPI intent',
-  'Build care plan': 'Gemini 2.5 Flash · Jinja templates · Tamil/Hindi/EN',
+  'Build care plan': 'Gemini 2.5 Flash · Jinja templates · Local languages & EN',
   'Recovery insight': 'pandas cohort query · SQL',
   'WhatsApp + App': 'WhatsApp Cloud API · React Native',
   'Day-3 check-in': 'Celery scheduler · WhatsApp API',
@@ -178,7 +178,7 @@ function getGraph() {
     const lanes = STAGES.map((x, i) => ({ col: i, label: `${i + 1} · ${x.name}`, color: ['#0F766E', '#2563EB', '#7C3AED', '#B45309', '#BE123C'][i] }));
     return {
       gx: 56, lanes, nodes: [
-        nd('a1', 'agent', '🗣️', 'Booking Agent', 'Talks in Tamil & Hindi, notes symptoms', 0, 0),
+        nd('a1', 'agent', '🗣️', 'Booking Agent', 'Talks in local languages, notes symptoms', 0, 0),
         nd('a2', 'decision', '🚨', 'Emergency signs?', 'No → OPD, Yes → ER nurse', 0, 1),
         nd('a3', 'rule', '🎯', 'Priority Slot', 'K-Means picks the lane', 0, 2),
         nd('b1', 'rule', '🔳', 'QR Check-in', 'No form, no counter', 1, 0),
@@ -192,7 +192,7 @@ function getGraph() {
         nd('d3', 'human', '✍️', 'Doctor Approves', '1 tap, every time', 3, 2),
         nd('e1', 'decision', '🧪', 'Lab positive?', 'Update medicines remotely', 4, 0),
         nd('e2', 'rule', '📦', 'Pharmacy Pre-pack', 'Bag ready in 2 minutes', 4, 1),
-        nd('e3', 'agent', '💬', 'Care Plan', 'Tamil, Hindi & English on WhatsApp', 4, 2)
+        nd('e3', 'agent', '💬', 'Care Plan', 'Local languages & English on WhatsApp', 4, 2)
       ],
       edges: [ed('a1', 'a2'), ed('a2', 'a3', 'No'), ed('a3', 'b1'), ed('b1', 'b2'), ed('b2', 'b3', 'Senior'), ed('b3', 'c1'),
         ed('c1', 'c2'), ed('c2', 'c3'), ed('c3', 'd1', 'Yes'), ed('d1', 'd2'), ed('d2', 'd3'), ed('d3', 'e1'), ed('e1', 'e2', 'Yes'), ed('e2', 'e3')]
@@ -202,7 +202,7 @@ function getGraph() {
     const c = S.chat;
     return { nodes: [
       nd('n1', 'trigger', '💬', 'Divya starts a chat', 'Voice or WhatsApp, in her language', 0, 1),
-      nd('n2', 'agent', '🗣️', 'Voice Intake', c >= 1 ? 'Knows it is Raghavan, 72' : 'Greets her in Tamil or Hindi', 1, 1, st(c >= 1, c === 0)),
+      nd('n2', 'agent', '🗣️', 'Voice Intake', c >= 1 ? 'Knows it is Raghavan, 72' : 'Greets her in her local language', 1, 1, st(c >= 1, c === 0)),
       nd('n3', 'agent', '📋', 'Symptoms and History', c >= 2 ? S.symptoms.join(', ') : 'Pulls BP history, asks symptoms', 2, 1, st(c >= 2, c === 1)),
       nd('n4', 'decision', '🚨', 'Emergency signs?', c >= 3 ? 'No red flags, book OPD' : 'Chest pain, fainting → ER', 3, 1, st(c >= 3, c === 2)),
       nd('n5', 'human', '🚑', 'ER fast-lane', 'Nurse calls back at once', 4, 0, 'dim'),
@@ -216,7 +216,7 @@ function getGraph() {
       nd('n2', 'decision', '📅', 'Doctor slot open?', full ? 'Dr. Arvind 10/10 Full' : 'Verified roster open', 1, 1),
       nd('n3', 'agent', '✅', 'Senior 15-min slot', `Reserved ${S.slot} with Dr. Arvind`, 2, 0, full ? 'dim' : 'done'),
       nd('n4', 'human', '🔀', '3 Transparent Choices', 'Peer / Waitlist / Call (never auto-switch)', 2, 2, full ? (S.fullChoice ? 'done' : 'hitl') : 'dim'),
-      nd('n5', 'agent', '🔔', 'Reminder Service', '24h Tamil & Hindi + auto-release cancels', 3, 1),
+      nd('n5', 'agent', '🔔', 'Reminder Service', '24h local-language reminder + auto-release cancels', 3, 1),
       nd('n6', 'human', '🤝', 'Patient confirms', full ? (S.fullChoice ? 'Choice confirmed' : 'Waiting for choice') : `Slot ${S.slot} + audit log`, 4, 1, full && !S.fullChoice ? 'hitl' : 'done')
     ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'Yes', full), ed('n2', 'n4', '10/10 Full', !full), ed('n3', 'n5', '', full), ed('n4', 'n5', '', !full), ed('n5', 'n6')] };
   }
@@ -300,7 +300,7 @@ function getGraph() {
     return { nodes: [
       nd('n1', 'agent', '📝', 'Build care plan', 'Medicines, warning signs, review date', 0, 1),
       nd('n2', 'rule', '📊', 'Recovery insight', pos ? '96% recover in 5–7 days nearby' : 'Standard guidance', 1, 1),
-      nd('n3', 'agent', '💬', 'WhatsApp + App', 'Tamil, Hindi & English', 2, 1),
+      nd('n3', 'agent', '💬', 'WhatsApp + App', 'Local languages & English', 2, 1),
       nd('n4', 'agent', '⏰', 'Day-3 check-in', 'Asks how Raghavan feels', 3, 1, d ? 'done' : 'active'),
       nd('n5', 'decision', '🙂', 'How is he?', d ? `Reply: ${d}` : 'Waiting for Divya', 4, 1, d ? 'done' : 'idle'),
       nd('n6', 'end', '✅', 'Case closed', 'Recovering well', 5, 0, br('better')),
@@ -318,10 +318,10 @@ function getGraph() {
     ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4', 'Yes'), ed('n3', 'n5', 'No', true)] };
   }
   return { nodes: [
-    nd('n1', 'trigger', '🗣️', 'Voice and WhatsApp', 'Tamil, Hindi, English', 0, 0),
+    nd('n1', 'trigger', '🗣️', 'Voice and WhatsApp', 'Local languages & English', 0, 0),
     nd('n2', 'trigger', '📸', 'Paper pad photo', 'Doctor keeps his habit', 0, 1),
     nd('n3', 'trigger', '🧪', 'Lab and stock feeds', 'Already in the hospital', 0, 2),
-    nd('n4', 'agent', '🤖', 'Language and Vision AI', 'Understands Tamil, reads handwriting', 1, 0),
+    nd('n4', 'agent', '🤖', 'Language and Vision AI', 'Understands local languages, reads handwriting', 1, 0),
     nd('n5', 'rule', '🎯', 'K-Means and Rules', 'Lanes, queues, stock swaps', 1, 1),
     nd('n6', 'agent', '🔒', 'On-site MedGemma', 'Dose safety, data stays inside', 1, 2),
     nd('n7', 'human', '✍️', 'Doctor approval gate', 'Nothing reaches a patient unsigned', 2, 1),
@@ -445,14 +445,14 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 0, tag: 'Stage 1 · CareFlow Solution', src: 'Basis: Modelled no-show drop (21.6% → 10.7%) backed by Oikonomidi (JAMIA 2023: SMS RR 0.91, phone RR 0.61); 12-wk supervised pilot targets.', say: 'With CareFlow, Divya speaks in Tamil or Hindi for 30 seconds. The AI books the right doctor, reserves a wheelchair, and sends a 24-hour reminder. For the hospital, no-shows drop in half and booking conversion rises. Let us see both Divya and Front Desk Admin live.',
+  { stage: 0, tag: 'Stage 1 · CareFlow Solution', src: 'Basis: Modelled no-show drop (21.6% → 10.7%) backed by Oikonomidi (JAMIA 2023: SMS RR 0.91, phone RR 0.61); 12-wk supervised pilot targets.', say: 'With CareFlow, Divya speaks in her local language for 30 seconds. The AI books the right doctor, reserves a wheelchair, and sends a 24-hour reminder. For the hospital, no-shows drop in half and booking conversion rises. Let us see both Divya and Front Desk Admin live.',
     html: () => `<div class="sl">
       ${stageKick(1, 'Booking · CareFlow Solution')}
       <div class="story-grid">
         <div class="story-copy">
-          <h2 class="hh rv" ${rv(.1)}>Book by voice in Tamil or Hindi.<br><em>The hospital prepares before they leave.</em></h2>
+          <h2 class="hh rv" ${rv(.1)}>Book by voice in local languages.<br><em>The hospital prepares before they leave.</em></h2>
           ${dual('Patient Experience (Safe & Transparent)', [
-            '30-sec Tamil &amp; Hindi voice booking—no autonomous diagnosis; uncertain cases go to a nurse',
+            '30-sec local-language voice booking—no autonomous diagnosis; uncertain cases go to a nurse',
             'If doctor is <b>10/10 full</b>: transparent 3-option choice (same-day peer, waitlist, or coordinator—never auto-switched)',
             'Wheelchair pre-booked &amp; 24h reminder with 1-tap reschedule'
           ], 'Hospital Value, Conversion & Revenue', [
@@ -509,7 +509,7 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 3: TRIAGE & SAFETY ---------------- */
-  { stage: 2, tag: 'Stage 3 · Problem Today', src: 'Source: OPD 2030 Dataset (n = 1,000: 60+ missing meds 26.7% vs <60 9.2% = 2.9×; language 56.8% Tamil, 33.9% English, 9.3% Hindi/Telugu).', say: 'At triage, Divya is asked to repeat her father symptoms all over again while digging through a thick folder of old prescriptions. Our 1,000-visit analysis shows 26.7% of seniors arrive with missing medicine lists—nearly three times higher than younger patients—and over half of caregivers prefer Tamil or Hindi.',
+  { stage: 2, tag: 'Stage 3 · Problem Today', src: 'Source: OPD 2030 Dataset (n = 1,000: 60+ missing meds 26.7% vs <60 9.2% = 2.9×; 66.1% prefer local languages vs 33.9% English).', say: 'At triage, Divya is asked to repeat her father symptoms all over again while digging through a thick folder of old prescriptions. Our 1,000-visit analysis shows 26.7% of seniors arrive with missing medicine lists—nearly three times higher than younger patients—and over half of caregivers prefer local languages.',
     html: () => `<div class="sl">
       ${stageKick(3, 'Triage · The Problem Today')}
       <div class="story-grid">
@@ -518,7 +518,7 @@ const SLIDES = [
           ${dual('Patient View (Stress & Repetition)', [
             'Forced to repeat symptoms and carry thick plastic folders',
             'Easy to forget daily BP or diabetes pills when stressed',
-            '<b>56.8%</b> of caregivers prefer Tamil or Hindi over English'
+            '<b>66.1%</b> of caregivers prefer local languages over English'
           ], 'Hospital View (Clinical Risk)', [
             '<b>26.7%</b> of senior visits miss medicine history (<b>2.9×</b> higher)',
             '<b>2 full minutes</b> wasted re-asking history inside the doctor cabin',
@@ -529,7 +529,7 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 2, tag: 'Stage 3 · CareFlow Solution', src: 'Basis: Pre-loaded intake + deterministic clinical range rules (no AI diagnosis); simulated missing meds 26.7% → <5% & cabin rework 2m → 30s.', say: 'With CareFlow, Divya tells us once—never twice. The triage nurse sees home symptoms and Raghavan daily BP pill pre-loaded in Tamil or Hindi, logs vitals in one tap, and pushes a 15-second brief straight to Dr. Arvind desk before the door opens.',
+  { stage: 2, tag: 'Stage 3 · CareFlow Solution', src: 'Basis: Pre-loaded intake + deterministic clinical range rules (no AI diagnosis); simulated missing meds 26.7% → <5% & cabin rework 2m → 30s.', say: 'With CareFlow, Divya tells us once—never twice. The triage nurse sees home symptoms and Raghavan daily BP pill pre-loaded in their local language, logs vitals in one tap, and pushes a 15-second brief straight to Dr. Arvind desk before the door opens.',
     html: () => `<div class="sl">
       ${stageKick(3, 'Triage · CareFlow Solution')}
       <div class="story-grid">
@@ -537,7 +537,7 @@ const SLIDES = [
           <h2 class="hh rv" ${rv(.1)}>Tell us once.<br><em>The doctor knows before the door opens.</em></h2>
           ${dual('Patient Experience', [
             'Zero repeat questioning—home intake flows right into triage',
-            'Comfortable Tamil &amp; Hindi interaction with the nurse',
+            'Comfortable local-language interaction with the nurse',
             'High-risk fever + BP combo flagged immediately for safety'
           ], 'Hospital Value & Safety', [
             'Missing senior medicine history drops: <b>26.7% → &lt;5%</b>',
@@ -613,16 +613,16 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 4, tag: 'Stage 5 · CareFlow Solution', src: 'Basis: In-cabin swap + #P-14 pre-pack simulation (stock-out capture 47.5% → 82.5%; overall 83.1% → 94.5%); care plan stays active if bought outside.', say: 'With CareFlow, stock is swapped inside the cabin, so the order goes straight to Senior Counter P-14. Divya picks up a pre-packed bag in 2 minutes while Dad stays seated, and receives a calm Tamil and Hindi WhatsApp care plan with a Day-3 nurse check-in.',
+  { stage: 4, tag: 'Stage 5 · CareFlow Solution', src: 'Basis: In-cabin swap + #P-14 pre-pack simulation (stock-out capture 47.5% → 82.5%; overall 83.1% → 94.5%); care plan stays active if bought outside.', say: 'With CareFlow, stock is swapped inside the cabin, so the order goes straight to Senior Counter P-14. Divya picks up a pre-packed bag in 2 minutes while Dad stays seated, and receives a calm local-language WhatsApp care plan with a Day-3 nurse check-in.',
     html: () => `<div class="sl">
       ${stageKick(5, 'Pharmacy & Home · CareFlow Solution')}
       <div class="story-grid">
         <div class="story-copy">
-          <h2 class="hh rv" ${rv(.1)}>Pre-packed in 2 minutes.<br><em>Calm recovery in Tamil &amp; Hindi.</em></h2>
+          <h2 class="hh rv" ${rv(.1)}>Pre-packed in 2 minutes.<br><em>Calm recovery in local languages.</em></h2>
           ${dual('Patient Experience', [
             'Pre-packed at Senior Counter #P-14 in <b>2 min</b> while Dad stays seated',
             'One unified UPI bill—no running between billing &amp; pharmacy',
-            'Tamil &amp; Hindi WhatsApp plan: <i>“96% recover in 5–7 days”</i> + Day-3 check-in'
+            'Local-language WhatsApp plan: <i>“96% recover in 5–7 days”</i> + Day-3 check-in'
           ], 'Hospital Value & Revenue', [
             'Stock-out capture recovers: <b>47.5% → 82.5%</b> (+35 pp)',
             'Overall in-house pharmacy capture lifts: <b>83.1% → 94.5%</b>',
@@ -662,13 +662,13 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- 14. CLOSE ---------------- */
-  { stage: 4, tag: 'Closing', src: 'OPD 2030 · CareFlow — Figures from n = 1,000 modelled dataset & published Indian OPD studies (Datta IJCM 2024; Oikonomidi JAMIA 2023).', say: 'Raghavan and Divya are back home in under an hour—medicines in hand, instructions in Tamil and Hindi, and zero repeat lines. Same doctors, same paper pad—we just gave patients their time back. Thank you, we are happy to take questions.',
+  { stage: 4, tag: 'Closing', src: 'OPD 2030 · CareFlow — Figures from n = 1,000 modelled dataset & published Indian OPD studies (Datta IJCM 2024; Oikonomidi JAMIA 2023).', say: 'Raghavan and Divya are back home in under an hour—medicines in hand, instructions in local languages, and zero repeat lines. Same doctors, same paper pad—we just gave patients their time back. Thank you, we are happy to take questions.',
     html: () => `<div class="sl">
       <div class="story-grid">
         <div class="story-copy">
           <div class="kick rv">OPD 2030 · CareFlow</div>
           <h1 class="mega rv" ${rv(.1)} style="font-size:clamp(32px,5vw,76px)">Home in <em>under an hour.</em></h1>
-          <p class="sub rv" ${rv(.25)}>Medicines in hand. Instructions in Tamil &amp; Hindi. Zero repeat lines.</p>
+          <p class="sub rv" ${rv(.25)}>Medicines in hand. Instructions in local languages. Zero repeat lines.</p>
           <p class="sub rv" ${rv(.4)}><b>Same doctors. Same paper pad. Time given back to every patient.</b></p>
           <p class="sub rv" ${rv(.55)} style="margin-top:1vh;color:var(--tl);font-weight:700">Thank you. Questions?</p>
         </div>

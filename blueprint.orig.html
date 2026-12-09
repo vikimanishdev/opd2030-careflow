@@ -861,7 +861,7 @@ function step2Slot() {
         ${x.t} · ${x.wait} wait · ${x.ns} NS
       </button>`).join('')}
     </div>
-    <div class="ok">24h Tamil &amp; Hindi WhatsApp reminder enabled — cancelled slots auto-release to waitlist.</div>`;
+    <div class="ok">24h local-language WhatsApp reminder enabled — cancelled slots auto-release to waitlist.</div>`;
 
   phone('Doctor & Priority Slot', 'Smart Routing & Transparent Availability', `
     <div class="card">
@@ -934,7 +934,7 @@ function step3Pass() {
       <div class="muted">UHID: #UH-88412 • Pincode 600045 (Tambaram)</div>
     </div>
     <button class="btn ghost" data-open-way>🧭 Directions · ${visitGate()}</button>
-    <div class="ok"><b>Caregiver Consent Active:</b> Daughter <b>Divya</b> is authorized (Tamil + English) to check in, view reports &amp; pay.</div>
+    <div class="ok"><b>Caregiver Consent Active:</b> Daughter <b>Divya</b> is authorized (local language + English) to check in, view reports &amp; pay.</div>
     <div class="${S.wheelchair ? 'info' : 'card'}">
       <b>Gate Mobility Assist:</b> ${S.wheelchair ? '♿ Wheelchair & Concierge pre-alerted for ' + S.slot + ' arrival.' : 'Gate 2 • Standard Express QR Gate Entry.'}
     </div>
@@ -971,8 +971,8 @@ function step4Arrive() {
                <div class="vt"><small>SpO2</small><b>98%</b></div>
                <div class="vt"><small>Wt</small><b>68 kg</b></div>
              </div>
-             <div class="muted" style="margin-top:6px">Confirmed: <b>Amlodipine 5mg</b> daily • Language: <b>Tamil / Hindi</b></div>`
-          : `<p class="muted" style="margin:4px 0 10px">Pre-visit symptoms already loaded. Log vitals, confirm daily BP pill &amp; language (Tamil / Hindi).</p>
+             <div class="muted" style="margin-top:6px">Confirmed: <b>Amlodipine 5mg</b> daily • Language: <b>Local language</b></div>`
+          : `<p class="muted" style="margin:4px 0 10px">Pre-visit symptoms already loaded. Log vitals, confirm daily BP pill &amp; local language.</p>
              <button class="btn sm" id="logTriageBtn" ${S.qrScanned ? '' : 'disabled'}>Log Vitals &amp; Sync to Cabin</button>`}
       </div>
     </div>
@@ -1009,7 +1009,7 @@ function step5ConsultBrief() {
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)">
       <div>
         <div style="font-size:1.25em;font-weight:800">Raghavan S., 72 yrs / Male <span class="pill a" style="vertical-align:middle;margin-left:6px">Senior priority</span></div>
-        <div class="muted" style="margin-top:3px">UHID: #UH-88412 • Caregiver: Daughter Divya • Preferred Language: <b>Tamil / Hindi</b></div>
+        <div class="muted" style="margin-top:3px">UHID: #UH-88412 • Caregiver: Daughter Divya • Preferred Language: <b>Local language</b></div>
       </div>
       <div style="background:var(--teal-l);color:var(--teal-d);padding:8px 14px;border-radius:12px;text-align:center">
         <div style="font-size:10.5px;font-weight:800;text-transform:uppercase">OPD Token</div>
@@ -1275,7 +1275,7 @@ function step8Pharmacy() {
       ${pharmacyChoiceChips()}
     </div>
     ${outside
-      ? `<div class="ok"><b>Outside purchase selected:</b> No hospital pharmacy charge. Signed prescription, Tamil/Hindi care plan, and Day-3 nurse follow-up remain 100% available.</div>`
+      ? `<div class="ok"><b>Outside purchase selected:</b> No hospital pharmacy charge. Signed prescription, local-language care plan, and Day-3 nurse follow-up remain 100% available.</div>`
       : `<div class="ok"><b>Zero 25-Min Queue:</b> Order routed to Priority Counter <b>#P-14</b> the second Dr. Arvind tapped Approve. Raghavan stays seated while Divya picks up the pre-packed bag.</div>`}
     <table>
       <tr><th>Active Medication</th><th>Schedule</th><th>Status</th><th>Price</th></tr>
@@ -1320,7 +1320,7 @@ function step9FollowUp() {
   if (S.mobileTab === 'app') {
     body = `
       ${tabs}
-      ${S.pharmacyChoice === 'outside' ? `<div class="info" style="font-size:.84em"><b>Purchased outside:</b> Your signed prescription, Tamil/Hindi care plan &amp; Day-3 check-in stay 100% active.</div>` : ''}
+      ${S.pharmacyChoice === 'outside' ? `<div class="info" style="font-size:.84em"><b>Purchased outside:</b> Your signed prescription, local-language care plan &amp; Day-3 check-in stay 100% active.</div>` : ''}
       ${isPos ? `
         <div class="ok" style="border-width:2px">
           <b>📊 Cohort Recovery Reassurance (Pincode 600045)</b><br>
@@ -1373,7 +1373,7 @@ function step9FollowUp() {
       </div>`;
   }
 
-  phone('Patient App & WhatsApp', 'Raghavan S. • Caregiver: Divya (Tamil / Hindi / EN)', body, `<span class="pill g">Live</span>`);
+  phone('Patient App & WhatsApp', 'Raghavan S. • Caregiver: Divya (Local languages / EN)', body, `<span class="pill g">Live</span>`);
   $('#tabApp').onclick = () => { S.mobileTab = 'app'; render(); };
   $('#tabWa').onclick = () => { S.mobileTab = 'wa'; render(); };
   document.querySelectorAll('[data-d3]').forEach(b => b.onclick = () => { S.day3Check = b.dataset.d3; notifyWorkflowChanged(); render(); });
