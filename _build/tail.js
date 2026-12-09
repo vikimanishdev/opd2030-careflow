@@ -551,86 +551,44 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 4: DOCTOR CABIN & LAB ---------------- */
-  { stage: 3, tag: 'Stage 4 · Problem Today', src: 'Source: Indian OPD EHR benchmarks (~24% typing); OPD 2030 Dataset (n = 1,000: 3.9m exam vs 5.9m/9.8m paperwork; 3.7% Rx error; 25.8% Pincode 600045).', say: 'Inside the doctor cabin, only 24% of Indian doctors type into computers—they prefer paper pads. So paperwork eats 5.9 minutes on average, and 9.8 minutes for seniors—more than twice the 4-minute exam. And when lab results come back positive, seniors are forced into a second waiting line.',
+  { stage: 3, tag: 'Stage 4 · Problem Today', src: 'Source: Indian OPD EHR benchmarks (~24% typing); OPD 2030 Dataset (n = 1,000: 3.9m exam vs 5.9m/9.8m paperwork; 3.7% Rx error; 25.8% Pincode 600045).', say: 'Inside the doctor cabin, Dr. Arvind has to flip through old folders and vitals before even examining Raghavan. Only 24% of Indian doctors type—so nurses scan paper pads into plain PDFs, paperwork takes longer than the exam, stock-outs surprise families downstairs, and positive lab results force seniors back into a second waiting line.',
     html: () => `<div class="sl">
       ${stageKick(4, 'Doctor & Lab · The Problem Today')}
       <div class="story-grid">
         <div class="story-copy">
-          <h2 class="hh rv" ${rv(.1)}>More time on paper <em class="r">than on the patient.</em></h2>
-          ${dual('Patient View (Rushed & Repeat Lines)', [
-            'Less eye contact when doctors battle computer screens',
-            'Risk of handwriting mistakes or wrong doses for seniors',
-            'Forced back into a <b>second queue</b> after lab results arrive'
-          ], 'Hospital View (Capacity Lost)', [
-            'Paperwork eats <b>5.9 min</b> (<b>9.8 min</b> for seniors) vs 3.9m exam',
-            '<b>3.7%</b> manual prescription error rate',
-            'Local outbreaks (<b>25.8%</b> visits from Pincode 600045) spotted late'
+          <h2 class="hh rv" ${rv(.1)}>Paperwork steals the visit.<br><em class="r">Everything breaks after the cabin.</em></h2>
+          ${dual('Patient View (Rushed & Unclear)', [
+            'Doctor flips through old folders &amp; vitals before looking up',
+            'Paper Rx not checked against stock—surprises hit downstairs',
+            'Positive lab results force a <b>second queue</b> with no next-step directions'
+          ], 'Hospital View (Manual & Disconnected)', [
+            'Only <b>24%</b> type; nurses scan pads into plain PDFs—paperwork eats <b>5.9m</b> (<b>9.8m</b> seniors) vs 3.9m exam',
+            '<b>3.7%</b> manual Rx error rate &amp; missed dose checks for older patients',
+            'Local outbreaks (<b>25.8%</b> visits from Pincode 600045) go unnoticed'
           ], 'prob', .2)}
         </div>
         ${photo('doctor_paperpad.jpg', 'Doctors want eye contact & paper pads—not slow keyboards')}
       </div>
     </div>` },
 
-  { stage: 3, tag: 'Stage 4 · CareFlow Solution & Rollout', src: 'Basis: Pad Vision OCR + on-prem MedGemma simulation (−62% paperwork, <0.5% Rx error, +35 visits/day at 500 OPD/day); 4-wk A/B pilot & rollback.', say: 'Dr. Arvind keeps his paper pad and full eye contact. Nurse Meera snaps one photo—our AI reads it, swaps out-of-stock brands, runs a private dose check inside the hospital, and Dr. Arvind approves in one tap. Later, positive lab results update medicines remotely. And instead of a risky big-bang launch, we roll out progressively: a 4-week A/B pilot in one OPD wing, stage-by-stage expansion with safety gates and instant rollback, and a live guardrail dashboard.',
+  { stage: 3, tag: 'Stage 4 · CareFlow Solution', src: 'Basis: 15-sec pre-consult brief, Vision pad OCR, on-prem MedGemma & async lab loop simulation (−62% paperwork, <0.5% Rx error, +35 visits/day at 500 OPD/day).', say: 'Before examining, Dr. Arvind sees history, Raghavan own-word symptoms, live vitals, an AI summary, and a local Dengue alert—so he keeps 100% eye contact and his paper pad. Nurse Meera snaps one photo: handwriting turns digital, live pharmacy stock is checked inside the room, private on-site AI flags safer doses, and Divya app guides them to Lab or Pharmacy. When lab results turn positive, it alerts the government anonymously, updates medicines remotely, and feeds future outbreak alerts.',
     html: () => `<div class="sl">
-      ${stageKick(4, 'Doctor & Lab · Solution & Plug-In Framework')}
+      ${stageKick(4, 'Doctor & Lab · CareFlow Solution')}
       <div class="story-grid">
         <div class="story-copy">
-          <h2 class="hh rv" ${rv(.1)}>Same paper pad. Zero typing.<br><em>Plugs right into existing software.</em></h2>
-          ${dual('Patient Experience', [
-            '100% eye contact—the <b>3.9-min exam is never rushed</b>',
-            'Private on-site AI catches safer starter doses for age 72',
-            'Lab results update medicines remotely—<b>zero second queue</b>'
-          ], 'Hospital Value & Implementation', [
-            'Paperwork cut 62% (<b>5.9m → 2.2m</b>); Rx errors <b>3.7% → &lt;0.5%</b>',
-            'Unlocks <b>+35 extra OPD visits/day (+₹63 Lakh/yr)</b>',
-            '<b>Progressive A/B Rollout:</b> Wk 1–4 A/B pilot (1 wing, shadow mode) → Wk 5–12 stage rollout (safety gates &amp; instant rollback) → Mo 4+ scale with live guardrail dashboard'
+          <h2 class="hh rv" ${rv(.1)}>15-sec brief. Same paper pad.<br><em>Closed lab &amp; outbreak loop.</em></h2>
+          ${dual('Patient Experience (Safe & Guided)', [
+            '<b>Before exam:</b> History, own-word symptoms, live vitals &amp; AI brief ready—<b>3.9m exam 100% protected</b>',
+            '<b>After exam:</b> Private AI checks senior doses; app guides straight to <b>Lab</b> or <b>Pharmacy</b>',
+            '<b>Remote lab loop:</b> Positive test updates medicines remotely—<b>zero second queue</b>'
+          ], 'Hospital Value (Smart Clinical Loop)', [
+            '<b>1-tap pad photo</b> digitizes Rx &amp; checks <b>live pharmacy stock</b> inside the cabin',
+            '<b>Pincode cluster loop:</b> Early doctor alert, auto-drafted <b>anonymous Govt report</b> &amp; future patient alerts',
+            'Paperwork cut <b>62%</b> (<b>5.9m → 2.2m</b>), Rx errors <b>3.7% → &lt;0.5%</b>, <b>+35 visits/day (+₹63L/yr)</b>'
           ], 'sol', .2)}
           ${demoBtn('Live Demo: Doctor & Lab')}
         </div>
-        <figure class="sphoto rv" ${rv(.25)} style="background:#F8FAFC">
-          <svg viewBox="0 0 520 325" style="display:block;width:100%;height:auto" role="img" aria-label="Paper pad to digital workflow and plug-in architecture">
-            <rect width="520" height="325" fill="#F8FAFC"/>
-            <!-- Top Layer: People -->
-            <rect x="20" y="18" width="480" height="78" rx="14" fill="#FEF6DC" stroke="#F5C451" stroke-width="1.8"/>
-            <text x="38" y="42" font-size="11" font-weight="800" fill="#92400E" letter-spacing="1">1 · NATURAL WORKFLOW (ZERO TYPING)</text>
-            <rect x="38" y="52" width="136" height="32" rx="8" fill="#fff" stroke="#FDE68A"/>
-            <text x="106" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#14232B">📝 Doctor Paper Pad</text>
-            <text x="186" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="#B45309">→</text>
-            <rect x="198" y="52" width="136" height="32" rx="8" fill="#fff" stroke="#FDE68A"/>
-            <text x="266" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#14232B">📸 Nurse 1-Tap Snap</text>
-            <text x="346" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="#B45309">→</text>
-            <rect x="358" y="52" width="126" height="32" rx="8" fill="#DCFCE7" stroke="#86EFAC"/>
-            <text x="421" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">✍️ 1-Tap Approve</text>
-
-            <!-- Arrow down -->
-            <text x="260" y="114" text-anchor="middle" font-size="15" font-weight="800" fill="#0F766E">↓  CareFlow AI Plug-In Layer  ↓</text>
-
-            <!-- Middle Layer: CareFlow AI -->
-            <rect x="20" y="122" width="480" height="78" rx="14" fill="#E3F4F1" stroke="#0F766E" stroke-width="2"/>
-            <text x="38" y="146" font-size="11" font-weight="800" fill="#0B4F4A" letter-spacing="1">2 · PRIVATE AI &amp; SMART CHECKS</text>
-            <rect x="38" y="156" width="136" height="32" rx="8" fill="#fff" stroke="#99F6E4"/>
-            <text x="106" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">👁️ Vision Pad Reader</text>
-            <rect x="192" y="156" width="136" height="32" rx="8" fill="#fff" stroke="#99F6E4"/>
-            <text x="260" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">🔒 On-Site MedGemma</text>
-            <rect x="346" y="156" width="136" height="32" rx="8" fill="#fff" stroke="#99F6E4"/>
-            <text x="414" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">🔁 Live Stock Swap</text>
-
-            <!-- Arrow down -->
-            <text x="260" y="218" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">↓  Existing Hospital APIs (FHIR / HL7)  ↓</text>
-
-            <!-- Bottom Layer: Existing Software -->
-            <rect x="20" y="226" width="480" height="80" rx="14" fill="#fff" stroke="#CBD5E1" stroke-width="1.8"/>
-            <text x="38" y="250" font-size="11" font-weight="800" fill="#475569" letter-spacing="1">3 · EXISTING HOSPITAL SOFTWARE (NOTHING REPLACED)</text>
-            <rect x="38" y="260" width="136" height="32" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
-            <text x="106" y="280" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">🏥 Patient EHR / HIS</text>
-            <rect x="192" y="260" width="136" height="32" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
-            <text x="260" y="280" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">🧪 Lab System (LIS)</text>
-            <rect x="346" y="260" width="136" height="32" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
-            <text x="414" y="280" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">💊 Pharmacy Inventory</text>
-          </svg>
-          <figcaption>Zero rip-and-replace: CareFlow plugs right into existing hospital systems</figcaption>
-        </figure>
+        ${photo('pad_snap_tablet.jpg', '1-tap pad capture while Dr. Arvind keeps full eye contact')}
       </div>
     </div>` },
 
@@ -692,7 +650,7 @@ const SLIDES = [
 
   { stage: 4, tag: 'Business Value & ROI', src: 'Basis: Scale-free % lifts from n = 1,000 simulation; rupee benchmark modelled at 500 OPD/day × 300 days/yr (₹26L setup, ₹9L/yr Opex → ~₹78.75L/yr net).', say: 'Because every hospital is a different size, we measure impact in scale-free percentages first: 48 percent faster visits, 7 percent extra doctor capacity, an 11.4 point jump in pharmacy capture, and 43 percent higher patient satisfaction. Applied to a typical 500-OPD-a-day hospital, that projects roughly 78.75 lakh a year in net contribution and a 4.5-month payback—verified through our A/B pilot before full rollout.',
     html: () => `<div class="sl">
-      ${stageKick(5, 'Business Value & Measurable ROI')}
+      ${stageKick(5, 'Business Value, ROI & Rollout')}
       <h2 class="hh rv" ${rv(.1)}>Percentage-first impact.<br><em>Scales to any hospital size.</em></h2>
       <div class="mts" style="--n:4">
         <div class="mt" ${rv(.2)}><label>End-to-end visit time</label><div class="to">−48%</div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">97.7 → 50.5 min (exam protected)</div></div>
@@ -700,7 +658,7 @@ const SLIDES = [
         <div class="mt" ${rv(.5)}><label>Pharmacy capture</label><div class="to">+11.4<small> pp</small></div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">83.1% → 94.5% in-house</div></div>
         <div class="mt" ${rv(.65)}><label>Patient satisfaction</label><div class="to">+43%</div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">CSAT 3.04 → 4.35 / 5</div></div>
       </div>
-      <div class="ins rv" ${rv(.8)}><p style="margin:0">📊 <b>Illustrative 500-OPD/day hospital benchmark:</b> Projects <b>~₹78.75L/yr net contribution</b> (after ₹9L/yr running cost) and <b>~4.5-month payback</b> on ₹26L setup — measured via controlled A/B pilot with safety guardrails (exam ≥ 3.9m, Rx error &lt;0.5%).</p></div>
+      <div class="ins rv" ${rv(.8)}><p style="margin:0">📊 <b>500-OPD/day Benchmark:</b> Projects <b>~₹78.75L/yr net gain</b> (after ₹9L/yr Opex) &amp; <b>~4.5-month payback</b> on ₹26L setup.<br>🚀 <b>Whole-System Progressive Rollout:</b> Wk 1–4 A/B pilot (1 wing, shadow mode) → Wk 5–12 stage rollout (safety gates &amp; instant rollback) → Mo 4+ hospital-wide with live guardrail dashboard (exam ≥ 3.9m, Rx error &lt;0.5%).</p></div>
     </div>` },
 
   /* ---------------- 14. CLOSE ---------------- */
