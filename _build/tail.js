@@ -384,7 +384,7 @@ const dual = (pTitle, pList, hTitle, hList, mode = 'prob', d = .2) => `
 
 const SLIDES = [
   /* ---------------- INTRO (3 SLIDES) ---------------- */
-  { stage: -1, tag: 'Introduction', say: 'Hello everyone. In the next 15 minutes, we will share a real healthcare problem we studied, how CareFlow fixes it with AI agents, and walk one patient—Raghavan, 72—through all five stages live.',
+  { stage: -1, tag: 'Introduction', src: 'Basis: OPD 2030 study (n = 1,000 Indian OPD visits); externally validated by Datta (IJCM 2024, Kolkata, n = 432, 98.6m wait).', say: 'Hello everyone. In the next 15 minutes, we will share a real healthcare problem we studied, how CareFlow fixes it with AI agents, and walk one patient—Raghavan, 72—through all five stages live.',
     html: () => `<div class="sl center hero-bg">
       <div class="kick rv">OPD 2030 · CareFlow</div>
       <h1 class="mega rv" ${rv(.1)}>4 minutes of care.<br><em>90 minutes of waiting.</em></h1>
@@ -392,7 +392,7 @@ const SLIDES = [
       <div class="team rv" ${rv(.4)}>${STAGES.map((s, i) => `<span style="--c:${s.color}">${i + 1} · ${s.name}</span>`).join('')}</div>
     </div>` },
 
-  { stage: -1, tag: 'Problem & Study', say: 'Indian hospitals do not have a medical skill problem—every desk runs fast on its own. We analyzed 1,000 outpatient visits and found a 4-minute doctor exam stretches into 97.7 minutes because patients carry paper from counter to counter, with 1 in 4 visits being exhausting senior cases.',
+  { stage: -1, tag: 'Problem & Study', src: 'Source: OPD 2030 Master Dataset (n = 1,000 OPD visits across 7 specialties); external benchmark: Datta, IJCM 2024 (n = 432).', say: 'Indian hospitals do not have a medical skill problem—every desk runs fast on its own. We analyzed 1,000 outpatient visits and found a 4-minute doctor exam stretches into 97.7 minutes because patients carry paper from counter to counter, with 1 in 4 visits being exhausting senior cases.',
     html: () => `<div class="sl">
       ${kick('Introduction', 'The Problem & Study We Made (n = 1,000 Visits)')}
       <h2 class="hh rv" ${rv(.1)}>Every desk runs fast.<br><em class="r">Patients lose 94 minutes between them.</em></h2>
@@ -406,7 +406,7 @@ const SLIDES = [
       <p class="dnote rv" ${rv(1)}>Published Indian OPD evidence: <b>Datta (IJCM 2024, Kolkata, n=432)</b> observed a <b>98.6-min</b> mean wait—closely matching our 1,000-visit study.</p>
     </div>` },
 
-  { stage: -1, tag: 'Our Vision', say: 'What if the hospital worked around the patient instead of the patient chasing the hospital? By combining AI, Agentic AI, and analytical models—while keeping doctors and nurses firmly in charge—we can transform this entire journey. Let us walk Raghavan, 72, and his daughter Divya through all five stages live and see both the patient experience and the hospital impact.',
+  { stage: -1, tag: 'Our Vision', src: 'Basis: Human-in-the-loop Agentic AI combining K-Means (K = 3), clinical range rules & on-premise safety checks.', say: 'What if the hospital worked around the patient instead of the patient chasing the hospital? By combining AI, Agentic AI, and analytical models—while keeping doctors and nurses firmly in charge—we can transform this entire journey. Let us walk Raghavan, 72, and his daughter Divya through all five stages live and see both the patient experience and the hospital impact.',
     html: () => `<div class="sl">
       ${kick('Introduction', 'A Better Way Forward')}
       <div class="story-grid">
@@ -425,7 +425,7 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 1: BOOKING ---------------- */
-  { stage: 0, tag: 'Stage 1 · Problem Today', say: 'Picture 9 AM in Chennai. Raghavan is 72, has a fever, and feels dizzy. His daughter Divya tries to book an appointment—and hits long English forms and confusing menus. For the hospital, nearly half of patients pile into 9 to 11 AM, and over 1 in 5 booked slots turn into no-shows.',
+  { stage: 0, tag: 'Stage 1 · Problem Today', src: 'Source: OPD 2030 Dataset (n = 589 pre-booked: 21.6% avg no-show, 36.6% at 7d lead; n = 1,000: 46% in 9–11 AM, 7.9% wrong specialty).', say: 'Picture 9 AM in Chennai. Raghavan is 72, has a fever, and feels dizzy. His daughter Divya tries to book an appointment—and hits long English forms and confusing menus. For the hospital, nearly half of patients pile into 9 to 11 AM, and over 1 in 5 booked slots turn into no-shows.',
     html: () => `<div class="sl">
       ${stageKick(1, 'Booking · The Problem Today')}
       <div class="story-grid">
@@ -445,7 +445,7 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 0, tag: 'Stage 1 · CareFlow Solution', say: 'With CareFlow, Divya speaks in Tamil or Hindi for 30 seconds. The AI books the right doctor, reserves a wheelchair, and sends a 24-hour reminder. For the hospital, no-shows drop in half and booking conversion rises. Let us see both Divya and Front Desk Admin live.',
+  { stage: 0, tag: 'Stage 1 · CareFlow Solution', src: 'Basis: Modelled no-show drop (21.6% → 10.7%) backed by Oikonomidi (JAMIA 2023: SMS RR 0.91, phone RR 0.61); 12-wk supervised pilot targets.', say: 'With CareFlow, Divya speaks in Tamil or Hindi for 30 seconds. The AI books the right doctor, reserves a wheelchair, and sends a 24-hour reminder. For the hospital, no-shows drop in half and booking conversion rises. Let us see both Divya and Front Desk Admin live.',
     html: () => `<div class="sl">
       ${stageKick(1, 'Booking · CareFlow Solution')}
       <div class="story-grid">
@@ -467,7 +467,7 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 2: CHECK-IN & WAYFINDING ---------------- */
-  { stage: 1, tag: 'Stage 2 · Problem Today', say: 'Divya and Raghavan arrive at the hospital gate. Today, a 72-year-old in a wheelchair waits 15 minutes at registration, unsure where to sit, where the restroom is, or which corridor leads to the doctor. Because all queues mix together, 1 in 4 senior visits stretch to 148 minutes.',
+  { stage: 1, tag: 'Stage 2 · Problem Today', src: 'Source: OPD 2030 Dataset (n = 1,000: 14.9m avg check-in, 5.8% LWBS; K-Means Cluster 3 = 24.1% of visits averaging 147.7m TAT).', say: 'Divya and Raghavan arrive at the hospital gate. Today, a 72-year-old in a wheelchair waits 15 minutes at registration, unsure where to sit, where the restroom is, or which corridor leads to the doctor. Because all queues mix together, 1 in 4 senior visits stretch to 148 minutes.',
     html: () => `<div class="sl">
       ${stageKick(2, 'Check-In · The Problem Today')}
       <div class="story-grid">
@@ -487,7 +487,7 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 1, tag: 'Stage 2 · CareFlow Solution', say: 'At Gate 1, Divya scans one QR code. Instantly she feels secure: a wheelchair concierge greets them, and a live hospital map appears on her phone and the lobby kiosk—showing the doctor room, senior lounge, accessible restrooms, canteen, and help desk. Behind the scenes, K-Means routes patients into 3 lanes.',
+  { stage: 1, tag: 'Stage 2 · CareFlow Solution', src: 'Basis: K-Means (K = 3) lane simulation on n = 1,000 visits (check-in 14.9 → 2.3m; senior TAT 147.7 → 75.8m; LWBS <1%).', say: 'At Gate 1, Divya scans one QR code. Instantly she feels secure: a wheelchair concierge greets them, and a live hospital map appears on her phone and the lobby kiosk—showing the doctor room, senior lounge, accessible restrooms, canteen, and help desk. Behind the scenes, K-Means routes patients into 3 lanes.',
     html: () => `<div class="sl">
       ${stageKick(2, 'Check-In · CareFlow Solution')}
       <div class="story-grid">
@@ -509,7 +509,7 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 3: TRIAGE & SAFETY ---------------- */
-  { stage: 2, tag: 'Stage 3 · Problem Today', say: 'At triage, Divya is asked to repeat her father symptoms all over again while digging through a thick folder of old prescriptions. Our 1,000-visit analysis shows 26.7% of seniors arrive with missing medicine lists—nearly three times higher than younger patients—and over half of caregivers prefer Tamil or Hindi.',
+  { stage: 2, tag: 'Stage 3 · Problem Today', src: 'Source: OPD 2030 Dataset (n = 1,000: 60+ missing meds 26.7% vs <60 9.2% = 2.9×; language 56.8% Tamil, 33.9% English, 9.3% Hindi/Telugu).', say: 'At triage, Divya is asked to repeat her father symptoms all over again while digging through a thick folder of old prescriptions. Our 1,000-visit analysis shows 26.7% of seniors arrive with missing medicine lists—nearly three times higher than younger patients—and over half of caregivers prefer Tamil or Hindi.',
     html: () => `<div class="sl">
       ${stageKick(3, 'Triage · The Problem Today')}
       <div class="story-grid">
@@ -529,7 +529,7 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 2, tag: 'Stage 3 · CareFlow Solution', say: 'With CareFlow, Divya tells us once—never twice. The triage nurse sees home symptoms and Raghavan daily BP pill pre-loaded in Tamil or Hindi, logs vitals in one tap, and pushes a 15-second brief straight to Dr. Arvind desk before the door opens.',
+  { stage: 2, tag: 'Stage 3 · CareFlow Solution', src: 'Basis: Pre-loaded intake + deterministic clinical range rules (no AI diagnosis); simulated missing meds 26.7% → <5% & cabin rework 2m → 30s.', say: 'With CareFlow, Divya tells us once—never twice. The triage nurse sees home symptoms and Raghavan daily BP pill pre-loaded in Tamil or Hindi, logs vitals in one tap, and pushes a 15-second brief straight to Dr. Arvind desk before the door opens.',
     html: () => `<div class="sl">
       ${stageKick(3, 'Triage · CareFlow Solution')}
       <div class="story-grid">
@@ -551,7 +551,7 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 4: DOCTOR CABIN & LAB ---------------- */
-  { stage: 3, tag: 'Stage 4 · Problem Today', say: 'Inside the doctor cabin, only 24% of Indian doctors type into computers—they prefer paper pads. So paperwork eats 5.9 minutes on average, and 9.8 minutes for seniors—more than twice the 4-minute exam. And when lab results come back positive, seniors are forced into a second waiting line.',
+  { stage: 3, tag: 'Stage 4 · Problem Today', src: 'Source: Indian OPD EHR benchmarks (~24% typing); OPD 2030 Dataset (n = 1,000: 3.9m exam vs 5.9m/9.8m paperwork; 3.7% Rx error; 25.8% Pincode 600045).', say: 'Inside the doctor cabin, only 24% of Indian doctors type into computers—they prefer paper pads. So paperwork eats 5.9 minutes on average, and 9.8 minutes for seniors—more than twice the 4-minute exam. And when lab results come back positive, seniors are forced into a second waiting line.',
     html: () => `<div class="sl">
       ${stageKick(4, 'Doctor & Lab · The Problem Today')}
       <div class="story-grid">
@@ -571,7 +571,7 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 3, tag: 'Stage 4 · CareFlow Solution & Rollout', say: 'Dr. Arvind keeps his paper pad and full eye contact. Nurse Meera snaps one photo—our AI reads it, swaps out-of-stock brands, runs a private dose check inside the hospital, and Dr. Arvind approves in one tap. Later, positive lab results update medicines remotely. And instead of a risky big-bang launch, we roll out progressively: a 4-week A/B pilot in one OPD wing, stage-by-stage expansion with safety gates and instant rollback, and a live guardrail dashboard.',
+  { stage: 3, tag: 'Stage 4 · CareFlow Solution & Rollout', src: 'Basis: Pad Vision OCR + on-prem MedGemma simulation (−62% paperwork, <0.5% Rx error, +35 visits/day at 500 OPD/day); 4-wk A/B pilot & rollback.', say: 'Dr. Arvind keeps his paper pad and full eye contact. Nurse Meera snaps one photo—our AI reads it, swaps out-of-stock brands, runs a private dose check inside the hospital, and Dr. Arvind approves in one tap. Later, positive lab results update medicines remotely. And instead of a risky big-bang launch, we roll out progressively: a 4-week A/B pilot in one OPD wing, stage-by-stage expansion with safety gates and instant rollback, and a live guardrail dashboard.',
     html: () => `<div class="sl">
       ${stageKick(4, 'Doctor & Lab · Solution & Plug-In Framework')}
       <h2 class="hh rv" ${rv(.1)}>Same paper pad. Zero typing.<br><em>Plugs right into existing software.</em></h2>
@@ -588,7 +588,7 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 5: PHARMACY, HOME & ROI ---------------- */
-  { stage: 4, tag: 'Stage 5 · Problem Today', say: 'The last mile is where hospitals lose 15 to 20% of pharmacy sales. Exhausted families face a 20-minute pharmacy line, get turned away for out-of-stock brands—cutting capture to 47.5%—and go home anxious, forgetting half the verbal instructions.',
+  { stage: 4, tag: 'Stage 5 · Problem Today', src: 'Source: OPD 2030 Dataset (n = 1,000: 20.7m pharmacy wait; in-stock capture 86.2% vs stock-out 47.5% at 28m wait; baseline CSAT 3.04 / 5).', say: 'The last mile is where hospitals lose 15 to 20% of pharmacy sales. Exhausted families face a 20-minute pharmacy line, get turned away for out-of-stock brands—cutting capture to 47.5%—and go home anxious, forgetting half the verbal instructions.',
     html: () => `<div class="sl">
       ${stageKick(5, 'Pharmacy & Home · The Problem Today')}
       <div class="story-grid">
@@ -608,7 +608,7 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 4, tag: 'Stage 5 · CareFlow Solution', say: 'With CareFlow, stock is swapped inside the cabin, so the order goes straight to Senior Counter P-14. Divya picks up a pre-packed bag in 2 minutes while Dad stays seated, and receives a calm Tamil and Hindi WhatsApp care plan with a Day-3 nurse check-in.',
+  { stage: 4, tag: 'Stage 5 · CareFlow Solution', src: 'Basis: In-cabin swap + #P-14 pre-pack simulation (stock-out capture 47.5% → 82.5%; overall 83.1% → 94.5%); care plan stays active if bought outside.', say: 'With CareFlow, stock is swapped inside the cabin, so the order goes straight to Senior Counter P-14. Divya picks up a pre-packed bag in 2 minutes while Dad stays seated, and receives a calm Tamil and Hindi WhatsApp care plan with a Day-3 nurse check-in.',
     html: () => `<div class="sl">
       ${stageKick(5, 'Pharmacy & Home · CareFlow Solution')}
       <div class="story-grid">
@@ -629,7 +629,7 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 4, tag: 'End-to-End Impact', say: 'Put all five stages together. Every single patient gets 47 minutes of their life back—dropping total hospital time from 97.7 minutes to 50.5 minutes, while keeping the 3.9-minute doctor exam 100% protected.',
+  { stage: 4, tag: 'End-to-End Impact', src: 'Source: Stage simulation on n = 1,000 visits (Check-in −12.6m, Lobby −12.3m, Triage −1.3m, Paperwork −3.7m, Pharmacy −17.3m; 3.9m exam untouched).', say: 'Put all five stages together. Every single patient gets 47 minutes of their life back—dropping total hospital time from 97.7 minutes to 50.5 minutes, while keeping the 3.9-minute doctor exam 100% protected.',
     html: () => `<div class="sl">
       ${stageKick(5, 'End-to-End Impact · Time Given Back')}
       <h2 class="hh rv" ${rv(.1)}>47 minutes given back<br><em>to every patient.</em></h2>
@@ -643,7 +643,7 @@ const SLIDES = [
       <div class="nums rv" ${rv(.8)}><div class="num"><b class="t">97.7 → 50.5 min</b><span>start to finish (−48% faster, 3.9m doctor exam untouched)</span></div></div>
     </div>` },
 
-  { stage: 4, tag: 'Business Value & ROI', say: 'Because every hospital is a different size, we measure impact in scale-free percentages first: 48 percent faster visits, 7 percent extra doctor capacity, an 11.4 point jump in pharmacy capture, and 43 percent higher patient satisfaction. Applied to a typical 500-OPD-a-day hospital, that projects roughly 78.75 lakh a year in net contribution and a 4.5-month payback—verified through our A/B pilot before full rollout.',
+  { stage: 4, tag: 'Business Value & ROI', src: 'Basis: Scale-free % lifts from n = 1,000 simulation; rupee benchmark modelled at 500 OPD/day × 300 days/yr (₹26L setup, ₹9L/yr Opex → ~₹78.75L/yr net).', say: 'Because every hospital is a different size, we measure impact in scale-free percentages first: 48 percent faster visits, 7 percent extra doctor capacity, an 11.4 point jump in pharmacy capture, and 43 percent higher patient satisfaction. Applied to a typical 500-OPD-a-day hospital, that projects roughly 78.75 lakh a year in net contribution and a 4.5-month payback—verified through our A/B pilot before full rollout.',
     html: () => `<div class="sl">
       ${stageKick(5, 'Business Value & Measurable ROI')}
       <h2 class="hh rv" ${rv(.1)}>Percentage-first impact.<br><em>Scales to any hospital size.</em></h2>
@@ -657,7 +657,7 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- 14. CLOSE ---------------- */
-  { stage: 4, tag: 'Closing', say: 'Raghavan and Divya are back home in under an hour—medicines in hand, instructions in Tamil and Hindi, and zero repeat lines. Same doctors, same paper pad—we just gave patients their time back. Thank you, we are happy to take questions.',
+  { stage: 4, tag: 'Closing', src: 'OPD 2030 · CareFlow — Figures from n = 1,000 modelled dataset & published Indian OPD studies (Datta IJCM 2024; Oikonomidi JAMIA 2023).', say: 'Raghavan and Divya are back home in under an hour—medicines in hand, instructions in Tamil and Hindi, and zero repeat lines. Same doctors, same paper pad—we just gave patients their time back. Thank you, we are happy to take questions.',
     html: () => `<div class="sl">
       <div class="story-grid">
         <div class="story-copy">
@@ -691,9 +691,9 @@ function renderDeck() {
     </div>
     <div class="dk-body">${sl.html()}<div class="dk-notes ${notesOn ? 'show' : ''}"><small>Speaking Cue · ${sg === -1 ? 'Introduction' : 'Stage ' + (sg + 1) + ' (' + STAGES[sg].name + ')'}</small>${sl.say}</div></div>
     <div class="dk-bot">
-      <span>${sl.tag}</span>
+      <span class="dk-src">${sl.src || sl.tag}</span>
       <div class="dk-dots">${same.map(x => `<i class="${x[1] === slideIdx ? 'on' : x[1] < slideIdx ? 'p' : ''}"></i>`).join('')}</div>
-      <span></span>
+      <span class="dk-pg">${slideIdx + 1} / ${SLIDES.length}</span>
     </div>`;
   fitGraphs();
 }
