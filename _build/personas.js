@@ -447,25 +447,39 @@ function renderPersonaDemo() {
     return;
   }
 
-  // STEP 8: Divya in Waiting Area paying via UPI
+  // STEP 8: Divya in Waiting Area choosing pickup vs outside + UPI
   if (S.step === 8 && p === 'patient') {
     const meds = getActiveMeds();
-    const total = 600 + meds.reduce((a, m) => a + m.price, 0);
-    phone('CareFlow • Priority Pharmacy Pickup', 'Divya (Waiting Area)', `
-      <div class="card ${S.paid ? 'green' : 'amber'}">
-        <h4>Bag Ready at Counter #P-14 <span class="pill ${S.paid ? 'g' : 'a'}">${S.paid ? 'Paid ✓' : 'Ready in 2 min'}</span></h4>
-        <p class="muted" style="margin:4px 0 0">Dad can stay seated. Collect the pre-packed bag once paid.</p>
-      </div>
+    const outside = S.pharmacyChoice === 'outside';
+    const medCost = meds.reduce((a, m) => a + m.price, 0);
+    const total = outside ? 600 : 600 + medCost;
+    phone('CareFlow • Medicines & Payment', 'Divya (Waiting Area)', `
+      ${pharmacyChoiceChips()}
+      ${outside ? `
+        <div class="ok"><b>Buying outside selected</b><br>Use Dr. Arvind's signed prescription at any pharmacy. Your Tamil/Hindi care plan &amp; Day-3 check-in stay active.</div>
+      ` : `
+        <div class="card ${S.paid ? 'green' : 'amber'}">
+          <h4>Bag Ready at Counter #P-14 <span class="pill ${S.paid ? 'g' : 'a'}">${S.paid ? 'Paid ✓' : 'Ready in 2 min'}</span></h4>
+          <p class="muted" style="margin:4px 0 0">Dad can stay seated. Collect the pre-packed bag once paid.</p>
+        </div>
+      `}
       <div class="card">
         <h4>Unified Bill — ₹${total}</h4>
-        <p class="muted" style="margin:4px 0">Consultation: ₹600 • Medicines (${meds.length}): ₹${total - 600}</p>
+        <p class="muted" style="margin:4px 0">Consultation: ₹600 • ${outside ? 'Medicines: Buying outside (₹0)' : `Medicines (${meds.length}): ₹${medCost}`}</p>
         ${S.paid
-          ? `<div class="ok">✓ Paid ₹${total} via UPI. Show this screen at Counter #P-14.</div>`
+          ? `<div class="ok">✓ Paid ₹${total} via UPI.${outside ? '' : ' Show this screen at Counter #P-14.'}</div>`
           : `<button class="btn ok-btn" id="patPayBtn" style="width:100%;margin-top:6px">Pay ₹${total} via UPI</button>`}
       </div>
+      <button class="btn sm" id="patGo9" style="width:100%">View Home Care Plan →</button>
       <button class="btn ghost sm" data-persona="pharmacy" style="width:100%">← Switch to Pharmacist Screen</button>
-    `, `<span class="pill ${S.paid ? 'g' : 'a'}">${S.paid ? 'Paid' : 'Counter #P-14'}</span>`);
+    `, `<span class="pill ${S.paid ? 'g' : outside ? 't' : 'a'}">${S.paid ? 'Paid' : outside ? 'Outside Rx' : 'Counter #P-14'}</span>`);
+    document.querySelectorAll('[data-ph-choice]').forEach(b => b.onclick = () => {
+      if (S.pharmacyChoice !== b.dataset.phChoice) S.paid = false;
+      S.pharmacyChoice = b.dataset.phChoice;
+      render();
+    });
     if ($('#patPayBtn')) $('#patPayBtn').onclick = () => { S.paid = true; render(); };
+    if ($('#patGo9')) $('#patGo9').onclick = () => { S.step = 9; render(); };
     return;
   }
 
@@ -476,7 +490,7 @@ function renderPersonaDemo() {
       <div class="grid2">
         <div class="card ${d === 'worse' ? 'red' : 'green'}">
           <h4>Raghavan S. (72M) <span class="pill ${d === 'worse' ? 'r' : d ? 'g' : 'a'}">${d === 'worse' ? '🚨 Escalated — Call in 30m' : d ? 'On Track (' + d + ')' : 'Awaiting Day-3 Reply'}</span></h4>
-          <p style="margin:6px 0 0"><b>Care Plan Sent:</b> App + WhatsApp (${langLabel})</p>
+          <p style="margin:6px 0 0"><b>Care Plan Sent:</b> App + WhatsApp (${langLabel}) • <i>Active regardless of where medicines were bought</i></p>
           <p class="muted" style="margin:4px 0 0">${d === 'worse' ? 'Divya reported symptoms are WORSE. Urgent nurse callback triggered with 30-minute SLA.' : d ? `Divya replied "${d.toUpperCase()}". Review stays booked for 15 Dec.` : 'Automated Day-3 message sent in Tamil, Hindi & English.'}</p>
         </div>
         <div class="card">

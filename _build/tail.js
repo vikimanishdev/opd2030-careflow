@@ -282,15 +282,16 @@ function getGraph() {
     return g;
   }
   if (s === 8) {
+    const out = S.pharmacyChoice === 'outside';
     return { nodes: [
-      nd('n1', 'rule', '📥', 'Order at Counter #P-14', `${getActiveMeds().length} medicines queued`, 0, 1),
-      nd('n2', 'decision', '🏥', 'Buying here?', 'Most do: stock fixed in the cabin', 1, 1),
-      nd('n3', 'agent', '💬', 'WhatsApp care plan', 'If medicines are bought outside', 2, 0, 'dim'),
-      nd('n4', 'rule', '📦', 'Pre-pack the bag', 'Ready before she arrives', 2, 1),
-      nd('n5', 'rule', '🧾', 'One unified bill', 'Consultation + medicines', 3, 1),
-      nd('n6', 'human', '💳', 'Divya pays by UPI', S.paid ? 'Paid' : 'Waiting for the tap', 4, 1, S.paid ? 'done' : 'hitl'),
-      nd('n7', 'end', '🎉', 'Bag handed over', '2 minutes, Raghavan stays seated', 5, 1, S.paid ? 'done' : 'idle')
-    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'No', true), ed('n2', 'n4', 'Yes'), ed('n4', 'n5'), ed('n5', 'n6'), ed('n6', 'n7')] };
+      nd('n1', 'rule', '📥', 'Signed prescription', `${getActiveMeds().length} active medicines`, 0, 1),
+      nd('n2', 'decision', '🏥', 'Buying here?', out ? 'Divya chose Buy Outside' : 'Divya chose Counter #P-14', 1, 1),
+      nd('n3', 'agent', '💬', 'Outside Rx + Care Plan', 'Zero pharmacy fee; same follow-up', 2, 0, out ? 'done' : 'dim'),
+      nd('n4', 'rule', '📦', 'Pre-pack at #P-14', 'Ready in 2 min while Dad sits', 2, 2, out ? 'dim' : 'done'),
+      nd('n5', 'rule', '🧾', 'One unified bill', out ? 'Consult only (₹600)' : 'Consult + medicines', 3, 1),
+      nd('n6', 'human', '💳', 'Divya pays by UPI', S.paid ? 'Paid ✓' : 'Waiting for UPI tap', 4, 1, S.paid ? 'done' : 'hitl'),
+      nd('n7', 'end', '🎉', out ? 'Care plan active' : 'Bag handed over', out ? 'Same follow-up either way' : '2 min, Raghavan stays seated', 5, 1, S.paid || out ? 'done' : 'idle')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'Outside', !out), ed('n2', 'n4', 'Pick up', out), ed('n3', 'n5', '', !out), ed('n4', 'n5', '', out), ed('n5', 'n6'), ed('n6', 'n7')] };
   }
   if (s === 9) {
     const d = S.day3Check, pos = S.optionalLab && S.labResult === 'positive';

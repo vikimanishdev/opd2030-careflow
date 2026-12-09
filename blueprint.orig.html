@@ -608,6 +608,7 @@ function createInitialState() {
     idspSubmitted: false,
     postLabApproved: false,
     // Step 8: Pharmacy
+    pharmacyChoice: 'hospital',
     paid: false,
     // Step 9: Follow-up
     mobileTab: 'app', // 'app' | 'wa'
@@ -1255,30 +1256,50 @@ function step7LabPostRx() {
 /* ============================================================================
    STEP 8: PHARMACY
    ============================================================================ */
+function pharmacyChoiceChips() {
+  return `<div class="chips" role="group" aria-label="Where to get medicines">
+    <button class="chip ${S.pharmacyChoice !== 'outside' ? 'sel' : ''}" data-ph-choice="hospital">🏥 Pick up here (Counter #P-14)</button>
+    <button class="chip ${S.pharmacyChoice === 'outside' ? 'sel' : ''}" data-ph-choice="outside">🏪 Buy outside (Patient choice)</button>
+  </div>`;
+}
+
 function step8Pharmacy() {
   const meds = getActiveMeds();
+  const outside = S.pharmacyChoice === 'outside';
   const medTotal = meds.reduce((a, m) => a + m.price, 0);
-  const grandTotal = 600 + medTotal;
+  const grandTotal = outside ? 600 : 600 + medTotal;
 
-  desk('Senior Priority Pharmacy Counter #P-14', 'Pre-Packed & Unified Bill • 2-Min Pickup', `
-    <div class="ok"><b>Zero 25-Min Queue:</b> Order routed to Priority Counter <b>#P-14</b> the second Dr. Arvind tapped Approve. Raghavan stays seated while Divya picks up the pre-packed bag.</div>
+  desk('Senior Priority Pharmacy Counter #P-14', 'Pre-Packed & Patient Choice • 2-Min Pickup', `
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><b>Where is Divya getting the medicines?</b><div class="muted">Patient choice is always respected — care plan &amp; follow-up stay identical either way.</div></div>
+      ${pharmacyChoiceChips()}
+    </div>
+    ${outside
+      ? `<div class="ok"><b>Outside purchase selected:</b> No hospital pharmacy charge. Signed prescription, Tamil/Hindi care plan, and Day-3 nurse follow-up remain 100% available.</div>`
+      : `<div class="ok"><b>Zero 25-Min Queue:</b> Order routed to Priority Counter <b>#P-14</b> the second Dr. Arvind tapped Approve. Raghavan stays seated while Divya picks up the pre-packed bag.</div>`}
     <table>
       <tr><th>Active Medication</th><th>Schedule</th><th>Status</th><th>Price</th></tr>
-      ${meds.map(m => `<tr><td><b>${m.name}</b></td><td class="muted">${m.dose}</td><td><span class="pill g">${m.tag}</span></td><td><b>₹${m.price}</b></td></tr>`).join('')}
+      ${meds.map(m => `<tr><td><b>${m.name}</b></td><td class="muted">${m.dose}</td><td><span class="pill ${outside ? 's' : 'g'}">${outside ? 'Signed Rx for outside' : m.tag}</span></td><td><b>${outside ? '—' : '₹' + m.price}</b></td></tr>`).join('')}
     </table>
     <div class="card">
-      <h4>Unified OPD Bill <span class="pill t">1 Counter • 1 Payment</span></h4>
+      <h4>Unified OPD Bill <span class="pill t">${outside ? 'Consultation Only' : '1 Counter • 1 Payment'}</span></h4>
       <div>General Medicine Consultation (Dr. Arvind Menon): <b>₹600</b></div>
-      <div>Pre-Packed Medicines (${meds.length} items): <b>₹${medTotal}</b></div>
+      <div>${outside ? 'Medicines: <b>Purchased outside (₹0 here)</b>' : `Pre-Packed Medicines (${meds.length} items): <b>₹${medTotal}</b>`}</div>
       <div style="font-size:1.12em;margin-top:6px"><b>Total Payable: ₹${grandTotal}</b></div>
       <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         ${S.paid
           ? `<span class="pill g">✓ Paid ₹${grandTotal} by Divya (UPI)</span>
              <button class="btn sm" id="toStep9">Next: Home Care &amp; Follow-up →</button>`
-          : `<button class="btn ok-btn" id="payBtn">Pay ₹${grandTotal} via UPI (Divya)</button>`}
+          : `<button class="btn ok-btn" id="payBtn">Pay ₹${grandTotal} via UPI (Divya)</button>
+             ${outside ? `<button class="btn ghost sm" id="toStep9">Skip to Home Care Plan →</button>` : ''}`}
       </div>
     </div>
   `);
+  document.querySelectorAll('[data-ph-choice]').forEach(b => b.onclick = () => {
+    if (S.pharmacyChoice !== b.dataset.phChoice) S.paid = false;
+    S.pharmacyChoice = b.dataset.phChoice;
+    notifyWorkflowChanged(); render();
+  });
   if ($('#payBtn')) $('#payBtn').onclick = () => { S.paid = true; notifyWorkflowChanged(); render(); };
   if ($('#toStep9')) $('#toStep9').onclick = () => { S.step = 9; render(); };
 }
@@ -1299,6 +1320,7 @@ function step9FollowUp() {
   if (S.mobileTab === 'app') {
     body = `
       ${tabs}
+      ${S.pharmacyChoice === 'outside' ? `<div class="info" style="font-size:.84em"><b>Purchased outside:</b> Your signed prescription, Tamil/Hindi care plan &amp; Day-3 check-in stay 100% active.</div>` : ''}
       ${isPos ? `
         <div class="ok" style="border-width:2px">
           <b>📊 Cohort Recovery Reassurance (Pincode 600045)</b><br>
@@ -1380,6 +1402,7 @@ function step10Results() {
         <div><b>~₹${netGain} Lakh/yr</b><br><span class="muted">Projected net contribution</span></div>
       </div>
     </div>
+    <p class="muted" style="margin:0;font-size:.85em">Note: Scale simulator figures are modelled projections from our 1,000-visit dataset (20.7 → 3.4m pharmacy wait; 83.1% → 94.5% capture), not measured live hospital results.</p>
     <div class="ok"><b>Nothing to replace:</b> It works with the hospital's existing software. It costs ₹26 lakh to set up and ₹9 lakh a year to run. Raghavan &amp; Divya are home in under 55 minutes with medicines in hand and zero repeat queues.</div>
   `);
   $('#volSlider').oninput = e => { S.opdVol = +e.target.value; notifyWorkflowChanged(); render(); $('#volSlider').focus(); };
