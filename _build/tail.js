@@ -417,7 +417,7 @@ const SLIDES = [
             ${cd('📊', 'Analytics', 'Spots delays and risks before they hit.', .4)}
             ${cd('❤️', 'Human Care', 'Doctors stay focused; families feel safe.', .5)}
           </div>
-          <div class="ins rv" ${rv(.65)}>✨ <b>Next:</b> Follow <b>Raghavan (72) &amp; Divya</b> live—stage by stage, from both the <b>Patient</b> and <b>Hospital</b> lens.</div>
+          <div class="ins rv" ${rv(.65)}><p style="margin:0">✨ <b>Next:</b> Follow <b>Raghavan (72) &amp; Divya</b> live—stage by stage, from both the <b>Patient</b> and <b>Hospital</b> lens.</p></div>
         </div>
         ${photo('intro_journey.jpg', 'A calm, connected outpatient journey—let us see how it works', .25)}
       </div>

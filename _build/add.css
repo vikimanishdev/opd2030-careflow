@@ -185,7 +185,7 @@ body:not([data-view=present]) #deck{display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:3vw;width:100%;align-items:start}
 .two h5{margin:0 0 1.2vh;font-size:clamp(13px,1.35vw,20px);color:#14232B}
 .two h5 small{display:block;color:var(--mu);font-weight:500;font-size:.8em}
-.ins{display:block;line-height:1.45;background:#E3F4F1;border:1px solid #9AD6CE;border-radius:14px;padding:clamp(10px,1.4vh,16px) 1.4vw;font-size:clamp(13px,1.2vw,17px);color:#0B4F4A;font-weight:500}
+.ins{display:block !important;white-space:normal;line-height:1.45;background:#E3F4F1;border:1px solid #9AD6CE;border-radius:14px;padding:clamp(10px,1.4vh,16px) 1.4vw;font-size:clamp(13px,1.2vw,17px);color:#0B4F4A;font-weight:500}
 .ins b{color:#063D39;font-weight:800}
 .ins.r{background:#FFE9EE;border-color:#F7B4C3;color:#8F1239}
 /* alignment: full-width rows share the same left/right edges as the headline */
