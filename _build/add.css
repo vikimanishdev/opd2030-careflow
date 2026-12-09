@@ -254,3 +254,29 @@ body:not([data-view=present]) #deck{display:none}
 .wbar{height:8px;border-radius:999px;background:#E2E8F0;position:relative;overflow:hidden}
 .wbar i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--teal);transition:all .25s}
 .wbar b{position:absolute;top:0;bottom:0;border-radius:999px;background:rgba(15,118,110,.28);transition:all .25s}
+
+/* Sandhya merge: Visit-pass & global 8-destination wayfinding modal */
+.wayfind{flex:none;border:1px solid var(--line);border-radius:13px;padding:10px;background:#fff}
+.wayfind h4{margin:0 0 3px;color:var(--teal-d);font-size:.95em}
+.wayfind .wf-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.wayfind .wf-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:8px 2px;font:600 11px/1.2 Inter,system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;cursor:pointer}
+.wayfind .wf-tabs button svg{width:25px;height:25px;background:none;border-radius:0;color:var(--teal);flex:none}
+.wayfind .wf-tabs button[aria-pressed=true]{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.wayfind svg{display:block;width:100%;height:auto;background:#F0F5F3;border-radius:9px}
+.wayfind .wf-directions{font-size:13px;line-height:1.5;margin:7px 0 0;color:var(--ink)}
+.wayfind .wf-disclaimer{font-size:10px;color:var(--muted);margin-top:5px}
+.wayfind .route{stroke:#0F766E;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:8 5;animation:wfMove 1.3s linear infinite}
+@keyframes wfMove{to{stroke-dashoffset:-26}}
+@media(prefers-reduced-motion:reduce){.wayfind .route{animation:none}}
+.way-top-actions{display:flex;align-items:center;gap:6px;flex:none}
+.way-icon{width:auto;min-width:36px;height:36px;display:flex;align-items:center;gap:4px;padding:0 7px;border:1px solid #ffffff80;border-radius:10px;background:#ffffff18;color:white;font:600 11px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;flex:none}
+.way-icon svg{width:18px;height:18px;flex:none}
+.way-global{position:fixed;right:18px;bottom:18px;z-index:80;border:0;border-radius:999px;background:var(--teal-d);color:white;font:700 13px Inter,system-ui,sans-serif;padding:11px 15px;box-shadow:0 4px 18px #14232b33;cursor:pointer}
+body[data-view=present] .way-global,body:not(.way-available) .way-global{display:none}
+body[data-view=demo]:has(.phone) .way-global{display:none}
+#wayDialog{width:min(440px,calc(100vw - 28px));max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:white;box-shadow:0 14px 60px #14232b55;overflow:auto}
+#wayDialog::backdrop{background:#14232b88}
+.way-dialog-head{position:sticky;top:0;z-index:1;background:var(--teal-d);color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.way-dialog-head small{display:block;font-size:11px;opacity:.85}
+.way-dialog-head button{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:8px;font-size:18px;width:36px;height:36px;cursor:pointer}
+#wayContent{padding:12px}

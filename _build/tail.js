@@ -719,6 +719,7 @@ function goSlide(i) {
 
 function render() {
   document.body.dataset.view = V.view;
+  document.body.classList.toggle('way-available', S.step >= 3);
   location.hash = V.view + '/' + (V.view === 'present' ? slideIdx : S.step);
   $('#dockH').innerHTML = dockHTML();
 
@@ -767,7 +768,7 @@ $('#autoBtn').onclick = () => {
     runAutoStep();
   }, 4000);
 };
-$('#resetBtn').onclick = () => { stopAuto(); S = createInitialState(); render(); };
+$('#resetBtn').onclick = () => { stopAuto(); S = createInitialState(); lastWayRoute = 'gate'; render(); };
 $('#lgChk').onchange = e => { document.body.classList.toggle('large', e.target.checked); };
 $('#langSel').onchange = e => { S.lang = e.target.value; render(); };
 $('#backBtn').onclick = () => { stopAuto(); if (S.step > 0) { S.step--; render(); } };
@@ -778,7 +779,10 @@ $('#nextBtn').onclick = () => {
 };
 
 // Clicks: dock, deck stage chips, demo buttons
+$('#wayClose').onclick = () => $('#wayDialog').close();
+$('#wayDialog').addEventListener('click', e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); } });
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-open-way]')) { openWayfinding(); return; }
   const m = e.target.closest('[data-mode]'); if (m) { setView(m.dataset.mode); return; }
   const g = e.target.closest('[data-stage]'); if (g) { goSlide(firstSlideOf(+g.dataset.stage)); return; }
   const dp = e.target.closest('[data-persona]'); if (dp) { setPersona(S.step, dp.dataset.persona); return; }
@@ -789,6 +793,7 @@ document.addEventListener('click', e => {
 
 // Keyboard
 document.addEventListener('keydown', e => {
+  if ($('#wayDialog') && $('#wayDialog').open) return;
   if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase();
   if (k === 'p') return setView('present');

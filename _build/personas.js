@@ -213,7 +213,7 @@ function renderPersonaDemo() {
       <div class="grid2">
         <div class="card ${S.wheelchair ? 'amber' : 'green'}">
           <h4>Wheelchair Dispatch <span class="pill ${S.wheelchair ? 'a' : 'g'}">${S.wheelchair ? '♿ Wheelchair Ready' : 'Not Needed'}</span></h4>
-          <p style="margin:6px 0 0">${S.wheelchair ? `Staff member assigned at Gate 1 for <b>${S.slot}</b> arrival of Raghavan S. (72M).` : 'Standard express QR walk-in lane.'}</p>
+          <p style="margin:6px 0 0">${S.wheelchair ? `Staff member assigned at Gate 1 for <b>${S.slot}</b> arrival of Raghavan S. (72M).` : 'Gate 2 • Standard express QR walk-in lane.'}</p>
         </div>
         <div class="card green">
           <h4>Caregiver Consent <span class="pill g">Verified ✓</span></h4>
@@ -255,7 +255,7 @@ function renderPersonaDemo() {
       phone('CareFlow • Live Visit & Wait Tracker', 'Raghavan S. • Token #A-14', `
         <div class="card ${S.qrScanned ? 'green' : 'amber'}" style="text-align:center;padding:10px 12px">
           <div style="font-size:.78em;font-weight:800;text-transform:uppercase;color:var(--muted)">Gate Status</div>
-          <div style="font-size:1.12em;font-weight:800;margin:3px 0">${S.triageLogged ? '✓ Triage Done — Head to Cabin 04' : S.qrScanned ? '✓ Checked In! Skip Registration' : 'Show QR #A-14 at Gate 1'}</div>
+          <div style="font-size:1.12em;font-weight:800;margin:3px 0">${S.triageLogged ? '✓ Triage Done — Head to Cabin 04' : S.qrScanned ? '✓ Checked In! Skip Registration' : 'Show QR #A-14 at ' + (S.wheelchair ? 'Gate 1' : 'Gate 2')}</div>
           ${!S.qrScanned ? `<div class="qr-box" style="margin:8px auto">${qrSvg(88412)}</div><p class="muted" style="margin:4px 0 0">Zero paper forms. Scan takes 1 second.</p>` : ''}
         </div>
         ${waitWidget}

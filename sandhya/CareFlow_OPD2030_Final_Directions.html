@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPD 2030 • CareFlow Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F7F9; --card:#FFFFFF; --ink:#14232B; --muted:#5B6B75; --line:#DCE3E8;
+  --teal:#0F766E; --teal-d:#0B4F4A; --teal-l:#E6F4F1;
+  --amber:#B45309; --amber-l:#FEF3C7;
+  --red:#B91C1C; --red-l:#FEE2E2;
+  --green:#15803D; --green-l:#DCFCE7;
+  --indigo:#4338CA; --indigo-l:#EEF2FF;
+  --blue:#1D4ED8; --blue-l:#DBEAFE;
+  --fs:15px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Inter",system-ui,-apple-system,"Noto Sans","Noto Sans Tamil","Noto Sans Devanagari",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:var(--fs);
+  line-height:1.5;
+  overflow-x:hidden;
+}
+body.large{--fs:18px}
+
+/* Top Header */
+header{
+  background:var(--teal-d);
+  color:#fff;
+  padding:12px 22px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+header h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+header .persona-pill{background:rgba(255,255,255,.16);padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+header .spacer{flex:1}
+header label{font-size:12.5px;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;opacity:.92}
+header select{padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#083B37;color:#fff;font-size:12.5px;font-family:inherit}
+header .hbtn{
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.1);
+  color:#fff;
+  border-radius:8px;
+  padding:5px 11px;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  font-family:inherit;
+  transition:background .15s;
+}
+header .hbtn:hover{background:rgba(255,255,255,.22)}
+header .hbtn.active{background:#F59E0B;border-color:#F59E0B;color:#14232B}
+
+/* Sticky 12-Step Progress Bar */
+.steps{
+  display:flex;
+  gap:6px;
+  padding:10px 20px;
+  overflow-x:auto;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+.steps button{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:999px;
+  padding:6px 12px;
+  font-size:12.5px;
+  font-weight:500;
+  cursor:pointer;
+  white-space:nowrap;
+  color:var(--muted);
+  font-family:inherit;
+  transition:all .15s;
+}
+.steps button:hover{border-color:var(--teal);color:var(--teal-d)}
+.steps button.done{background:var(--teal-l);color:var(--teal-d);border-color:#B9E3DD}
+.steps button.done::before{content:'✓ '}
+.steps button.on{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#22C55E);transition:width .3s ease}
+
+/* Centered Stethoscope Mode Toggle Bar */
+.mode-bar{
+  display:flex;
+  justify-content:center;
+  padding:18px 16px 4px;
+}
+.mode-pill{
+  display:inline-flex;
+  align-items:center;
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  padding:5px;
+  gap:4px;
+  box-shadow:0 4px 16px rgba(15,26,32,.06);
+  position:relative;
+}
+.mode-btn{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-family:inherit;
+  font-size:13.5px;
+  font-weight:700;
+  padding:8px 18px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:all .2s ease;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.mode-btn:hover{color:var(--teal-d)}
+.mode-btn.active{
+  background:var(--teal);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(15,118,110,.28);
+}
+.mode-btn.wf.active{
+  background:var(--indigo);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(67,56,202,.28);
+}
+.steth-center{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--teal-l);
+  color:var(--teal-d);
+  border:1.5px solid #B9E3DD;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:all .2s ease;
+  position:relative;
+  flex:none;
+}
+.steth-center:hover{transform:scale(1.06);background:var(--teal);color:#fff;border-color:var(--teal)}
+.steth-center.wf-on{background:var(--indigo-l);color:var(--indigo);border-color:#C7D2FE}
+.steth-center.wf-on:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+
+/* Live Pulse Dot on Toggle when Workflow Updates */
+.live-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#10B981;
+  position:absolute;
+  top:-1px;
+  right:-1px;
+  border:2px solid #fff;
+  display:none;
+}
+.live-dot.show{display:block;animation:pulseRing 1.4s infinite}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}
+  70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}
+  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
+}
+
+/* Full-Screen Single Centered Container */
+main{
+  max-width:1060px;
+  margin:0 auto;
+  padding:16px 20px 24px;
+}
+.stage{
+  display:flex;
+  justify-content:center;
+  width:100%;
+  animation:fadeIn .22s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* Phone & Desk Frames */
+.phone{
+  width:400px;
+  max-width:100%;
+  background:#0F1A20;
+  border-radius:38px;
+  padding:12px;
+  box-shadow:0 14px 36px rgba(15,26,32,.18);
+}
+.phone .screen{
+  background:#fff;
+  border-radius:28px;
+  min-height:600px;
+  max-height:700px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.phone .top{background:var(--teal);color:#fff;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.phone .top small{display:block;font-weight:400;opacity:.88;font-size:12px;margin-top:2px}
+.phone .body{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:11px}
+
+.desk{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 6px 24px rgba(15,26,32,.05);
+}
+.desk .bar{
+  background:#0F1A20;
+  color:#F1F5F9;
+  padding:13px 20px;
+  font-weight:700;
+  font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.desk .bar span.sub{font-weight:500;color:#94A3B8;font-size:12.5px}
+.desk .pad{padding:22px;display:flex;flex-direction:column;gap:16px}
+
+/* Shared UI Primitives */
+.bub{max-width:88%;padding:10px 14px;border-radius:15px;font-size:.94em}
+.bub.a{background:#EEF2F4;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.u{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1.5px solid var(--teal);
+  color:var(--teal-d);
+  background:#fff;
+  border-radius:999px;
+  padding:7px 14px;
+  cursor:pointer;
+  font-size:.88em;
+  font-weight:600;
+  font-family:inherit;
+  transition:all .15s;
+}
+.chip:hover{background:var(--teal-l)}
+.chip.sel{background:var(--teal);color:#fff}
+
+.btn{
+  border:0;
+  background:var(--teal);
+  color:#fff;
+  border-radius:10px;
+  padding:10px 18px;
+  font-size:.92em;
+  font-weight:700;
+  cursor:pointer;
+  font-family:inherit;
+  transition:background .15s,transform .05s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.btn:hover{background:var(--teal-d)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{background:#B8C4CB;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+.btn.ghost:hover{background:var(--teal-l)}
+.btn.ok-btn{background:var(--green)}
+.btn.ok-btn:hover{background:#166534}
+.btn.red-btn{background:var(--red)}
+.btn.red-btn:hover{background:#991B1B}
+.btn.sm{padding:7px 13px;font-size:.84em;border-radius:8px}
+
+.card{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:13px;padding:15px;background:#fff}
+.card.amber{border-left-color:var(--amber);background:#FFFDF7}
+.card.red{border-left-color:var(--red);background:#FFF9F9}
+.card.green{border-left-color:var(--green);background:#F7FEF9}
+.card.indigo{border-left-color:var(--indigo);background:#F8F9FF}
+.card h4{margin:0 0 8px;font-size:.98em;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.muted{color:var(--muted);font-size:.87em}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.75em;font-weight:700;white-space:nowrap}
+.pill.g{background:var(--green-l);color:var(--green)}
+.pill.a{background:var(--amber-l);color:var(--amber)}
+.pill.r{background:var(--red-l);color:var(--red)}
+.pill.i{background:var(--indigo-l);color:var(--indigo)}
+.pill.t{background:var(--teal-l);color:var(--teal-d)}
+.pill.b{background:var(--blue-l);color:var(--blue)}
+.pill.s{background:#E2E8F0;color:#475569}
+
+.note{background:var(--amber-l);border:1px solid #FDE68A;border-radius:11px;padding:11px 14px;font-size:.89em;color:#7A3B05}
+.ok{background:var(--green-l);border:1px solid #BBF7D0;border-radius:11px;padding:11px 14px;font-size:.89em;color:#14532D}
+.info{background:var(--blue-l);border:1px solid #BFDBFE;border-radius:11px;padding:11px 14px;font-size:.89em;color:#1E3A8A}
+.danger{background:var(--red-l);border:1px solid #FECACA;border-radius:11px;padding:11px 14px;font-size:.89em;color:#7F1D1D}
+
+table{width:100%;border-collapse:collapse;font-size:.9em}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.75em;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}.grid5{grid-template-columns:repeat(2,1fr)}}
+
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:720px){.kpi,.kpi.four{grid-template-columns:1fr 1fr}}
+.kpi div{background:var(--teal-l);border-radius:13px;padding:14px;text-align:center}
+.kpi strong{display:block;font-size:1.5em;color:var(--teal-d);font-weight:800}
+.kpi.red div{background:var(--red-l)}
+.kpi.red strong{color:var(--red)}
+
+/* Vitals Tile */
+.vt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px;text-align:center}
+.vt.warn{background:#FFFBEB;border-color:#F59E0B}
+.vt small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.vt b{font-size:14.5px;color:var(--ink)}
+.vt.warn b{color:var(--amber)}
+
+/* Bar Chart */
+.bars{display:flex;gap:16px;align-items:flex-end;height:104px;margin-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;font-size:.82em;text-align:center}
+.bars i{display:block;width:100%;border-radius:7px 7px 0 0;transition:height .35s ease}
+
+/* Story Step 0 Journey Map */
+.st{padding:6px 0 18px;border-bottom:1px solid var(--line)}
+.st h2{margin:3px 0 6px;font-size:1.3em;letter-spacing:-.01em}
+.st p{margin:0 0 12px}
+.st-n{font-size:.74em;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.08em}
+.jm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.jm{grid-template-columns:1fr}}
+.jm .c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:.85em;line-height:1.42}
+.jm .c.hot{background:#FFFAEB;border-color:#F5C99B}
+.jm .t{display:flex;justify-content:space-between;gap:6px;align-items:baseline;margin-bottom:8px}
+.jm .t span{font-size:.84em;font-weight:700;color:var(--teal)}
+.jm .c.hot .t span{color:#C2410C}
+.jm .ph{height:58px;border-radius:10px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:5px;margin-bottom:8px}
+.jm .c.hot .ph{background:#FDE9C8}
+.jm p{margin:3px 0}
+.jm .bs{color:var(--teal-d)}.jm .hd{color:#C2410C}
+
+/* Handwritten Pad & Scan Animation */
+.rx-wrap{position:relative;border:2px dashed #5EEAD4;border-radius:14px;padding:12px;background:#F1F5F9;overflow:hidden}
+.rx-pad{
+  background-color:#FFFDF8;
+  background-image:repeating-linear-gradient(to bottom,transparent 0px,transparent 27px,#E2E8F0 28px);
+  border:1px solid #CBD5E1;
+  border-radius:10px;
+  padding:14px 18px;
+}
+.rx-hand{font-family:"Caveat",cursive;font-size:24px;line-height:1.35;color:#1E293B}
+.rx-hand p{margin:3px 0}
+.scan-overlay{
+  position:absolute;inset:0;background:rgba(15,26,32,.82);backdrop-filter:blur(2px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:10;color:#fff;text-align:center;padding:16px;
+}
+.scan-beam{
+  position:absolute;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,#14B8A6,#22C55E,#14B8A6,transparent);
+  box-shadow:0 0 14px 3px rgba(34,197,94,.75);
+  animation:sweep 1.05s ease-in-out infinite;
+}
+.flash{position:absolute;inset:0;background:#fff;z-index:12;animation:flashOut .4s ease-out forwards;pointer-events:none}
+@keyframes sweep{0%{top:6%}50%{top:92%}100%{top:6%}}
+@keyframes flashOut{0%{opacity:.95}100%{opacity:0}}
+
+/* Collapsible MedGemma Pill */
+.mg-box{border:1px solid var(--line);border-radius:12px;background:#F8FAFC;overflow:hidden}
+.mg-head{width:100%;border:0;background:transparent;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-family:inherit;font-size:.88em;font-weight:700;color:var(--ink);text-align:left}
+.mg-head:hover{background:#F1F5F9}
+.mg-body{padding:13px 14px;background:#fff;border-top:1px solid var(--line);font-size:.88em;display:flex;flex-direction:column;gap:10px}
+
+/* WhatsApp Theme */
+.wa-bg{background:#ECE5DD;padding:12px;display:flex;flex-direction:column;gap:10px;border-radius:14px}
+.wa-msg{background:#fff;border-radius:12px;padding:11px 13px;font-size:.87em;box-shadow:0 1px 2px rgba(0,0,0,.08);max-width:94%}
+.wa-msg.out{background:#DCF8C6;align-self:flex-end;border:1px solid #BBF7D0}
+
+/* ============================================================================
+   NO-CODE VISUAL AGENT WORKFLOW CANVAS (FULL SCREEN, DOT-GRID, CLEAN)
+   ============================================================================ */
+.wf-canvas{
+  width:100%;
+  background-color:#F8FAFC;
+  background-image:radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
+  background-size:22px 22px;
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  box-shadow:0 8px 28px rgba(15,26,32,.05);
+}
+.wf-banner{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  box-shadow:0 2px 8px rgba(15,26,32,.04);
+}
+.wf-banner-left{display:flex;align-items:center;gap:12px}
+.wf-status-dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--indigo)}
+.wf-status-dot.done{background:var(--green)}
+.wf-status-dot.hitl{background:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.22)}
+.wf-status-dot.active{background:var(--indigo);box-shadow:0 0 0 4px rgba(67,56,202,.2)}
+.wf-banner h3{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
+.wf-banner p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+
+/* Flowchart Row (Horizontal on Desktop, Vertical on Mobile) */
+.flow-track{
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  gap:0;
+  padding:14px 4px;
+  overflow-x:auto;
+}
+.flow-node{
+  flex:1;
+  min-width:210px;
+  max-width:265px;
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  box-shadow:0 4px 14px rgba(15,26,32,.05);
+  transition:all .25s ease;
+  position:relative;
+}
+.flow-node.done{border-color:#22C55E;background:#F7FEF9}
+.flow-node.active{border-color:var(--indigo);background:#F8F9FF;box-shadow:0 6px 20px rgba(67,56,202,.12)}
+.flow-node.hitl{border-color:#F59E0B;background:#FFFBEB;box-shadow:0 6px 20px rgba(245,158,11,.14)}
+.flow-node.upcoming{border-color:#DCE3E8;background:#fff;opacity:.82}
+
+.fn-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.fn-icon{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  background:#F1F5F9;
+}
+.flow-node.done .fn-icon{background:#DCFCE7}
+.flow-node.active .fn-icon{background:#EEF2FF}
+.flow-node.hitl .fn-icon{background:#FEF3C7}
+
+.fn-title{font-weight:800;font-size:14.5px;color:var(--ink);line-height:1.25}
+.fn-desc{font-size:12.8px;color:var(--muted);line-height:1.4;flex:1}
+.fn-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
+
+/* Connector Arrow between Nodes */
+.flow-conn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  flex:none;
+}
+.flow-conn svg{width:42px;height:24px;overflow:visible}
+.flow-conn.v-arrow{display:none}
+
+@media(max-width:860px){
+  .flow-track{flex-direction:column;align-items:center;padding:8px 0}
+  .flow-node{width:100%;max-width:440px}
+  .flow-conn.h-arrow{display:none}
+  .flow-conn.v-arrow{display:flex;width:24px;height:34px}
+}
+
+.wf-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 16px;
+}
+.wf-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);align-items:center}
+.wf-legend span{display:inline-flex;align-items:center;gap:5px}
+.wf-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* Bottom Navigation */
+.ctrl{display:flex;justify-content:space-between;gap:10px;padding:0 20px 20px;max-width:1060px;margin:0 auto}
+.ctrl .btn{min-width:140px}
+footer{padding:0 20px 28px;max-width:1060px;margin:0 auto;color:var(--muted);font-size:12.5px;text-align:center}
+
+.typing{display:flex;gap:4px;padding:11px 13px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#94A3B8;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.3}40%{opacity:1}}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+
+/* ============================================================================
+   VIEW SWITCH (Present · Demo · Agent) — shared dock
+   ============================================================================ */
+.dock{display:inline-flex;gap:3px;padding:4px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.dock button{white-space:nowrap;flex:none;border:0;background:transparent;color:rgba(255,255,255,.82);font:700 13px Inter,system-ui,sans-serif;padding:7px 16px;border-radius:999px;cursor:pointer;display:flex;gap:6px;align-items:center;transition:all .18s}
+.dock button:hover{color:#fff;background:rgba(255,255,255,.12)}
+.dock button.on{background:#fff;color:#0B4F4A;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.dock kbd{font:600 10px Inter;opacity:.55;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+.mode-bar{display:none}
+.stage-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#fff;border:1.5px solid var(--c,#ccc);color:var(--ink)}
+.steps button .od{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--c)}
+body[data-view=agent] main{max-width:1440px}
+body[data-view=agent] .ctrl{max-width:1440px}
+body[data-view=present] header,body[data-view=present] .steps,body[data-view=present] .prog,
+body[data-view=present] main,body[data-view=present] .ctrl,body[data-view=present] footer{display:none}
+body:not([data-view=present]) #deck{display:none}
+.intro{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.intro h2{margin:0;font-size:1.7em;letter-spacing:-.02em}
+.intro .who{display:flex;gap:10px;flex-wrap:wrap}
+.intro .who span{background:var(--teal-l);color:var(--teal-d);border-radius:12px;padding:8px 12px;font-weight:600}
+
+/* ============================================================================
+   AGENT GRAPH
+   ============================================================================ */
+.ag{width:100%;background:#F8FAFC;background-image:radial-gradient(#CBD5E1 1.1px,transparent 1.1px);background-size:22px 22px;border:1.5px solid var(--line);border-radius:20px;padding:20px 22px 16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 28px rgba(15,26,32,.05)}
+.ag-head{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ag-head h3{margin:4px 0 0;font-size:19px;letter-spacing:-.01em}
+.ag-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.ag-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);align-items:center;padding-top:6px;border-top:1px dashed var(--line)}
+.ag-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.gfit{position:relative;width:100%;overflow:hidden}
+.gcanvas{position:absolute;left:0;top:0;transform-origin:0 0}
+.gcanvas svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.gn{position:absolute;box-sizing:border-box;transition:opacity .3s,transform .3s}
+.gn .in{position:relative;height:100%;background:#fff;border:2px solid var(--line);border-top:5px solid var(--tc);border-radius:14px;padding:8px 11px 9px;display:flex;flex-direction:column;gap:3px;box-shadow:0 3px 10px rgba(15,26,32,.06)}
+.gn-h{white-space:nowrap;display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--tc)}
+.gn-ic{font-size:15px;letter-spacing:0}
+.gn-s{margin-left:auto;white-space:nowrap;font-size:10px;letter-spacing:0;text-transform:none;padding:1px 7px;border-radius:999px;background:#E2E8F0;color:#475569}
+.gn-t{font-weight:800;font-size:13px;line-height:1.2;color:var(--ink)}
+.gn-d{font-size:11.5px;line-height:1.3;color:var(--muted);overflow:hidden}
+.t-agent{--tc:#4338CA}.t-rule{--tc:#1D4ED8}.t-decision{--tc:#7C3AED}.t-human{--tc:#D97706}.t-trigger{--tc:#0F766E}.t-end{--tc:#15803D}
+.gn.s-done .in{background:#F7FEF9;border-color:#86EFAC;border-top-color:var(--tc)}
+.gn.s-done .gn-s{background:#DCFCE7;color:#15803D}
+.gn.s-active .in{background:#F8F9FF;border-color:#818CF8;box-shadow:0 0 0 4px rgba(67,56,202,.15),0 6px 18px rgba(67,56,202,.18);animation:gnp 1.6s infinite}
+.gn.s-active .gn-s{background:#E0E7FF;color:#4338CA}
+.gn.s-hitl .in{background:#FFFBEB;border-color:#FBBF24;box-shadow:0 0 0 4px rgba(245,158,11,.18);animation:gnp2 1.6s infinite}
+.gn.s-hitl .gn-s{background:#FEF3C7;color:#B45309}
+.gn.s-idle{opacity:.78}
+.gn.s-dim{opacity:.38}
+.gn.s-dim .in{border-style:dashed;box-shadow:none}
+@keyframes gnp{50%{box-shadow:0 0 0 8px rgba(67,56,202,.06),0 6px 18px rgba(67,56,202,.18)}}
+@keyframes gnp2{50%{box-shadow:0 0 0 8px rgba(245,158,11,.06)}}
+.gn.t-decision{filter:drop-shadow(0 3px 6px rgba(124,58,237,.18))}
+.gn.t-decision,.gn.t-decision .in{clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)}
+.gn.t-decision .in{background:#F5F3FF;border:0;border-top:0;box-shadow:inset 0 0 0 2.5px #7C3AED;padding:9px 22px;text-align:center;align-items:center;justify-content:center}
+.gn.t-decision.s-done .in{background:#EFE9FF}
+.gn.t-decision .gn-h{justify-content:center}
+.gn.t-decision .gn-s{margin-left:0}
+.gn.t-decision .gn-ic{font-size:14px}
+.g-lane{position:absolute;top:0;height:26px;font-size:11.5px;font-weight:800;color:#fff;border-radius:999px;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.g-elab{position:absolute;transform:translate(-50%,-50%);font-size:10.5px;font-weight:800;background:#fff;border:1.5px solid #CBD5E1;color:#475569;border-radius:999px;padding:0 7px;line-height:17px}
+.g-elab.on{border-color:#22C55E;color:#15803D}
+.g-elab.dim{opacity:.5}
+.ge-live{stroke-dasharray:6 5;animation:dash 0.9s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+
+/* ============================================================================
+   PRESENTATION DECK
+   ============================================================================ */
+#deck{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;color:#14232B;
+  background:radial-gradient(1100px 600px at 92% -10%,#D3EFEA 0%,transparent 60%),radial-gradient(800px 500px at -10% 112%,#E2EAFB 0%,transparent 55%),#F7FAFB;
+  font-family:Inter,system-ui,sans-serif;--tl:#0F766E;--am:#B45309;--rd:#BE123C;--mu:#52646E}
+#deck .dock{background:#fff;border:1px solid #DCE3E8}
+#deck .dock button{color:#52646E}
+#deck .dock button:hover{background:#EEF3F5;color:#14232B}
+#deck .dock button.on{background:#0F766E;color:#fff;box-shadow:none}
+.dk-top{display:flex;align-items:center;gap:16px;padding:14px 26px;flex:none}
+.dk-brand{font-weight:800;letter-spacing:-.01em;font-size:15px;white-space:nowrap}
+.dk-brand b{color:var(--tl)}
+.dk-stages{flex:1;display:flex;gap:8px;justify-content:center}
+.dk-st{--c:#888;display:flex;align-items:center;gap:8px;border:1.5px solid rgba(20,35,43,.16);background:#fff;color:var(--mu);padding:6px 14px 6px 8px;border-radius:999px;cursor:pointer;font:600 13px Inter;transition:all .25s}
+.dk-st b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:rgba(20,35,43,.08);color:#14232B}
+.dk-st.past{color:#14232B}.dk-st.past b{background:var(--c);color:#fff}
+.dk-st.on{color:#14232B;border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.dk-st.on b{background:var(--c);color:#fff}
+.dk-st:hover{border-color:var(--c);color:#14232B}
+.dk-body{flex:1;min-height:0;position:relative}
+.sl{position:absolute;inset:0;padding:1vh 8vw 2vh;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;animation:slIn .5s ease both}
+.sl.center{align-items:center;text-align:center}
+@keyframes slIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rv{animation:slIn .6s ease both;animation-delay:var(--d,0s)}
+.kick{font-size:clamp(11px,1.15vw,16px);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--tl);display:flex;gap:10px;align-items:center}
+.kick i{font-style:normal;background:rgba(15,118,110,.1);border-radius:999px;padding:3px 12px;letter-spacing:.08em}
+.hh{margin:0;font-size:clamp(26px,min(4.4vw,7.4vh),66px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:22ch}
+.sl.center .hh{max-width:none}
+.hh em{font-style:normal;color:var(--tl)}
+.hh em.r{color:var(--rd)}
+.mega{margin:0;font-size:clamp(34px,min(7vw,12vh),104px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
+.mega em{font-style:normal;background:linear-gradient(90deg,#0F766E,#2563EB);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;font-size:clamp(15px,min(1.75vw,3vh),26px);line-height:1.4;color:var(--mu);max-width:44ch}
+.sl.center .sub{max-width:52ch}
+.nums{display:flex;gap:4vw;flex-wrap:wrap}
+.num{display:flex;flex-direction:column;gap:2px}
+.num b{font-size:clamp(34px,min(6vw,10vh),92px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.num b.r{color:var(--rd)}.num b.a{color:var(--am)}.num b.t{color:var(--tl)}
+.num span{font-size:clamp(13px,1.35vw,20px);color:var(--mu);max-width:20ch;line-height:1.3}
+.team{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.team span{--c:#888;display:flex;gap:8px;align-items:center;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent);padding:7px 14px;border-radius:999px;font-weight:700;font-size:clamp(12px,1.2vw,17px)}
+.team span small{font-weight:500;color:var(--mu)}
+.tl-bar{display:flex;height:clamp(34px,6vh,60px);border-radius:12px;overflow:hidden;gap:3px;width:100%}
+.tl-bar div{background:rgba(225,29,72,.4);transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.tl-bar div.ex{background:var(--tl);box-shadow:0 0 18px rgba(15,118,110,.5)}
+.tl-leg{display:flex;gap:2.2vw;flex-wrap:wrap;font-size:clamp(12px,1.2vw,17px);color:var(--mu)}
+.tl-leg b{color:#14232B;font-weight:700}
+.tl-leg .ex b{color:var(--tl)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.relay{display:flex;align-items:center;justify-content:center;gap:0;width:100%;margin:1vh 0}
+.rn{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:clamp(12px,1.25vw,18px)}
+.rn i{font-style:normal;width:clamp(54px,7vw,100px);height:clamp(54px,7vw,100px);border-radius:50%;display:grid;place-items:center;font-size:clamp(24px,3.4vw,46px);background:#fff;border:2px solid #CBD5E1;box-shadow:0 4px 14px rgba(15,26,32,.08)}
+.rb{width:clamp(40px,7.5vw,120px);text-align:center;font-size:clamp(20px,2.6vw,36px);position:relative;top:-14px}
+.rb span{display:inline-block;animation:drop 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes drop{0%,35%{transform:translateY(0) rotate(0)}60%{transform:translateY(16px) rotate(24deg);opacity:.7}100%{transform:translateY(0) rotate(0)}}
+.cards{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:1.4vw;width:100%}
+.cd{background:#fff;border:1px solid #DCE3E8;box-shadow:0 6px 22px rgba(15,26,32,.06);border-radius:20px;padding:clamp(14px,2.2vh,28px) clamp(14px,1.6vw,26px);display:flex;flex-direction:column;gap:1vh;animation:slIn .6s ease both;animation-delay:var(--d,0s)}
+.cd .ic{font-size:clamp(24px,3.2vw,44px)}
+.cd .big{font-size:clamp(34px,5vw,74px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--c,#fff)}
+.cd h4{margin:0;font-size:clamp(15px,1.7vw,25px);letter-spacing:-.01em}
+.cd p{margin:0;font-size:clamp(12.5px,1.25vw,18px);color:var(--mu);line-height:1.4}
+.cd .tag{align-self:flex-start;font-size:clamp(10px,.95vw,13px);font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px;border-radius:999px;border:1.5px solid var(--c);color:var(--c)}
+.mts{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:1.4vw;width:100%}
+.mt{background:#fff;border:1px solid #DCE3E8;box-shadow:0 6px 22px rgba(15,26,32,.06);border-radius:20px;padding:clamp(14px,2.4vh,30px) clamp(14px,1.6vw,26px);display:flex;flex-direction:column;gap:1.2vh;animation:slIn .6s ease both;animation-delay:var(--d,0s)}
+.mt label{font-size:clamp(12px,1.25vw,18px);color:var(--mu);font-weight:600}
+.mt .fr{font-size:clamp(16px,2vw,30px);color:var(--rd);text-decoration:line-through;text-decoration-thickness:2px;opacity:.85;font-weight:700}
+.mt .to{font-size:clamp(34px,5.2vw,78px);font-weight:800;letter-spacing:-.03em;color:var(--tl);line-height:1}
+.mt .to small{font-size:.38em;color:var(--mu);font-weight:600;letter-spacing:0}
+.dnote{font-size:clamp(12.5px,1.3vw,19px);color:var(--mu);display:flex;gap:10px;align-items:center}
+.dnote b{color:#14232B}
+.cta{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;border:0;cursor:pointer;background:#0F766E;color:#fff;font:800 clamp(14px,1.4vw,20px) Inter;padding:clamp(10px,1.6vh,16px) clamp(18px,2vw,30px);border-radius:999px;box-shadow:0 8px 24px rgba(15,118,110,.3);transition:transform .15s}
+.cta:hover{transform:translateY(-2px) scale(1.02)}
+.sl.center .cta{align-self:center}
+.hbars{display:flex;flex-direction:column;gap:1.8vh;width:100%}
+.hb{display:grid;grid-template-columns:clamp(110px,15vw,230px) 1fr;align-items:center;gap:1.4vw}
+.hb label{font-size:clamp(12.5px,1.35vw,20px);font-weight:600}
+.hb label small{display:block;color:var(--mu);font-weight:500;font-size:.78em}
+.hb .tr{height:clamp(22px,4.4vh,44px);background:#E6ECEF;border-radius:10px;overflow:hidden;position:relative}
+.hb .fl{min-width:max-content;padding-left:12px;height:100%;border-radius:10px;background:var(--c,#FB7185);display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-weight:800;font-size:clamp(12px,1.3vw,19px);color:#fff;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s);white-space:nowrap}
+.hb .fl.two{background:linear-gradient(90deg,var(--c2,#2DD4BF) var(--w2),rgba(251,113,133,.55) var(--w2))}
+.layers{display:flex;flex-direction:column;gap:1.2vh;width:100%}
+.ly{border-radius:16px;padding:clamp(10px,1.8vh,20px) 1.4vw;border:1px solid #DCE3E8;display:flex;gap:12px;align-items:center;flex-wrap:wrap;animation:slIn .6s ease both;animation-delay:var(--d)}
+.ly b{font-size:clamp(13px,1.4vw,20px);min-width:9ch}
+.ly span{font-size:clamp(11.5px,1.15vw,16px);background:rgba(20,35,43,.07);border-radius:999px;padding:3px 12px}
+.ly.mid{background:#E3F4F1;border-color:var(--tl)}
+.ly.top{background:#FEF6DC;border-color:#F5C451}
+.ly.bot{background:#fff}
+.ph{display:flex;gap:1.2vw;width:100%}
+.ph div{flex:1;border-radius:16px;background:#fff;border:1px solid #DCE3E8;padding:clamp(10px,1.8vh,20px) 1.2vw;animation:slIn .6s ease both;animation-delay:var(--d)}
+.ph b{display:block;color:var(--tl);font-size:clamp(11px,1.05vw,15px);letter-spacing:.1em;text-transform:uppercase}
+.ph span{font-size:clamp(13px,1.35vw,19px)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:3vw;align-items:center;width:100%}
+.gcard{background:#fff;border-radius:22px;padding:14px 16px;width:100%;box-shadow:0 10px 36px rgba(15,26,32,.12);border:1px solid #DCE3E8;color:var(--ink)}
+.gleg{display:flex;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:clamp(11px,1.1vw,15px)}
+.gleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.dk-bot{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 26px 14px;color:#6b7f89;font-size:12px}
+.dk-dots{display:flex;gap:6px}
+.dk-dots i{width:8px;height:8px;border-radius:50%;background:rgba(20,35,43,.16)}
+.dk-dots i.on{background:var(--tl);width:24px;border-radius:6px}
+.dk-dots i.p{background:rgba(20,35,43,.4)}
+.dk-notes{position:absolute;left:50%;bottom:46px;transform:translate(-50%,16px);width:min(900px,86vw);background:#fff;color:#14232B;border-radius:16px;padding:14px 20px;font-size:16px;line-height:1.45;box-shadow:0 20px 60px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .2s}
+.dk-notes.show{opacity:1;transform:translate(-50%,0)}
+.dk-notes small{display:block;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0F766E;font-size:11px;margin-bottom:4px}
+@media(max-width:1100px){.dock kbd{display:none}.dk-top{flex-wrap:wrap;justify-content:center}.dk-brand{display:none}}
+@media(max-width:900px){.dk-stages .dk-st span{display:none}.split{grid-template-columns:1fr}.cards,.mts{grid-template-columns:1fr 1fr}}
+
+.pr{display:flex;flex-direction:column;gap:6px}
+.pr .tr{height:clamp(16px,3.2vh,30px)}
+.pr .fl{font-size:clamp(11px,1.1vw,16px)}
+.hb label{color:#14232B}
+.vb{display:flex;align-items:flex-end;gap:1vw;height:clamp(130px,28vh,280px);width:100%;border-bottom:2px solid #CBD5E1}
+.vc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-weight:700;font-size:clamp(11px,1.15vw,17px)}
+.vc i{display:block;width:100%;border-radius:8px 8px 0 0;background:var(--c,#94A3B8);transform-origin:bottom;animation:growY .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.vl{display:flex;gap:1vw;width:100%;color:var(--mu);font-size:clamp(10px,1vw,15px);font-weight:600}
+.vl span{flex:1;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3vw;width:100%;align-items:start}
+.two h5{margin:0 0 1.2vh;font-size:clamp(13px,1.35vw,20px);color:#14232B}
+.two h5 small{display:block;color:var(--mu);font-weight:500;font-size:.8em}
+.ins{display:flex;gap:12px;align-items:center;background:#E3F4F1;border:1px solid #9AD6CE;border-radius:14px;padding:clamp(8px,1.4vh,16px) 1.2vw;font-size:clamp(13px,1.35vw,20px);color:#0B4F4A;font-weight:600}
+.ins.r{background:#FFE9EE;border-color:#F7B4C3;color:#8F1239}
+/* alignment: full-width rows share the same left/right edges as the headline */
+.relay{justify-content:space-between}
+.rb{flex:1;width:auto}
+.nums{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3vw;width:100%}
+.nums .num span{max-width:26ch}
+.sl.center .nums,.sl.center .relay{width:100%}
+
+.gn-x{margin-top:auto;font:600 10px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#334155;background:#EEF2F6;border-radius:6px;padding:3px 6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.gn.t-decision .gn-x{display:none}
+.ag-stack{font-size:12px;color:#334155;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-family:ui-monospace,Menlo,monospace}
+.ag-stack b{font-family:Inter,sans-serif;color:var(--indigo);margin-right:6px}
+
+/* Persona Switcher Bar in Demo View */
+#personaBar{display:flex;justify-content:center;margin-bottom:14px}
+#personaBar:empty{display:none}
+.pbar{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 8px 5px 14px;box-shadow:0 4px 16px rgba(15,26,32,.06)}
+.pbar-lbl{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:4px}
+.pbtn{border:0;background:transparent;color:var(--muted);font:700 13px Inter,system-ui,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .16s;white-space:nowrap}
+.pbtn:hover{background:#EEF3F5;color:var(--ink)}
+.pbtn.on{background:var(--teal);color:#fff;box-shadow:0 2px 8px rgba(15,118,110,.28)}
+.card.red{border-color:#FCA5A5;background:#FEF2F2}
+
+/* Visit-pass wayfinding: scoped to the map; original phone frame unchanged. */
+.wayfind{flex:none;border:1px solid var(--line);border-radius:13px;padding:10px;background:#fff}
+.wayfind h4{margin:0 0 3px;color:var(--teal-d);font-size:.95em}
+.wayfind .wf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}
+.wayfind .wf-tabs button{font:600 11px Inter,system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 2px;cursor:pointer}
+.wayfind .wf-tabs button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.wayfind svg{display:block;width:100%;height:auto;background:#F0F5F3;border-radius:9px}
+.wayfind .wf-directions{font-size:.82em;margin:7px 0 0;color:var(--ink)}
+.wayfind .wf-disclaimer{font-size:10px;color:var(--muted);margin-top:5px}
+.wayfind .route{stroke:#0F766E;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:8 5;animation:wfMove 1.3s linear infinite}
+@keyframes wfMove{to{stroke-dashoffset:-26}}
+@media(prefers-reduced-motion:reduce){.wayfind .route{animation:none}}
+
+.way-top-actions{display:flex;align-items:center;gap:6px;flex:none}.way-icon{display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff80;border-radius:10px;background:#ffffff18;color:white;cursor:pointer;flex:none}.way-icon svg{width:22px;height:22px}.way-global{position:fixed;right:18px;bottom:18px;z-index:80;border:0;border-radius:999px;background:var(--teal-d);color:white;font:700 13px Inter,system-ui,sans-serif;padding:11px 15px;box-shadow:0 4px 18px #14232b33;cursor:pointer}body[data-view=present] .way-global,body:not(.way-available) .way-global{display:none}body[data-view=demo]:has(.phone) .way-global{display:none}#wayDialog{width:min(440px,calc(100vw - 28px));max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:white;box-shadow:0 14px 60px #14232b55;overflow:auto}#wayDialog::backdrop{background:#14232b88}.way-dialog-head{position:sticky;top:0;z-index:1;background:var(--teal-d);color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}.way-dialog-head small{display:block;font-size:11px;opacity:.85}.way-dialog-head button{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:8px;font-size:18px;width:36px;height:36px;cursor:pointer}#wayContent{padding:12px}.wayfind .wf-tabs button{min-height:34px;font-size:12px}.wayfind .wf-directions{font-size:13px;line-height:1.5}
+
+.wayfind .wf-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wayfind .wf-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:8px 2px;font-size:11px;border-radius:10px;line-height:1.2}
+.wayfind .wf-tabs button svg{width:25px;height:25px;background:none;border-radius:0;color:var(--teal);flex:none}
+.wayfind .wf-tabs button[aria-pressed=true]{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.way-icon{width:auto;min-width:36px;display:flex;align-items:center;gap:4px;padding:0 7px;font:600 11px Inter,system-ui,sans-serif;white-space:nowrap}
+.way-icon svg{width:18px;height:18px;flex:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>
+    <span>OPD 2030 • CareFlow</span>
+    <span class="persona-pill">Raghavan S. (72M) &amp; Divya</span>
+  </h1>
+  <span class="spacer"></span>
+  <div class="dock" id="dockH"></div>
+  <span class="spacer"></span>
+  <button class="hbtn" id="autoBtn">Auto-play demo</button>
+  <button class="hbtn" id="resetBtn">Reset</button>
+  <label><input type="checkbox" id="lgChk"> Large text</label>
+  <label>Language
+    <select id="langSel">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="ta">தமிழ்</option>
+    </select>
+  </label>
+</header>
+
+<nav class="steps" id="stepsNav" aria-label="12-Step OPD Journey"></nav>
+<div class="prog"><i id="progbar"></i></div>
+
+<main>
+  <div id="personaBar"></div>
+  <section class="stage" id="stage"></section>
+</main>
+
+<div class="ctrl">
+  <button class="btn ghost" id="backBtn">← Back</button>
+  <button class="btn" id="nextBtn">Next step →</button>
+</div>
+
+<footer>
+  OPD 2030 • CareFlow — Patient: <b>Raghavan S. (72M, Token #A-14, Tambaram)</b> &amp; Daughter <b>Divya</b>
+</footer>
+
+<div id="deck" aria-live="polite"></div>
+<button id="wayGlobal" data-open-way class="way-global" aria-label="Open hospital directions">🧭 Directions</button>
+<dialog id="wayDialog" aria-labelledby="wayTitle"><div class="way-dialog-head"><div><b id="wayTitle">Hospital directions</b><small>CareFlow · Smart wayfinding</small></div><button id="wayClose" aria-label="Close directions">✕</button></div><div id="wayContent"></div></dialog>
+
+<script>
+/* ============================================================================
+   CENTRAL REACTIVE STATE (STRICTLY SINGLE PERSONA: RAGHAVAN S., 72M)
+   ============================================================================ */
+function createInitialState() {
+  return {
+    step: 0,
+    viewMode: 'demo', // 'demo' | 'workflow'
+    wfUpdated: false, // pulses stethoscope indicator when Demo updates Workflow
+    lang: 'en',
+    // Step 1: Booking
+    chat: 0,
+    typing: false,
+    symptoms: ['Postural dizziness', 'Mild fever (2 days)'],
+    wheelchair: true,
+    // Step 2: Doctor & Slot
+    slot: '10:15 AM',
+    // Step 4: Arrive
+    qrScanned: false,
+    triageLogged: false,
+    // Step 6: Pad Snap & Sign-Off
+    optionalLab: true,
+    scanning: false,
+    padCaptured: false,
+    genericSwap: false,
+    medGemmaOpen: false,
+    medGemma8mg: false,
+    hprSigned: false,
+    // Step 7: Lab & Post-Lab Rx
+    labResult: 'pending', // 'pending' | 'negative' | 'positive'
+    idspSubmitted: false,
+    postLabApproved: false,
+    // Step 8: Pharmacy
+    paid: false,
+    // Step 9: Follow-up
+    mobileTab: 'app', // 'app' | 'wa'
+    day3Check: null, // 'better' | 'same' | 'worse'
+    // Step 10: Results
+    opdVol: 500
+  };
+}
+
+let S = createInitialState();
+const $ = sel => document.querySelector(sel);
+
+function notifyWorkflowChanged() {
+  if (S.viewMode === 'demo') S.wfUpdated = true;
+}
+
+const I18N = {
+  greet: {
+    en: "Hello! I'm the CareFlow booking assistant. Who is this visit for?",
+    hi: "नमस्ते! मैं केयरफ्लो बुकिंग सहायक हूँ। यह विज़िट किसके लिए है?",
+    ta: "வணக்கம்! நான் கேர்ஃப்ளோ முன்பதிவு உதவியாளர். இந்த வருகை யாருக்காக?"
+  },
+  whoAns: {
+    en: "My father, Raghavan (72)",
+    hi: "मेरे पिताजी, राघवन (72)",
+    ta: "என் அப்பா, ராகவன் (72)"
+  },
+  waGreet: {
+    en: "Hello Divya & Raghavan,",
+    hi: "नमस्ते दिव्या और राघवन जी,",
+    ta: "வணக்கம் திவ்யா & ராகவன்,"
+  },
+  reassure: {
+    en: "96% of patients in your locality with these exact symptoms recover fully within 5–7 days with home hydration and rest.",
+    hi: "आपके क्षेत्र में ऐसे ही लक्षणों वाले 96% मरीज़ घर पर आराम और पानी से 5–7 दिनों में पूरी तरह ठीक हो जाते हैं।",
+    ta: "உங்கள் பகுதியில் இதே அறிகுறிகள் உள்ள 96% நோயாளிகள் வீட்டில் ஓய்வு மற்றும் நீர்ச்சத்துடன் 5–7 நாட்களில் குணமடைகிறார்கள்."
+  },
+  day3: {
+    en: "Day 3 Check-In: How are Raghavan's fever and dizziness today?",
+    hi: "तीसरे दिन की जाँच: आज राघवन जी का बुखार और चक्कर कैसा है?",
+    ta: "3-ஆம் நாள் விசாரிப்பு: இன்று ராகவனின் காய்ச்சல் மற்றும் தலைச்சுற்றல் எப்படி உள்ளது?"
+  }
+};
+
+function getActiveMeds() {
+  if (S.optionalLab && S.labResult === 'positive' && S.postLabApproved) {
+    return [
+      { name: 'Amlodipine 5mg (Continued)', dose: '1-0-0 (After breakfast) • 30 days', price: 135, tag: 'Chronic BP' },
+      { name: 'Paracetamol 650mg (Replaces Vertin)', dose: '1-0-1 or SOS for fever/body ache • 5 days', price: 45, tag: 'Post-Lab Update' },
+      { name: 'WHO ORS Electrolytes Sachet', dose: '1 sachet in 1L water daily • 5 days', price: 110, tag: 'Dengue Hydration' }
+    ];
+  }
+  const strength = S.medGemma8mg ? '8mg' : '16mg';
+  return [
+    { name: 'Amlodipine 5mg', dose: '1-0-0 (After breakfast) • 30 days', price: 135, tag: 'In Stock • Counter 2' },
+    {
+      name: S.genericSwap ? `Betahistine ${strength} (Generic Swap)` : `Vertin ${strength}`,
+      dose: S.medGemma8mg ? '1-0-1 (8mg gentle starter dose • After food) • 5 days' : '1-0-1 (After food) • 5 days',
+      price: S.genericSwap ? 95 : 140,
+      tag: S.genericSwap ? 'In Stock • Counter #P-14' : 'Stock Swap Pending'
+    }
+  ];
+}
+
+function qrSvg(seed) {
+  const n = 23, c = 7; let r = seed, cells = '';
+  const rnd = () => (r = (r * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  const finder = (x, y) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    let on;
+    if (finder(x, y)) {
+      const lx = x >= n - 7 ? x - (n - 7) : x, ly = y >= n - 7 ? y - (n - 7) : y;
+      on = lx === 0 || lx === 6 || ly === 0 || ly === 6 || (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4);
+    } else on = rnd() > 0.52;
+    if (on) cells += `<rect x="${x * c}" y="${y * c}" width="${c}" height="${c}"/>`;
+  }
+  return `<svg width="161" height="161" viewBox="0 0 ${n * c} ${n * c}" role="img" aria-label="Raghavan Token A-14 QR Pass"><rect width="${n * c}" height="${n * c}" fill="#fff"/><g fill="#14232B">${cells}</g></svg>`;
+}
+
+function phone(title, sub, body, topRight = '') {
+  $('#stage').innerHTML = `
+    <div class="phone">
+      <div class="screen">
+        <div class="top">
+          <div>${title}<small>${sub}</small></div>
+          <div class="way-top-actions">${topRight || ''} ${S.step>=3?`<button class="way-icon" data-open-way aria-label="Open hospital directions" title="Hospital directions">${wayIcon()}<span>Directions</span></button>`:''}</div>
+        </div>
+        <div class="body" id="pb">${body}</div>
+      </div>
+    </div>`;
+}
+
+function desk(title, sub, body) {
+  $('#stage').innerHTML = `
+    <div class="desk">
+      <div class="bar"><span>${title}</span><span class="sub">${sub}</span></div>
+      <div class="pad" id="dp">${body}</div>
+    </div>`;
+}
+
+/* ============================================================================
+   12 STEPS DEFINITION
+   ============================================================================ */
+const STEPS = [
+  { name: '0 Story', render: step0Story },
+  { name: '1 Book', render: step1Book },
+  { name: '2 Doctor & Slot', render: step2Slot },
+  { name: '3 Visit Pass', render: step3Pass },
+  { name: '4 Arrive', render: step4Arrive },
+  { name: '5 Consult Brief', render: step5ConsultBrief },
+  { name: '6 Paper Pad & Sign-Off', render: step6PadSignOff },
+  { name: '7 Lab Result & Medicines', render: step7LabPostRx },
+  { name: '8 Pharmacy', render: step8Pharmacy },
+  { name: '9 Follow-up', render: step9FollowUp },
+  { name: '10 Impact', render: step10Results },
+  { name: '11 Tools', render: step11Tech }
+];
+
+/* ============================================================================
+   DEMO INTRO (step 0)
+   ============================================================================ */
+function step0Story() {
+  desk('OPD 2030 • Live Demo', 'One patient. One visit. Start to finish.', `
+    <div class="intro">
+      <h2>Meet Raghavan, 72, and his daughter Divya.</h2>
+      <p class="muted" style="margin:0;max-width:60ch">Fever for two days, a little dizzy, and a daily BP pill. Divya speaks Tamil &amp; Hindi and carries a thick folder of old papers.</p>
+      <div class="who">
+        <span>1 · Dhanashree — Booking</span><span>2 · Sandhya — Check-in</span><span>3 · Jahnavi — Triage</span>
+        <span>4 · Vignesh — Doctor &amp; Lab</span><span>5 · Ashish — Pharmacy &amp; Impact</span>
+      </div>
+      <button class="btn" id="startDemo">Start the visit →</button>
+    </div>`);
+  $('#startDemo').onclick = () => { S.step = 1; render(); };
+}
+
+/* ============================================================================
+   STEP 1: BOOK
+   ============================================================================ */
+const SYMPTOM_OPTS = ['Postural dizziness', 'Mild fever (2 days)', 'Fatigue', 'Body ache'];
+function step1Book() {
+  let msgs = `<div class="bub a">${I18N.greet[S.lang]}</div>`;
+  if (S.chat >= 1) {
+    msgs += `<div class="bub u">${I18N.whoAns[S.lang]}</div>`;
+    msgs += `<div class="bub a">Got it — <b>Raghavan S. (72M, #UH-88412)</b>. What symptoms is he experiencing?</div>`;
+  }
+  if (S.chat >= 2) {
+    msgs += `<div class="bub u">${S.symptoms.join(', ')}</div>`;
+    msgs += `<div class="bub a">Baseline record found: <b>Hypertension (Amlodipine 5mg)</b>. Do you need a wheelchair at the gate?</div>`;
+  }
+  if (S.chat >= 3) {
+    msgs += `<div class="bub u">${S.wheelchair ? 'Yes — Wheelchair at Gate' : 'No wheelchair needed'}</div>`;
+    msgs += `<div class="bub a">All set! Intake saved and flagged for <b>Senior Priority</b>.</div>`;
+  }
+
+  let ctl = '';
+  if (S.typing) {
+    msgs += `<div class="bub a typing"><i></i><i></i><i></i></div>`;
+  } else if (S.chat === 0) {
+    ctl = `<div class="chips"><button class="chip" id="c0">${I18N.whoAns[S.lang]}</button></div>`;
+  } else if (S.chat === 1) {
+    ctl = `
+      <div class="chips">${SYMPTOM_OPTS.map(s => `<button class="chip ${S.symptoms.includes(s) ? 'sel' : ''}" data-sym="${s}">${s}</button>`).join('')}</div>
+      <button class="btn sm" id="c1" ${S.symptoms.length ? '' : 'disabled'}>Confirm symptoms →</button>`;
+  } else if (S.chat === 2) {
+    ctl = `
+      <div class="chips">
+        <button class="chip ${S.wheelchair ? 'sel' : ''}" id="wcYes">♿ Need Wheelchair at Gate</button>
+        <button class="chip ${!S.wheelchair ? 'sel' : ''}" id="wcNo">Walking Independently</button>
+      </div>
+      <button class="btn" id="c2">Find Best Doctor &amp; Slot →</button>`;
+  } else {
+    ctl = `<button class="btn" id="go2">See Suggested Doctor →</button>`;
+  }
+
+  phone('Book OPD Visit', 'Voice/Chat Assistant • Divya (Tamil/EN)', msgs + ctl, `<span class="pill t">${S.lang.toUpperCase()}</span>`);
+  const pb = $('#pb'); pb.scrollTop = pb.scrollHeight;
+
+  const advance = () => {
+    S.chat++; S.typing = true; notifyWorkflowChanged(); render();
+    setTimeout(() => { S.typing = false; if (S.step === 1) render(); }, 320);
+  };
+  if ($('#c0')) $('#c0').onclick = advance;
+  document.querySelectorAll('[data-sym]').forEach(b => b.onclick = () => {
+    const v = b.dataset.sym;
+    S.symptoms = S.symptoms.includes(v) ? S.symptoms.filter(x => x !== v) : [...S.symptoms, v];
+    notifyWorkflowChanged(); render();
+  });
+  if ($('#c1')) $('#c1').onclick = advance;
+  if ($('#wcYes')) $('#wcYes').onclick = () => { S.wheelchair = true; notifyWorkflowChanged(); render(); };
+  if ($('#wcNo')) $('#wcNo').onclick = () => { S.wheelchair = false; notifyWorkflowChanged(); render(); };
+  if ($('#c2')) $('#c2').onclick = advance;
+  if ($('#go2')) $('#go2').onclick = () => { S.step = 2; render(); };
+}
+
+/* ============================================================================
+   STEP 2: DOCTOR & SLOT
+   ============================================================================ */
+function step2Slot() {
+  const slots = [
+    { t: '10:15 AM', wait: '2m', ns: '6%' },
+    { t: '10:35 AM', wait: '5m', ns: '8%' },
+    { t: '11:00 AM', wait: '9m', ns: '12%' }
+  ];
+  phone('Doctor & Priority Slot', 'K-Means Cluster 3 Routing', `
+    <div class="card">
+      <h4>General Medicine OPD <span class="pill g">96% match</span></h4>
+      <div><b>Dr. Arvind Menon</b> <span class="muted">(Internal Medicine)</span></div>
+      <div style="margin-top:6px"><span class="pill a">Senior, needs extra care</span></div>
+      <div class="muted" style="margin-top:6px">Matched from: ${S.symptoms.join(', ')}</div>
+    </div>
+    <div class="note">Checked for emergency signs: none found. Raghavan gets a longer <b>15-minute senior slot</b> so he is not rushed.</div>
+    <div><b>Select Priority Slot</b></div>
+    <div class="chips">${slots.map(x => `
+      <button class="chip ${S.slot === x.t ? 'sel' : ''}" data-slot="${x.t}">
+        ${x.t} · ${x.wait} wait · ${x.ns} NS
+      </button>`).join('')}
+    </div>
+    <div class="ok">A Tamil &amp; Hindi WhatsApp reminder goes out 24 hours before the visit, with easy rescheduling.</div>
+    <button class="btn" id="confSlot">Confirm Slot (${S.slot}) →</button>
+  `);
+  document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { S.slot = b.dataset.slot; notifyWorkflowChanged(); render(); });
+  $('#confSlot').onclick = () => { S.step = 3; notifyWorkflowChanged(); render(); };
+}
+
+/* ============================================================================
+   STEP 3: VISIT PASS
+   ============================================================================ */
+
+let lastWayRoute='gate';
+function wayIcon(){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Z"/><path d="M8 15v-5h8m-3-3 3 3-3 3"/></svg>`;}
+function openWayfinding(){if(S.step<3)return;stopAuto();const dialog=$('#wayDialog');$('#wayContent').innerHTML=wayfindingCard();bindWayfinding(lastWayRoute);dialog.showModal();}
+function visitGate(){return S.wheelchair?'Gate 1 • Assisted care':'Gate 2 • Self check-in';}
+function wayDestinationIcon(k){const paths={"gate": "<path d=\"M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>", "opd": "<path d=\"M5 3v5a5 5 0 0 0 10 0V3M3 3h4m6 0h4M10 13v3a5 5 0 0 0 10 0v-3\"/><circle cx=\"20\" cy=\"11\" r=\"2\"/>", "blood": "<path d=\"M3 3h8M5 3v15a2 2 0 0 0 4 0V3M13 3h8m-6 0v15a2 2 0 0 0 4 0V3M5 12h4m6 0h4\"/>", "ct": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3\"/>", "mri": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3M7 12h10\"/>", "wc": "<circle cx=\"12\" cy=\"4\" r=\"2\"/><path d=\"m11 8 1 6h6l3 6M12 10h6M9 11a6 6 0 1 0 5 10\"/>", "food": "<path d=\"M4 3v6a3 3 0 0 0 6 0V3M7 3v18M20 3c-4 0-5 4-5 8h5m0-8v18\"/>", "pharmacy": "<path d=\"M5 19a5 5 0 0 1 0-7l7-7a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7 0ZM9 9l6 6\"/>"};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[k]}</svg>`;}
+function wayfindingCard(){return `<section class="wayfind" aria-label="Hospital wayfinding"><h4>Find your way</h4><div class="muted">${visitGate()} · Block A · Second Floor</div><div class="wf-tabs" aria-label="Choose a route">${[['gate','Entrance'],['opd','OPD'],['blood','Blood test'],['ct','CT scan'],['mri','MRI'],['wc','Washroom'],['food','Canteen'],['pharmacy','Pharmacy']].map(([k,l])=>`<button type="button" data-way="${k}" aria-pressed="${k==='gate'}">${wayDestinationIcon(k)}<span>${l}</span></button>`).join('')}</div><div id="wayMap"></div><div class="wf-directions" id="wayDirections" aria-live="polite"></div><div class="wf-disclaimer">Illustrative hospital layout · not live navigation or a verified floor plan.</div></section>`;}
+function bindWayfinding(initialRoute='gate'){
+ const box=document.querySelector('.wayfind');if(!box)return;
+ const rect=(x,y,w,h,l,fill='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="#A9BDB9"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-size="10" font-weight="600" fill="#14232B">${l}</text>`;
+ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#0F766E" stroke="white" stroke-width="2"/>`;
+ const path=d=>`<path class="route" d="${d}" marker-end="url(#wayArrow)"/>`;
+ const txt=(x,y,t)=>`<text x="${x}" y="${y}" font-size="10" fill="#52646E">${t}</text>`;
+ function draw(k){
+ lastWayRoute=k;let g='',d='';
+ if(k==='gate'){
+ g=rect(12,8,276,43,'Hospital · Block A','#DCECE7')+rect(17,69,124,35,'Gate 1 · Assisted',S.wheelchair?'#C4E9DC':'#fff')+rect(159,69,124,35,'Gate 2 · Self check-in',!S.wheelchair?'#C4E9DC':'#fff')+`<rect x="0" y="126" width="300" height="38" fill="#CBD5DA"/><path d="M0 145 H300" stroke="white" stroke-width="2" stroke-dasharray="12 8"/>`+txt(10,177,'Lakeview Main Road')+path(S.wheelchair?'M25 145 H79 V107':'M25 145 H221 V107')+dot(25,145);
+ d=S.wheelchair?'Follow Lakeview Main Road to Gate 1. Use the accessible drop-off; scan the QR or ask staff to scan it. Wait for your wheelchair at the assisted pickup point.':'Follow Lakeview Main Road to Gate 2. Scan your QR at the self check-in kiosk, then follow signs to Block A.';
+ }else if(k==='opd'){
+ g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,24,77,38,'Lift L1','#E2E8F0')+rect(182,24,106,38,'Cabin 04','#DCECE7')+rect(182,90,106,38,'OPD lounge','#C4E9DC')+rect(12,90,77,38,'Triage Bay 2')+path('M50 62 V77 H235 V88')+dot(50,62)+txt(12,155,'First Floor → Lift L1 → Second Floor')+txt(12,171,'General Medicine · follow teal route');
+ d='From First Floor, take Lift L1 to Second Floor. Follow the teal corridor to General Medicine OPD lounge, Cabin 04. Check with staff for Triage Bay 2 before consultation.'+(S.wheelchair?' Your concierge will escort you.':'');
+ }else if(k==='wc'){
+ g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,35,113,45,'OPD lounge','#DCECE7')+rect(188,35,100,45,'Accessible WC','#C4E9DC')+rect(12,119,82,37,'Lift L1')+path('M68 82 V100 H238 V82')+dot(68,82)+txt(109,117,'Main corridor');
+ d='From the OPD lounge, exit into the main corridor, turn right and follow the accessible washroom sign on the same floor.';
+ }else if(['blood','ct','mri','pharmacy'].includes(k)){
+ const name={blood:'Blood collection',ct:'CT imaging',mri:'MRI imaging',pharmacy:'Pharmacy'}[k];
+ const level=k==='blood'?1:0;
+ g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,23,113,38,'OPD lounge','#DCECE7')+rect(188,23,100,38,'Lift L1')+path('M68 63 V76 H238 V63')+dot(68,63)+`<path d="M238 82 V106" stroke="#64748B" stroke-width="2" marker-end="url(#wayArrow)"/>`+txt(10,111,'BLOCK A · '+(level===0?'GROUND FLOOR':'FIRST FLOOR'))+rect(188,119,100,38,'Lift L1')+rect(12,119,113,38,name,'#C4E9DC')+path('M238 159 V170 H68 V159');
+ d='From the OPD lounge, return to Lift L1 and descend to '+(level===0?'Ground Floor':'First Floor')+'. Turn left from the lift lobby towards '+name+'. '+(S.wheelchair?'Ask your concierge for an accessible escort. ':'')+(k==='pharmacy'?'Show your prescription or collection token at the pharmacy counter.':'Visit only when ordered or directed by your care team; confirm preparation and safety instructions with diagnostic staff.');
+ }else{
+ g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,23,113,38,'OPD lounge','#DCECE7')+rect(188,23,100,38,'Lift L1')+path('M68 63 V76 H238 V63')+dot(68,63)+`<path d="M238 82 V106" stroke="#64748B" stroke-width="2" marker-end="url(#wayArrow)"/>`+txt(10,111,'BLOCK A · FIRST FLOOR')+rect(188,119,100,38,'Lift L1')+rect(12,119,113,38,'Canteen','#C4E9DC')+path('M238 159 V170 H68 V159');
+ d='From the OPD lounge, return to Lift L1 and descend to First Floor. Turn left from the lift lobby towards the canteen. Follow any fasting instructions before eating or drinking.';
+ }
+ box.querySelector('#wayMap').innerHTML=`<svg viewBox="0 0 300 184" role="img" aria-label="Illustrative ${k==='wc'?'washroom':k==='food'?'canteen':k} route"><defs><marker id="wayArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="#0F766E"/></marker></defs>${g}</svg>`;
+ box.querySelector('#wayDirections').textContent=d;
+ box.querySelectorAll('[data-way]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.way===k)));
+ }
+ box.querySelectorAll('[data-way]').forEach(b=>b.onclick=()=>draw(b.dataset.way));draw(initialRoute);
+}
+
+function step3Pass() {
+  phone('Digital Visit Pass', 'Caregiver Consent & Gate Assist', `
+    <div class="card" style="text-align:center">
+      <div class="muted">Today ${S.slot} • General Medicine • Cabin 04</div>
+      <div style="display:flex;justify-content:center;padding:8px 0">${qrSvg(88412)}</div>
+      <div style="font-size:1.05em"><b>Raghavan S., 72M</b> · Token <b>#A-14</b></div>
+      <div class="muted">UHID: #UH-88412 • Pincode 600045 (Tambaram)</div>
+    </div>
+    <button class="btn ghost" data-open-way>🧭 Directions · ${visitGate()}</button>
+    <div class="ok"><b>Caregiver Consent Active:</b> Daughter <b>Divya</b> is authorized (Tamil + English) to check in, view reports &amp; pay.</div>
+    <div class="${S.wheelchair ? 'info' : 'card'}">
+      <b>Gate Mobility Assist:</b> ${S.wheelchair ? '♿ Wheelchair & Concierge pre-alerted for ' + S.slot + ' arrival.' : 'Gate 2 • Standard Express QR Gate Entry.'}
+    </div>
+    <button class="btn" id="toStep4">Arrive at Hospital Gate →</button>
+  `);
+  $('#toStep4').onclick = () => { S.step = 4; render(); };
+}
+
+/* ============================================================================
+   STEP 4: ARRIVE & TRIAGE
+   ============================================================================ */
+function step4Arrive() {
+  const q = [
+    ['#A-11', 'Mr. Sundaram', 'In Cabin 04', 'g'],
+    ['#A-12', 'Mrs. Kavitha', 'Waiting (Triage Done)', 'a'],
+    ['#A-13', 'Mr. Prakash', 'Waiting (Triage Done)', 'a']
+  ];
+  desk('Hospital Gate & Senior Triage', '10:08 AM • Live Priority Queue', `
+    <div class="grid2">
+      <div class="card ${S.qrScanned ? 'green' : ''}">
+        <h4>1. Gate QR Check-In ${S.qrScanned ? '<span class="pill g">Checked In ✓</span>' : '<span class="pill a">At Gate</span>'}</h4>
+        ${S.qrScanned
+          ? `<p class="muted" style="margin:4px 0 0">Token <b>#A-14 (Raghavan S., 72M)</b> verified in 1.2s. ${S.wheelchair ? '♿ Wheelchair concierge dispatched.' : ''} Skipped registration queue.</p>`
+          : `<p class="muted" style="margin:4px 0 10px">Scan Divya's QR pass to bypass the 15-min registration line and alert gate concierge.</p>
+             <button class="btn sm" id="scanQrBtn">Scan patient QR (#A-14)</button>`}
+      </div>
+      <div class="card ${S.triageLogged ? 'green' : 'amber'}">
+        <h4>2. Triage Vitals &amp; Safety ${S.triageLogged ? '<span class="pill g">Synced to Cabin ✓</span>' : '<span class="pill a">Pending</span>'}</h4>
+        ${S.triageLogged
+          ? `<div class="grid5" style="margin-top:6px">
+               <div class="vt warn"><small>BP</small><b>148/92</b></div>
+               <div class="vt"><small>Pulse</small><b>78</b></div>
+               <div class="vt"><small>Temp</small><b>99.6°F</b></div>
+               <div class="vt"><small>SpO2</small><b>98%</b></div>
+               <div class="vt"><small>Wt</small><b>68 kg</b></div>
+             </div>
+             <div class="muted" style="margin-top:6px">Confirmed: <b>Amlodipine 5mg</b> daily • Language: <b>Tamil / Hindi</b></div>`
+          : `<p class="muted" style="margin:4px 0 10px">Pre-visit symptoms already loaded. Log vitals, confirm daily BP pill &amp; language (Tamil / Hindi).</p>
+             <button class="btn sm" id="logTriageBtn" ${S.qrScanned ? '' : 'disabled'}>Log Vitals &amp; Sync to Cabin</button>`}
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Token</th><th>Patient</th><th>Status</th></tr>
+      ${q.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="pill ${r[3]}">${r[2]}</span></td></tr>`).join('')}
+      ${S.qrScanned ? `<tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M, senior)</b></td><td><span class="pill t">${S.triageLogged ? 'Triage Synced → Cabin 04' : 'Checked In • Priority'}</span></td></tr>` : ''}
+    </table>
+
+    <div>
+      <b>Predicted Wait Time</b> <span class="muted">(Priority senior lane vs. standard walk-in)</span>
+      <div class="bars">
+        <div><i style="height:${S.qrScanned ? 18 : 8}px;background:var(--teal)"></i><b>Raghavan: 2m</b></div>
+        <div><i style="height:56px;background:#94A3B8"></i>Standard OPD: 15m</div>
+        <div><i style="height:88px;background:#CBD5E1"></i>Walk-In Peak: 38m</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end">
+      <button class="btn" id="toStep5" ${S.triageLogged ? '' : 'disabled'}>${S.triageLogged ? 'Enter Doctor Cabin →' : 'Scan QR & Log Vitals'}</button>
+    </div>
+  `);
+  if ($('#scanQrBtn')) $('#scanQrBtn').onclick = () => { S.qrScanned = true; notifyWorkflowChanged(); render(); };
+  if ($('#logTriageBtn')) $('#logTriageBtn').onclick = () => { S.triageLogged = true; notifyWorkflowChanged(); render(); };
+  if ($('#toStep5')) $('#toStep5').onclick = () => { S.step = 5; render(); };
+}
+
+/* ============================================================================
+   STEP 5: CONSULT BRIEF (DR. ARVIND • 15-SEC GLANCE BRIEF)
+   ============================================================================ */
+function step5ConsultBrief() {
+  desk('Dr. Arvind Menon • 15-Second Pre-Consult Brief', '10:15 AM • Cabin 04 Desk Monitor', `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)">
+      <div>
+        <div style="font-size:1.25em;font-weight:800">Raghavan S., 72 yrs / Male <span class="pill a" style="vertical-align:middle;margin-left:6px">Senior priority</span></div>
+        <div class="muted" style="margin-top:3px">UHID: #UH-88412 • Caregiver: Daughter Divya • Preferred Language: <b>Tamil / Hindi</b></div>
+      </div>
+      <div style="background:var(--teal-l);color:var(--teal-d);padding:8px 14px;border-radius:12px;text-align:center">
+        <div style="font-size:10.5px;font-weight:800;text-transform:uppercase">OPD Token</div>
+        <div style="font-size:1.2em;font-weight:800">#A-14</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card indigo">
+        <h4>Pre-Consult Intake Symptoms <span class="pill i">From Home</span></h4>
+        <div style="font-weight:700;font-size:1.02em">${S.symptoms.join(' &amp; ')}</div>
+        <div class="muted" style="margin-top:6px">Baseline History: <b>Hypertension (Amlodipine 5mg)</b> • Pincode: <b>600045 (Tambaram)</b></div>
+      </div>
+      <div class="card">
+        <h4>Triage Vitals <span class="pill t">Nursing Station</span></h4>
+        <div class="grid5" style="margin-top:6px">
+          <div class="vt warn"><small>BP</small><b>148/92</b></div>
+          <div class="vt"><small>Pulse</small><b>78</b></div>
+          <div class="vt"><small>Temp</small><b>99.6°F</b></div>
+          <div class="vt"><small>SpO2</small><b>98%</b></div>
+          <div class="vt"><small>Wt</small><b>68 kg</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>📍 Dengue alert for this area (Tambaram, 600045):</b> Several dengue and dehydration cases were seen near Raghavan's home in the last 7 days. A dengue test (NS1) and a blood count may help, if the doctor agrees.
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:6px">
+      
+      <button class="btn" id="toStep6">Next: Paper Pad &amp; Sign-Off →</button>
+    </div>
+  `);
+  $('#toStep6').onclick = () => { S.step = 6; render(); };
+}
+
+/* ============================================================================
+   STEP 6: PAD SNAP & 1-TAP HPR SIGN-OFF (NURSE MEERA + DR. ARVIND)
+   ============================================================================ */
+function step6PadSignOff() {
+  const strength = S.medGemma8mg ? '8mg' : '16mg';
+  desk('Paper Pad Capture & Doctor Sign-Off', '10:21–10:22 AM • Nurse Meera & Dr. Arvind Menon', `
+    <!-- Part 1: Nurse Meera's Tablet Snap -->
+    <div class="card ${S.padCaptured ? 'green' : ''}">
+      <h4>
+        <span>1. Nurse Meera • Photo of Paper Pad</span>
+        <span class="pill ${S.padCaptured ? 'g' : 's'}">${S.padCaptured ? 'Handwriting Digitized ✓' : 'Ready to Snap'}</span>
+      </h4>
+      <div class="rx-wrap" style="margin-top:8px">
+        ${S.scanning ? `<div class="flash"></div><div class="scan-overlay"><div class="scan-beam"></div><b>Reading Handwritten Pad...</b><span style="font-size:12px;color:#5EEAD4">Checking live pharmacy stock &amp; geriatric safety...</span></div>` : ''}
+        <div class="rx-pad">
+          <div style="display:flex;justify-content:space-between;border-bottom:2px solid #0F766E33;padding-bottom:6px;margin-bottom:8px;font-size:12px">
+            <div><b style="color:var(--teal-d)">METRO MULTI-SPECIALTY OPD • CHENNAI</b><br><span class="muted">Dr. Arvind Menon (HPR-IN-994821) • Raghavan S. (72M)</span></div>
+            <span style="font-size:24px;font-weight:800;color:var(--teal-d);font-style:italic">℞</span>
+          </div>
+          <div class="rx-hand">
+            <p>Findings: Orthostatic BP drop, mild dehydration; r/o Dengue</p>
+            <p>1. Tab. Amlodipine 5mg — 1-0-0 (After breakfast) × 30 days</p>
+            <p>2. Tab. Vertin 16mg — 1-0-1 (After food) × 5 days</p>
+            <p>Diet: Low salt, 2.5L fluids/day; Review 15 Dec 2026</p>
+            ${S.optionalLab ? `<p style="color:var(--teal-d)">Lab Orders: Dengue NS1 Antigen + CBC</p>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <label style="display:flex;align-items:center;gap:8px;font-size:.88em;font-weight:600;cursor:pointer">
+          <input type="checkbox" id="optLabChk" ${S.optionalLab ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--teal)">
+          Include Lab Order: Dengue NS1 + CBC (#LAB-409)
+        </label>
+        <button class="btn sm" id="snapPadBtn" ${S.scanning ? 'disabled' : ''}>📸 ${S.padCaptured ? 'Retake Photo' : 'Take Photo & Read Pad'}</button>
+      </div>
+    </div>
+
+    <!-- Part 2: Dr. Arvind's 1-Tap Review & HPR Sign-Off (Revealed after Snap) -->
+    ${S.padCaptured ? `
+      <div class="card ${S.genericSwap ? 'green' : 'amber'}">
+        <h4>
+          <span>2. Live Pharmacy Stock &amp; Generic Swap</span>
+          <span class="pill ${S.genericSwap ? 'g' : 'a'}">${S.genericSwap ? 'Swap Applied ✓' : '1 Out-of-Stock Alert'}</span>
+        </h4>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+          <div style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div><b>1. Amlodipine 5mg</b> <span class="muted">• 1-0-0 (After breakfast) × 30 days</span></div>
+            <span class="pill g">In Stock</span>
+          </div>
+          <div style="padding:10px 12px;border:1.5px solid ${S.genericSwap ? '#86EFAC' : '#F59E0B'};border-radius:10px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <div>
+              <b>2. ${S.genericSwap ? `Betahistine ${strength} (Swapped from Vertin)` : `Vertin ${strength}`}</b>
+              <div class="muted">${S.medGemma8mg ? '1-0-1 (8mg gentle starter dose) × 5 days' : '1-0-1 (After food) × 5 days'}</div>
+            </div>
+            <button class="btn sm ${S.genericSwap ? 'ok-btn' : ''}" id="swapBtn">
+              ${S.genericSwap ? `Swapped: Betahistine ${strength} ✓` : `Swap to Betahistine ${strength} (In Stock)`}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Silent Collapsible On-Premise MedGemma Note -->
+      <div class="mg-box">
+        <button class="mg-head" id="mgToggle">
+          <span>🔒 Private dose safety check (runs inside the hospital): <span style="color:var(--amber)">1 gentle dosing tip</span></span>
+          <span>${S.medGemmaOpen ? 'Hide ▲' : 'Tap to view ▼'}</span>
+        </button>
+        ${S.medGemmaOpen ? `
+          <div class="mg-body">
+            <div><b>Age 72 + Amlodipine 5mg:</b> Starting Betahistine at <b>8mg (1-0-1)</b> lowers dizziness on standing up and the risk of a fall. No patient data leaves the hospital.</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <button class="btn sm ${S.medGemma8mg ? 'ghost' : ''}" id="mgApplyBtn">
+                ${S.medGemma8mg ? 'Revert to 16mg' : 'Adjust Betahistine 16mg → 8mg'}
+              </button>
+              <span class="muted">100% Doctor's Call</span>
+            </div>
+          </div>` : ''}
+      </div>
+
+      ${S.hprSigned
+        ? `<div class="ok" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+             <div><b>✓ Signed by Dr. Arvind Menon (HPR-IN-994821)</b><br>Sent straight to the lab, Senior Pharmacy Counter #P-14 and the patient app.</div>
+             <button class="btn sm" id="toStep7">Next: Lab Result &amp; Medicines →</button>
+           </div>`
+        : `<div style="display:flex;justify-content:flex-end">
+             <button class="btn ok-btn" id="signHprBtn">✓ Approve and sign in 1 tap (Dr. ID: HPR-994821)</button>
+           </div>`}
+    ` : ``}
+  `);
+
+  $('#optLabChk').onchange = e => {
+    S.optionalLab = e.target.checked;
+    if (!S.optionalLab) { S.labResult = 'pending'; S.idspSubmitted = false; S.postLabApproved = false; }
+    notifyWorkflowChanged(); render();
+  };
+  $('#snapPadBtn').onclick = () => {
+    S.scanning = true; notifyWorkflowChanged(); render();
+    setTimeout(() => {
+      S.scanning = false; S.padCaptured = true; notifyWorkflowChanged();
+      if (S.step === 6) render();
+    }, 950);
+  };
+  if ($('#swapBtn')) $('#swapBtn').onclick = () => { S.genericSwap = !S.genericSwap; notifyWorkflowChanged(); render(); };
+  if ($('#mgToggle')) $('#mgToggle').onclick = () => { S.medGemmaOpen = !S.medGemmaOpen; render(); };
+  if ($('#mgApplyBtn')) $('#mgApplyBtn').onclick = () => { S.medGemma8mg = !S.medGemma8mg; notifyWorkflowChanged(); render(); };
+  if ($('#signHprBtn')) $('#signHprBtn').onclick = () => { S.hprSigned = true; notifyWorkflowChanged(); render(); };
+  if ($('#toStep7')) $('#toStep7').onclick = () => { S.step = 7; render(); };
+}
+
+/* ============================================================================
+   STEP 7: LAB LIS, IDSP & ASYNC POST-LAB RX
+   ============================================================================ */
+function step7LabPostRx() {
+  if (!S.optionalLab) {
+    desk('Diagnostic Lab & Post-Lab Re-Evaluation', 'No Lab Ordered', `
+      <div class="card" style="text-align:center;padding:24px">
+        <h3 style="margin:0 0 6px">No Lab Ordered — Direct to Pharmacy</h3>
+        <p class="muted">No lab test was ordered. You can add a lab order below or go straight to Pharmacy.</p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn ghost sm" id="simLabBtn">Add Lab Order (#LAB-409)</button>
+          <button class="btn sm" id="skipTo8">Go to Pharmacy →</button>
+        </div>
+      </div>`);
+    $('#simLabBtn').onclick = () => { S.optionalLab = true; notifyWorkflowChanged(); render(); };
+    $('#skipTo8').onclick = () => { S.step = 8; render(); };
+    return;
+  }
+
+  const isPos = S.labResult === 'positive';
+  const strength = S.medGemma8mg ? '8mg' : '16mg';
+
+  desk('Lab Result (12:30 PM) & Remote Medicine Update (12:35 PM)', 'Lab Tech Karthik → Health Report → Dr. Arvind Menon', `
+    <div class="card">
+      <h4>
+        <span>1. Lab Station • Tech Karthik (#LAB-409)</span>
+        <span class="pill ${isPos ? 'r' : S.labResult === 'negative' ? 'g' : 'a'}">${isPos ? 'POSITIVE (Confirmed)' : S.labResult === 'negative' ? 'Normal / Negative' : 'Pending'}</span>
+      </h4>
+      <div class="grid2" style="margin-top:8px">
+        <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:.9em">
+          <b>Complete Blood Count (CBC)</b><br>
+          Hemoglobin: <b>13.4 g/dL</b><br>
+          Platelets: <b style="color:var(--amber)">1,45,000 /µL (Borderline)</b>
+        </div>
+        <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:.9em">
+          <b>Dengue NS1 Antigen Result</b>
+          <div class="chips" style="margin-top:8px">
+            <button class="chip ${S.labResult === 'pending' ? 'sel' : ''}" data-lab="pending">Pending</button>
+            <button class="chip ${S.labResult === 'negative' ? 'sel' : ''}" data-lab="negative">Normal / Neg</button>
+            <button class="chip ${isPos ? 'sel' : ''}" data-lab="positive" style="${isPos ? 'background:var(--red);border-color:var(--red)' : 'border-color:var(--red);color:var(--red)'}">POSITIVE (Confirmed)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${isPos ? `
+      <div class="card red">
+        <h4>2. Govt Health Report (Auto-Drafted) <span class="pill r">Pincode 600045</span></h4>
+        <p class="muted" style="margin:0 0 10px">Only counts and area are shared, never patient names.</p>
+        <button class="btn sm ${S.idspSubmitted ? 'ok-btn' : 'red-btn'}" id="idspBtn" ${S.idspSubmitted ? 'disabled' : ''}>
+          ${S.idspSubmitted ? '✓ Submitted • Ack #TN-IDSP-2030-4419' : 'Send to the health department'}
+        </button>
+      </div>
+
+      <div class="card indigo">
+        <h4>3. Dr. Arvind's Async Action Item <span class="pill ${S.postLabApproved ? 'g' : 'i'}">${S.postLabApproved ? 'Updated Rx Synced ✓' : 'Zero Repeat Cabin Queue'}</span></h4>
+        <div class="grid2" style="margin:8px 0">
+          <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:.88em">
+            <b>Initial Rx (10:22 AM)</b>
+            <ul style="margin:6px 0 0;padding-left:18px">
+              <li>Amlodipine 5mg — 1-0-0</li>
+              <li>${S.genericSwap ? 'Betahistine' : 'Vertin'} ${strength} — 1-0-1</li>
+            </ul>
+          </div>
+          <div style="background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:11px;font-size:.88em">
+            <b style="color:var(--teal-d)">Updated Dengue Protocol (12:35 PM)</b>
+            <ul style="margin:6px 0 0;padding-left:18px">
+              <li><b>Amlodipine 5mg</b> (Continued)</li>
+              <li><b>Paracetamol 650mg</b> (Replaces Vertin)</li>
+              <li><b>WHO ORS Sachet</b> (Hydration)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note" style="margin-bottom:10px"><b>🔒 Safety Guardrail:</b> Painkillers like ibuprofen and aspirin are blocked automatically, because dengue is positive and platelets are low.</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <button class="btn ok-btn" id="approvePostLabBtn" ${S.postLabApproved ? 'disabled' : ''}>
+            ${S.postLabApproved ? '✓ New medicines approved & sent' : 'Approve new medicines & notify patient'}
+          </button>
+          <button class="btn ghost sm" id="toStep8">Next: Priority Pharmacy →</button>
+        </div>
+      </div>` : `
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn" id="toStep8">Next: Priority Pharmacy →</button>
+      </div>`}
+  `);
+
+  document.querySelectorAll('[data-lab]').forEach(b => b.onclick = () => {
+    S.labResult = b.dataset.lab;
+    if (S.labResult !== 'positive') { S.idspSubmitted = false; S.postLabApproved = false; }
+    notifyWorkflowChanged(); render();
+  });
+  if ($('#idspBtn')) $('#idspBtn').onclick = () => { S.idspSubmitted = true; notifyWorkflowChanged(); render(); };
+  if ($('#approvePostLabBtn')) $('#approvePostLabBtn').onclick = () => { S.postLabApproved = true; notifyWorkflowChanged(); render(); };
+  if ($('#toStep8')) $('#toStep8').onclick = () => { S.step = 8; render(); };
+}
+
+/* ============================================================================
+   STEP 8: PHARMACY
+   ============================================================================ */
+function step8Pharmacy() {
+  const meds = getActiveMeds();
+  const medTotal = meds.reduce((a, m) => a + m.price, 0);
+  const grandTotal = 600 + medTotal;
+
+  desk('Senior Priority Pharmacy Counter #P-14', 'Pre-Packed & Unified Bill • 2-Min Pickup', `
+    <div class="ok"><b>Zero 25-Min Queue:</b> Order routed to Priority Counter <b>#P-14</b> the second Dr. Arvind tapped Approve. Raghavan stays seated while Divya picks up the pre-packed bag.</div>
+    <table>
+      <tr><th>Active Medication</th><th>Schedule</th><th>Status</th><th>Price</th></tr>
+      ${meds.map(m => `<tr><td><b>${m.name}</b></td><td class="muted">${m.dose}</td><td><span class="pill g">${m.tag}</span></td><td><b>₹${m.price}</b></td></tr>`).join('')}
+    </table>
+    <div class="card">
+      <h4>Unified OPD Bill <span class="pill t">1 Counter • 1 Payment</span></h4>
+      <div>General Medicine Consultation (Dr. Arvind Menon): <b>₹600</b></div>
+      <div>Pre-Packed Medicines (${meds.length} items): <b>₹${medTotal}</b></div>
+      <div style="font-size:1.12em;margin-top:6px"><b>Total Payable: ₹${grandTotal}</b></div>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        ${S.paid
+          ? `<span class="pill g">✓ Paid ₹${grandTotal} by Divya (UPI)</span>
+             <button class="btn sm" id="toStep9">Next: Home Care &amp; Follow-up →</button>`
+          : `<button class="btn ok-btn" id="payBtn">Pay ₹${grandTotal} via UPI (Divya)</button>`}
+      </div>
+    </div>
+  `);
+  if ($('#payBtn')) $('#payBtn').onclick = () => { S.paid = true; notifyWorkflowChanged(); render(); };
+  if ($('#toStep9')) $('#toStep9').onclick = () => { S.step = 9; render(); };
+}
+
+/* ============================================================================
+   STEP 9: FOLLOW-UP & REASSURANCE
+   ============================================================================ */
+function step9FollowUp() {
+  const meds = getActiveMeds();
+  const isPos = S.optionalLab && S.labResult === 'positive';
+  const tabs = `
+    <div style="display:flex;gap:6px">
+      <button class="chip ${S.mobileTab === 'app' ? 'sel' : ''}" id="tabApp" style="flex:1;text-align:center">📱 Patient App</button>
+      <button class="chip ${S.mobileTab === 'wa' ? 'sel' : ''}" id="tabWa" style="flex:1;text-align:center">💬 WhatsApp</button>
+    </div>`;
+
+  let body = '';
+  if (S.mobileTab === 'app') {
+    body = `
+      ${tabs}
+      ${isPos ? `
+        <div class="ok" style="border-width:2px">
+          <b>📊 Cohort Recovery Reassurance (Pincode 600045)</b><br>
+          Good news: <b>${I18N.reassure[S.lang]}</b>
+        </div>` : ''}
+      <div class="card" style="padding:11px">
+        <h4 style="font-size:.9em">Active Medicines <span class="pill g">${isPos && S.postLabApproved ? 'Updated Post-Lab ✓' : 'Signed ✓'}</span></h4>
+        ${meds.map((m, i) => `<div style="font-size:.86em;margin-top:4px"><b>${i + 1}. ${m.name}</b><div class="muted">${m.dose}</div></div>`).join('')}
+      </div>
+      <div class="note" style="font-size:.84em">
+        <b>⚠️ Return Immediately If:</b> Persistent vomiting, severe abdominal pain, bleeding gums/nose, or extreme drowsiness.<br>
+        <b>📅 Booked Review:</b> Tuesday, 15 Dec 2026 • 10:30 AM
+      </div>
+      <div class="card" style="padding:11px">
+        <div style="font-size:.86em;font-weight:700;margin-bottom:7px">${I18N.day3[S.lang]}</div>
+        <div class="chips">
+          <button class="chip ${S.day3Check === 'better' ? 'sel' : ''}" data-d3="better">Better</button>
+          <button class="chip ${S.day3Check === 'same' ? 'sel' : ''}" data-d3="same">Same</button>
+          <button class="chip ${S.day3Check === 'worse' ? 'sel' : ''}" data-d3="worse" style="${S.day3Check === 'worse' ? 'background:var(--red);border-color:var(--red)' : 'border-color:var(--red);color:var(--red)'}">Worse</button>
+        </div>
+        ${S.day3Check === 'worse' ? `<div class="danger" style="margin-top:8px"><b>Nurse Alerted:</b> Calling Divya within <b>30 minutes</b>. Visit ER immediately if severe.</div>` : ''}
+        ${S.day3Check && S.day3Check !== 'worse' ? `<div class="ok" style="margin-top:8px">Great to hear! Review confirmed for 15 Dec 2026.</div>` : ''}
+      </div>`;
+  } else {
+    body = `
+      ${tabs}
+      <div class="wa-bg">
+        <div class="wa-msg">
+          <b>${I18N.waGreet[S.lang]}</b><br>
+          Raghavan's visit with <b>Dr. Arvind Menon</b> is complete.<br>
+          <b>Medicines:</b> ${meds.map(m => m.name).join(', ')}.<br>
+          <b>Review:</b> Tue, 15 Dec 2026 • 10:30 AM.
+        </div>
+        ${isPos ? `
+          <div class="wa-msg out">
+            <b>📋 Lab Report Ready (Dengue NS1: POSITIVE)</b><br>
+            <b>📊 Good News:</b> ${I18N.reassure[S.lang]}<br>
+            <b>💊 Updated Rx:</b> ${meds.map(m => m.name).join(', ')}.<br>
+            <b>⚠️ Red Flags:</b> Persistent vomiting, severe stomach pain, bleeding.
+          </div>` : ''}
+        <div class="wa-msg">
+          <b>${I18N.day3[S.lang]}</b>
+          <div class="chips" style="margin-top:6px">
+            <button class="chip ${S.day3Check === 'better' ? 'sel' : ''}" data-d3="better">Better</button>
+            <button class="chip ${S.day3Check === 'same' ? 'sel' : ''}" data-d3="same">Same</button>
+            <button class="chip ${S.day3Check === 'worse' ? 'sel' : ''}" data-d3="worse">Worse</button>
+          </div>
+        </div>
+        ${S.day3Check === 'worse' ? `<div class="wa-msg out" style="background:#FEE2E2;border-color:#FCA5A5"><b>Nurse Alerted:</b> Calling Divya within 30 mins.</div>` : ''}
+      </div>`;
+  }
+
+  phone('Patient App & WhatsApp', 'Raghavan S. • Caregiver: Divya (Tamil / Hindi / EN)', body, `<span class="pill g">Live</span>`);
+  $('#tabApp').onclick = () => { S.mobileTab = 'app'; render(); };
+  $('#tabWa').onclick = () => { S.mobileTab = 'wa'; render(); };
+  document.querySelectorAll('[data-d3]').forEach(b => b.onclick = () => { S.day3Check = b.dataset.d3; notifyWorkflowChanged(); render(); });
+}
+
+/* ============================================================================
+   STEP 10: RESULTS
+   ============================================================================ */
+function step10Results() {
+  const v = S.opdVol;
+  const hrsSaved = Math.round((v * 43.5) / 60);
+  const netGain = (78.75 * (v / 500)).toFixed(1);
+  desk('OPD 2030 • Clinical & Financial Impact', 'Based on 1,000 hospital visits', `
+    <div class="kpi four">
+      <div><strong>50.5m</strong>down from 94 min</div>
+      <div><strong>2.3m</strong>down from 6.0 min paperwork</div>
+      <div><strong>₹78.75L/yr</strong>annual net gain</div>
+      <div><strong>4.5 mo</strong>payback time</div>
+    </div>
+    <div class="card">
+      <h4>Hospital Scale Simulator <span class="pill t">${v} OPD visits/day</span></h4>
+      <input type="range" id="volSlider" min="200" max="1500" step="50" value="${v}" style="width:100%;accent-color:var(--teal);margin:8px 0">
+      <div class="grid3" style="font-size:.9em">
+        <div><b>~${hrsSaved} hrs/day</b><br><span class="muted">Patient waiting hours saved</span></div>
+        <div><b>~${Math.round(v * 0.07)} visits/day</b><br><span class="muted">Extra doctor capacity unlocked</span></div>
+        <div><b>~₹${netGain} Lakh/yr</b><br><span class="muted">Projected net contribution</span></div>
+      </div>
+    </div>
+    <div class="ok"><b>Nothing to replace:</b> It works with the hospital's existing software. It costs ₹26 lakh to set up and ₹9 lakh a year to run. Raghavan &amp; Divya are home in under 55 minutes with medicines in hand and zero repeat queues.</div>
+  `);
+  $('#volSlider').oninput = e => { S.opdVol = +e.target.value; notifyWorkflowChanged(); render(); $('#volSlider').focus(); };
+}
+
+/* ============================================================================
+   STEP 11: TECH
+   ============================================================================ */
+function step11Tech() {
+  const rows = [
+    ['Patient Routing', 'K-Means Clustering (K=3)', 'Smart Analytics', 'Spots the 1 in 4 visits that are long senior cases'],
+    ['Paper Pad Capture', 'Handwriting Reader (Vision AI)', 'AI Agent', 'Zero doctor typing; reads handwriting into structured records'],
+    ['Stock Substitution', 'Live Pharmacy Stock Check', 'Smart Rule', 'Resolves out-of-stock brands inside the cabin in 1 tap'],
+    ['Clinical Safety', 'On-Premise MedGemma', 'Private Local AI', 'Checks doses for older patients and blocks risky painkillers. Data stays in the hospital'],
+    ['Approval Gate', 'Doctor Approval', 'Human Check', 'Clinician approves every prescription & lab update'],
+    ['Outbreak Watch', 'Area Case Count + Govt Report', 'Public Health', 'Spots dengue cases by area, without names']
+  ];
+  desk('How It Works Under the Hood', 'Simple, Safe & Built for Real Indian Hospitals', `
+    <div class="ok"><b>Design Rule:</b> AI handles language and handwriting, Smart Analytics handles queues and clusters, and Humans approve every medical decision.</div>
+    <table>
+      <tr><th>Capability</th><th>Engine</th><th>Role</th><th>Why It Matters</th></tr>
+      ${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="pill i">${r[2]}</span></td><td class="muted">${r[3]}</td></tr>`).join('')}
+    </table>
+  `);
+}
+
+/* ============================================================================
+   MULTI-PERSONA DEMO VIEWS (same live state S, switchable per stage)
+   ============================================================================ */
+const STEP_PERSONAS = {
+  1: [{ id: 'patient', label: '📱 Divya (Caregiver)' }, { id: 'admin', label: '🖥️ Front Desk Admin' }],
+  2: [{ id: 'patient', label: '📱 Divya (Caregiver)' }, { id: 'admin', label: '🖥️ Scheduling Admin' }],
+  3: [{ id: 'patient', label: '📱 Divya (Caregiver)' }, { id: 'admin', label: '🖥️ Gate Concierge Desk' }],
+  4: [{ id: 'patient', label: '📱 Divya (At Gate)' }, { id: 'admin', label: '🖥️ Gate & Queue Admin' }, { id: 'nurse', label: '🩺 Triage Nurse' }],
+  5: [{ id: 'doctor', label: '👨‍⚕️ Dr. Arvind (Doctor)' }, { id: 'patient', label: '📱 Divya (In Cabin)' }],
+  6: [{ id: 'doctor', label: '👩‍⚕️ Nurse & Dr. Arvind' }, { id: 'pharmacy', label: '💊 Pharmacy & Lab Desk' }],
+  7: [{ id: 'lab', label: '🧪 Lab Tech & Doctor' }, { id: 'patient', label: '📱 Divya (At Home)' }],
+  8: [{ id: 'pharmacy', label: '💊 Pharmacist (#P-14)' }, { id: 'patient', label: '📱 Divya (Waiting Area)' }],
+  9: [{ id: 'patient', label: '📱 Divya (App & WhatsApp)' }, { id: 'nurse', label: '👩‍⚕️ Follow-Up Nurse Desk' }]
+};
+
+const LANG_NAME = { en: 'English', hi: 'Hindi (हिन्दी)', ta: 'Tamil (தமிழ்)' };
+function activePersona(step) {
+  const list = STEP_PERSONAS[step];
+  if (!list) return null;
+  if (!S.persona) S.persona = {};
+  return S.persona[step] || list[0].id;
+}
+function setPersona(step, pid) {
+  if (!S.persona) S.persona = {};
+  S.persona[step] = pid;
+  render();
+}
+function personaBarHTML() {
+  const list = STEP_PERSONAS[S.step];
+  if (!list || V.view !== 'demo') return '';
+  const cur = activePersona(S.step);
+  return `<div class="pbar" role="tablist" aria-label="Switch persona view">
+    <span class="pbar-lbl">Viewing as</span>
+    ${list.map(p => `<button class="pbtn ${p.id === cur ? 'on' : ''}" data-persona="${p.id}" role="tab" aria-selected="${p.id === cur}">${p.label}</button>`).join('')}
+  </div>`;
+}
+
+function renderPersonaDemo() {
+  const p = activePersona(S.step);
+  const langLabel = LANG_NAME[S.lang] || 'Tamil / Hindi';
+
+  // STEP 1: Admin view of live intake
+  if (S.step === 1 && p === 'admin') {
+    desk('Front Desk Admin • Live Incoming Bookings', 'Behind the scenes • Updates live as Divya books', `
+      <div class="grid2">
+        <div class="card ${S.chat >= 3 ? 'green' : 'amber'}">
+          <h4>Incoming Chat / Voice Intake <span class="pill ${S.chat >= 3 ? 'g' : 'a'}">${S.chat >= 3 ? 'Ready for Slot ✓' : S.chat === 0 ? 'Listening…' : 'In Progress'}</span></h4>
+          <p style="margin:6px 0 0"><b>Patient:</b> ${S.chat >= 1 ? 'Raghavan S. (72M, #UH-88412)' : 'Waiting for caregiver reply…'}</p>
+          <p class="muted" style="margin:4px 0 0"><b>Caregiver:</b> Divya • <b>Language:</b> ${langLabel}</p>
+        </div>
+        <div class="card ${S.wheelchair ? 'indigo' : ''}">
+          <h4>Auto-Detected Needs <span class="pill i">AI Intake</span></h4>
+          <p style="margin:6px 0 0"><b>Symptoms:</b> ${S.chat >= 2 ? S.symptoms.join(', ') : 'Not captured yet'}</p>
+          <p style="margin:4px 0 0"><b>Wheelchair at Gate:</b> ${S.chat >= 3 ? (S.wheelchair ? '♿ Requested — Gate 1 alerted' : 'Not needed') : 'Pending'}</p>
+        </div>
+      </div>
+      <table>
+        <tr><th>Patient</th><th>Language</th><th>Priority</th><th>Wheelchair</th><th>Status</th></tr>
+        <tr style="background:var(--teal-l)">
+          <td><b>${S.chat >= 1 ? 'Raghavan S. (72M)' : 'New Caller'}</b></td>
+          <td>${langLabel}</td>
+          <td><span class="pill a">Senior Priority</span></td>
+          <td>${S.wheelchair ? '♿ Yes' : 'No'}</td>
+          <td><span class="pill ${S.chat >= 3 ? 'g' : 'a'}">${S.chat >= 3 ? 'Intake Saved ✓' : 'Typing…'}</span></td>
+        </tr>
+        <tr><td>Priya R. (38F)</td><td>English</td><td><span class="pill t">Quick Follow-up</span></td><td>No</td><td><span class="pill g">Booked 10:00 AM</span></td></tr>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <button class="btn ghost sm" data-persona="patient">← Switch to Divya's Phone</button>
+        <button class="btn sm" id="admGo2">Next: Doctor &amp; Slot →</button>
+      </div>`);
+    $('#admGo2').onclick = () => { S.step = 2; render(); };
+    return;
+  }
+
+  // STEP 2: Scheduling Admin
+  if (S.step === 2 && p === 'admin') {
+    desk('Scheduling Admin • Doctor Slot Board', 'Dr. Arvind Menon (General Medicine) • Morning OPD', `
+      <div class="grid2">
+        <div class="card green">
+          <h4>Smart Slot Assignment <span class="pill g">15-Min Senior Slot</span></h4>
+          <p style="margin:6px 0 0"><b>Raghavan S. (72M)</b> placed in <b>${S.slot}</b> with Dr. Arvind Menon so he is not rushed.</p>
+          <p class="muted" style="margin:4px 0 0">Emergency red flags: None • Auto-reminder armed (24h before, Tamil &amp; Hindi).</p>
+        </div>
+        <div class="card">
+          <h4>Morning Rush Load</h4>
+          <p style="margin:6px 0 0"><b>9–10 AM:</b> Full (walk-ins buffered)</p>
+          <p style="margin:4px 0 0"><b>10–11 AM:</b> Balanced — Senior slot reserved at <b>${S.slot}</b></p>
+        </div>
+      </div>
+      <table>
+        <tr><th>Slot</th><th>Patient</th><th>Lane</th><th>Reminder</th></tr>
+        <tr><td>10:00 AM</td><td>Priya R. (38F)</td><td><span class="pill t">Quick (8 min)</span></td><td>WhatsApp (EN) ✓</td></tr>
+        <tr style="background:var(--teal-l)"><td><b>${S.slot}</b></td><td><b>Raghavan S. (72M)</b></td><td><span class="pill a">Senior (15 min)</span></td><td>WhatsApp (Tamil / Hindi) ✓</td></tr>
+        <tr><td>10:30 AM</td><td>Suresh K. (45M)</td><td><span class="pill b">Standard (10 min)</span></td><td>WhatsApp (HI) ✓</td></tr>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <button class="btn ghost sm" data-persona="patient">← Switch to Divya's Phone</button>
+        <button class="btn sm" id="admGo3">Next: Visit Pass →</button>
+      </div>`);
+    $('#admGo3').onclick = () => { S.step = 3; render(); };
+    return;
+  }
+
+  // STEP 3: Gate Concierge Desk
+  if (S.step === 3 && p === 'admin') {
+    desk('Gate Concierge Desk • Expected Arrivals', 'Gate 1 Mobility & Express QR Monitor', `
+      <div class="grid2">
+        <div class="card ${S.wheelchair ? 'amber' : 'green'}">
+          <h4>Wheelchair Dispatch <span class="pill ${S.wheelchair ? 'a' : 'g'}">${S.wheelchair ? '♿ Wheelchair Ready' : 'Not Needed'}</span></h4>
+          <p style="margin:6px 0 0">${S.wheelchair ? `Staff member assigned at Gate 1 for <b>${S.slot}</b> arrival of Raghavan S. (72M).` : 'Gate 2 • Standard express QR walk-in lane.'}</p>
+        </div>
+        <div class="card green">
+          <h4>Caregiver Consent <span class="pill g">Verified ✓</span></h4>
+          <p style="margin:6px 0 0"><b>Divya (Daughter)</b> is authorized to scan QR, view reports, and pay bills on Raghavan's behalf.</p>
+        </div>
+      </div>
+      <table>
+        <tr><th>Token</th><th>Patient</th><th>Expected</th><th>Mobility</th><th>Status</th></tr>
+        <tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M)</b></td><td>${S.slot}</td><td>${S.wheelchair ? '♿ Wheelchair Standby' : 'Walking'}</td><td><span class="pill a">Pass Issued</span></td></tr>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <button class="btn ghost sm" data-persona="patient">← Switch to Divya's Phone</button>
+        <button class="btn sm" id="admGo4">Arrive at Gate →</button>
+      </div>`);
+    $('#admGo4').onclick = () => { S.step = 4; setPersona(4, 'admin'); };
+    return;
+  }
+
+  // STEP 4: 3 Personas (Patient at Gate | Gate & Queue Admin | Triage Nurse)
+  if (S.step === 4) {
+    if (p === 'patient') {
+      phone('CareFlow • Live Visit Status', 'Raghavan S. • Token #A-14', `
+        <div class="card ${S.qrScanned ? 'green' : 'amber'}" style="text-align:center">
+          <div style="font-size:.82em;font-weight:800;text-transform:uppercase;color:var(--muted)">Gate Status</div>
+          <div style="font-size:1.25em;font-weight:800;margin:4px 0">${S.triageLogged ? '✓ Triage Complete — Head to Cabin 04' : S.qrScanned ? '✓ Checked In! Skip Registration Desk' : 'Show QR #A-14 at ' + (S.wheelchair ? 'Gate 1' : 'Gate 2')}</div>
+          ${!S.qrScanned ? `<div class="qr-box" style="margin:10px auto">${qrSvg(88412)}</div>` : ''}
+          <p class="muted" style="margin:6px 0 0">${S.triageLogged ? 'Dr. Arvind already has Dad\'s vitals and daily BP pill.' : S.qrScanned ? (S.wheelchair ? '♿ Wheelchair concierge is coming to meet you. Est. wait: 2 min.' : 'Please walk straight to Triage Bay 2. Est. wait: 2 min.') : 'Zero paper forms. Scan takes 1 second.'}</p>
+        </div>
+        ${!S.qrScanned ? `<button class="btn" id="patSelfScan" style="width:100%">Simulate Gate QR Scan</button>` : ''}
+        <button class="btn ghost sm" data-persona="admin" style="width:100%">See Behind the Scenes: Gate Admin →</button>
+      `, `<span class="pill ${S.qrScanned ? 'g' : 'a'}">${S.qrScanned ? 'Checked In' : 'At Gate'}</span>`);
+      if ($('#patSelfScan')) $('#patSelfScan').onclick = () => { S.qrScanned = true; render(); };
+      return;
+    }
+    if (p === 'admin') {
+      const q = [
+        ['#A-11', 'Mr. Sundaram', 'Standard', 'In Cabin 04', 'g'],
+        ['#A-12', 'Mrs. Kavitha', 'Standard', 'Waiting (Triage Done)', 'a'],
+        ['#A-13', 'Mr. Prakash', 'Walk-in', 'Waiting (38m est.)', 's']
+      ];
+      desk('Gate & Queue Admin • Live Lobby Monitor', '10:08 AM • Behind the Scenes (Sandhya)', `
+        <div class="grid2">
+          <div class="card ${S.qrScanned ? 'green' : 'amber'}">
+            <h4>Gate QR Check-In ${S.qrScanned ? '<span class="pill g">Checked In ✓</span>' : '<span class="pill a">Arriving</span>'}</h4>
+            ${S.qrScanned
+              ? `<p class="muted" style="margin:4px 0 0">Token <b>#A-14 (Raghavan S., 72M)</b> verified in 1.2s. Skipped 15-min registration line.</p>`
+              : `<p class="muted" style="margin:4px 0 10px">Divya is at Gate 1 with QR pass #A-14.</p>
+                 <button class="btn sm" id="scanQrBtn">Scan patient QR (#A-14)</button>`}
+          </div>
+          <div class="card ${S.wheelchair && S.qrScanned ? 'green' : 'indigo'}">
+            <h4>Wheelchair &amp; Lane Status <span class="pill ${S.qrScanned ? 'g' : 'i'}">${S.qrScanned ? (S.wheelchair ? '♿ Dispatched' : 'Express Lane') : 'Standby'}</span></h4>
+            <p class="muted" style="margin:4px 0 0">${S.wheelchair ? (S.qrScanned ? 'Concierge rolling Raghavan straight to Triage Bay 2.' : 'Wheelchair ready at Gate 1 for 10:15 AM.') : 'Walking independently.'}</p>
+          </div>
+        </div>
+        <table>
+          <tr><th>Token</th><th>Patient</th><th>Lane</th><th>Status</th></tr>
+          ${q.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${r[4]}">${r[3]}</span></td></tr>`).join('')}
+          ${S.qrScanned ? `<tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M)</b></td><td><span class="pill a">Senior Priority</span></td><td><span class="pill t">${S.triageLogged ? 'Triage Done → Cabin 04' : 'Checked In • 2m Wait'}</span></td></tr>` : ''}
+        </table>
+        <div>
+          <b>Predicted Wait Time</b> <span class="muted">(Senior priority lane vs standard &amp; walk-in)</span>
+          <div class="bars">
+            <div><i style="height:${S.qrScanned ? 18 : 8}px;background:var(--teal)"></i><b>Raghavan: 2m</b></div>
+            <div><i style="height:56px;background:#94A3B8"></i>Standard OPD: 15m</div>
+            <div><i style="height:88px;background:#CBD5E1"></i>Walk-In Peak: 38m</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <button class="btn ghost sm" data-persona="patient">View Divya's Phone</button>
+          <button class="btn sm" data-persona="nurse">Hand off to Triage Nurse (Jahnavi) →</button>
+        </div>`);
+      if ($('#scanQrBtn')) $('#scanQrBtn').onclick = () => { S.qrScanned = true; render(); };
+      return;
+    }
+    if (p === 'nurse') {
+      desk('Triage Nurse Station • Senior Safety Prep', '10:11 AM • Nurse Priya (Jahnavi)', `
+        <div class="grid2">
+          <div class="card indigo">
+            <h4>Pre-Loaded From Home <span class="pill i">Zero Repeat Questions</span></h4>
+            <p style="margin:6px 0 0"><b>Symptoms:</b> ${S.symptoms.join(', ')}</p>
+            <p style="margin:4px 0 0"><b>Daily Medicine:</b> Amlodipine 5mg (BP)</p>
+            <p class="muted" style="margin:4px 0 0"><b>Preferred Language:</b> ${langLabel} • <b>Gate Status:</b> ${S.qrScanned ? 'Checked In ✓' : 'On the way'}</p>
+          </div>
+          <div class="card ${S.triageLogged ? 'green' : 'amber'}">
+            <h4>1-Tap Vitals &amp; Safety Flag ${S.triageLogged ? '<span class="pill g">Synced to Cabin 04 ✓</span>' : '<span class="pill a">Pending</span>'}</h4>
+            ${S.triageLogged
+              ? `<div class="grid5" style="margin-top:6px">
+                   <div class="vt warn"><small>BP</small><b>148/92</b></div>
+                   <div class="vt"><small>Pulse</small><b>78</b></div>
+                   <div class="vt"><small>Temp</small><b>99.6°F</b></div>
+                   <div class="vt"><small>SpO2</small><b>98%</b></div>
+                   <div class="vt"><small>Wt</small><b>68 kg</b></div>
+                 </div>
+                 <div class="ok" style="margin-top:8px">High-risk combo (BP + Fever + Age 72) flagged straight to Dr. Arvind's desk.</div>`
+              : `<p class="muted" style="margin:6px 0 10px">Tap once to record vitals, confirm Amlodipine 5mg, and send the 15-sec brief to Cabin 04.</p>
+                 <button class="btn sm" id="logTriageBtn">Log Vitals &amp; Sync to Cabin 04</button>`}
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <button class="btn ghost sm" data-persona="admin">← View Gate Admin</button>
+          <button class="btn" id="toStep5" ${S.triageLogged ? '' : 'disabled'}>${S.triageLogged ? 'Enter Doctor Cabin (Vignesh) →' : 'Log Vitals to Continue'}</button>
+        </div>`);
+      if ($('#logTriageBtn')) $('#logTriageBtn').onclick = () => { S.qrScanned = true; S.triageLogged = true; render(); };
+      if ($('#toStep5')) $('#toStep5').onclick = () => { S.step = 5; render(); };
+      return;
+    }
+  }
+
+  // STEP 5: Patient view inside cabin
+  if (S.step === 5 && p === 'patient') {
+    phone('CareFlow • Inside Cabin 04', 'Raghavan S. • With Dr. Arvind Menon', `
+      <div class="card green">
+        <h4>Now Consulting <span class="pill g">Live</span></h4>
+        <p style="margin:6px 0 0">Dr. Arvind already has Dad's home symptoms, vitals (BP 148/92, Temp 99.6°F), and daily BP pill on his screen.</p>
+        <p class="muted" style="margin:6px 0 0">No thick folder to hand over. Full eye contact during the exam.</p>
+      </div>
+      <div class="card">
+        <h4>What Happens Next</h4>
+        <p class="muted" style="margin:4px 0 0">Once Dr. Arvind finishes, your medicines will be pre-packed at Senior Counter #P-14 and sent to your WhatsApp in ${langLabel}.</p>
+      </div>
+      <button class="btn ghost sm" data-persona="doctor" style="width:100%">← Switch to Dr. Arvind's Monitor</button>
+    `, `<span class="pill g">In Cabin</span>`);
+    return;
+  }
+
+  // STEP 6: Pharmacy & Lab Behind-the-Scenes
+  if (S.step === 6 && p === 'pharmacy') {
+    const meds = getActiveMeds();
+    desk('Pharmacy & Lab Desk • Live Incoming Orders', 'Behind the scenes • Updates the instant Dr. Arvind taps Approve', `
+      <div class="grid2">
+        <div class="card ${S.hprSigned ? 'green' : 'amber'}">
+          <h4>Senior Pharmacy Counter #P-14 <span class="pill ${S.hprSigned ? 'g' : 'a'}">${S.hprSigned ? 'Order Received — Pre-Packing ✓' : 'Waiting for Doctor Sign-Off'}</span></h4>
+          ${S.hprSigned
+            ? meds.map((m, i) => `<div style="margin-top:6px"><b>${i + 1}. ${m.name}</b><div class="muted">${m.dose}</div></div>`).join('')
+            : `<p class="muted" style="margin:6px 0 0">No order yet. Once Dr. Arvind approves in Cabin 04, the bag starts packing immediately.</p>`}
+        </div>
+        <div class="card ${S.hprSigned && S.optionalLab ? 'green' : ''}">
+          <h4>Lab Queue (#LAB-409) <span class="pill ${S.hprSigned && S.optionalLab ? 'g' : 's'}">${!S.optionalLab ? 'Not Ordered' : S.hprSigned ? 'Sample Queued ✓' : 'Pending Sign-Off'}</span></h4>
+          <p class="muted" style="margin:6px 0 0">${S.optionalLab ? 'Dengue NS1 Antigen + CBC auto-linked to Token #A-14 (no re-entry needed).' : 'No lab test ordered for this visit.'}</p>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <button class="btn ghost sm" data-persona="doctor">← Back to Cabin 04</button>
+        <button class="btn sm" id="phGo7">Next: Lab Result &amp; Medicines →</button>
+      </div>`);
+    $('#phGo7').onclick = () => { S.step = 7; render(); };
+    return;
+  }
+
+  // STEP 7: Divya at Home waiting for Lab
+  if (S.step === 7 && p === 'patient') {
+    const isPos = S.optionalLab && S.labResult === 'positive';
+    phone('CareFlow • Lab & Medicine Update', 'Divya (At Home)', `
+      <div class="card ${S.postLabApproved ? 'green' : isPos ? 'amber' : ''}">
+        <h4>Lab Status <span class="pill ${S.postLabApproved ? 'g' : isPos ? 'a' : 's'}">${!S.optionalLab ? 'No Lab Ordered' : S.labResult === 'pending' ? 'Test in Progress' : S.labResult.toUpperCase()}</span></h4>
+        <p style="margin:6px 0 0">${S.postLabApproved
+          ? 'Dr. Arvind reviewed the Dengue Positive result and updated Dad\'s medicines remotely. <b>No need to come back to the hospital!</b>'
+          : isPos ? 'Dengue NS1 is Positive. Dr. Arvind has been alerted to review and update medicines remotely.'
+          : 'Sample collected. You will get an alert on WhatsApp as soon as Dr. Arvind reviews it.'}</p>
+      </div>
+      ${S.postLabApproved ? `<div class="ok"><b>Updated Medicines Sent:</b> ${getActiveMeds().map(m => m.name).join(', ')}</div>` : ''}
+      <button class="btn ghost sm" data-persona="lab" style="width:100%">← Switch to Lab &amp; Doctor Desk</button>
+    `, `<span class="pill ${S.postLabApproved ? 'g' : 'a'}">${S.postLabApproved ? 'Updated ✓' : 'Live'}</span>`);
+    return;
+  }
+
+  // STEP 8: Divya in Waiting Area paying via UPI
+  if (S.step === 8 && p === 'patient') {
+    const meds = getActiveMeds();
+    const total = 600 + meds.reduce((a, m) => a + m.price, 0);
+    phone('CareFlow • Priority Pharmacy Pickup', 'Divya (Waiting Area)', `
+      <div class="card ${S.paid ? 'green' : 'amber'}">
+        <h4>Bag Ready at Counter #P-14 <span class="pill ${S.paid ? 'g' : 'a'}">${S.paid ? 'Paid ✓' : 'Ready in 2 min'}</span></h4>
+        <p class="muted" style="margin:4px 0 0">Dad can stay seated. Collect the pre-packed bag once paid.</p>
+      </div>
+      <div class="card">
+        <h4>Unified Bill — ₹${total}</h4>
+        <p class="muted" style="margin:4px 0">Consultation: ₹600 • Medicines (${meds.length}): ₹${total - 600}</p>
+        ${S.paid
+          ? `<div class="ok">✓ Paid ₹${total} via UPI. Show this screen at Counter #P-14.</div>`
+          : `<button class="btn ok-btn" id="patPayBtn" style="width:100%;margin-top:6px">Pay ₹${total} via UPI</button>`}
+      </div>
+      <button class="btn ghost sm" data-persona="pharmacy" style="width:100%">← Switch to Pharmacist Screen</button>
+    `, `<span class="pill ${S.paid ? 'g' : 'a'}">${S.paid ? 'Paid' : 'Counter #P-14'}</span>`);
+    if ($('#patPayBtn')) $('#patPayBtn').onclick = () => { S.paid = true; render(); };
+    return;
+  }
+
+  // STEP 9: Follow-Up Nurse Desk
+  if (S.step === 9 && p === 'nurse') {
+    const d = S.day3Check;
+    desk('Follow-Up Nurse Desk • Home Recovery Monitor', 'Behind the scenes • Day-3 Automated Check-In', `
+      <div class="grid2">
+        <div class="card ${d === 'worse' ? 'red' : 'green'}">
+          <h4>Raghavan S. (72M) <span class="pill ${d === 'worse' ? 'r' : d ? 'g' : 'a'}">${d === 'worse' ? '🚨 Escalated — Call in 30m' : d ? 'On Track (' + d + ')' : 'Awaiting Day-3 Reply'}</span></h4>
+          <p style="margin:6px 0 0"><b>Care Plan Sent:</b> App + WhatsApp (${langLabel})</p>
+          <p class="muted" style="margin:4px 0 0">${d === 'worse' ? 'Divya reported symptoms are WORSE. Urgent nurse callback triggered with 30-minute SLA.' : d ? `Divya replied "${d.toUpperCase()}". Review stays booked for 15 Dec.` : 'Automated Day-3 message sent in Tamil, Hindi & English.'}</p>
+        </div>
+        <div class="card">
+          <h4>Active Monitoring Queue</h4>
+          <p style="margin:6px 0 0"><b>24 patients</b> checked in today</p>
+          <p style="margin:4px 0 0"><b>22 Better</b> (auto-closed) • <b>1 Same</b> (Day-5 check) • <b>${d === 'worse' ? '1 Worse (Active)' : '0 Worse'}</b></p>
+        </div>
+      </div>
+      ${d === 'worse' ? `<div class="danger"><b>Action Required:</b> Call Divya (+91 98XXX-XXXXX) within 30 minutes. Advise immediate ER visit if bleeding or severe vomiting.</div>` : ''}
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <button class="btn ghost sm" data-persona="patient">← Switch to Divya's Phone (Tap Better/Same/Worse)</button>
+        <button class="btn sm" id="nrGo10">Next: Overall Impact →</button>
+      </div>`);
+    $('#nrGo10').onclick = () => { S.step = 10; render(); };
+    return;
+  }
+
+  // Default: render the original step function
+  STEPS[S.step].render();
+}
+
+/* ============================================================================
+   STAGES — one per speaker
+   ============================================================================ */
+const STAGES = [
+  { who: 'Dhanashree', name: 'Booking',            color: '#0D9488', demo: 1, persona: 'patient' },
+  { who: 'Sandhya',    name: 'Check-in & queue',   color: '#2563EB', demo: 4, persona: 'admin' },
+  { who: 'Jahnavi',    name: 'Triage & safety',    color: '#7C3AED', demo: 4, persona: 'nurse' },
+  { who: 'Vignesh',    name: 'Doctor & lab',       color: '#D97706', demo: 6, persona: 'doctor' },
+  { who: 'Ashish',     name: 'Pharmacy & impact',  color: '#E11D48', demo: 8, persona: 'pharmacy' }
+];
+const STEP_STAGE = [0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4];
+
+/* ============================================================================
+   AGENT GRAPH ENGINE (nodes, decisions, edges)
+   ============================================================================ */
+const NW = 188, NH = 150, GY = 30;
+const TYPE_LABEL = { agent: 'AI Agent', rule: 'Smart Rule', decision: 'Decision', human: 'Human Check', trigger: 'Trigger', end: 'Outcome' };
+const STATUS_LABEL = { done: '✓ Done', active: '● Running', hitl: '✋ Needs a human', idle: 'Up next', dim: 'Not needed' };
+const TYPE_COLOR = { agent: '#4338CA', rule: '#1D4ED8', decision: '#7C3AED', human: '#D97706', trigger: '#0F766E', end: '#15803D' };
+const EDGE_COLOR = { on: '#22C55E', live: '#4338CA', off: '#94A3B8', dim: '#CBD5E1' };
+
+
+const TECH_DEFAULT = { agent: 'LLM agent · LangGraph · Pydantic', rule: 'Python rules · FastAPI', decision: 'Rule check + model score', human: 'React tablet UI · audit log', trigger: 'WhatsApp Cloud API · FastAPI', end: 'FastAPI · PostgreSQL' };
+const TECH = {
+  'Booking Agent': 'Gemini 2.5 Flash · LangGraph · Whisper ASR',
+  'Voice Intake': 'Whisper / Sarvam ASR · Gemini 2.5 Flash · LangGraph',
+  'Divya starts a chat': 'WhatsApp Cloud API · Twilio Voice',
+  'Symptoms and History': 'FHIR API · fhir.resources · Gemini tool calling',
+  'Emergency signs?': 'Rule engine + Gemini safety classifier',
+  'ER fast-lane': 'Twilio SMS · on-call roster',
+  'Wheelchair and Priority': 'FastAPI webhook · gate dashboard',
+  'Priority Slot': 'scikit-learn KMeans (K=3) · pandas',
+  'Patient Grouping': 'scikit-learn KMeans (K=3) · pandas · joblib',
+  'Senior complex case?': 'KMeans.predict() on age, meds, visit type',
+  'Senior 15-min slot': 'FastAPI slot service · PostgreSQL',
+  'Standard 8-min slot': 'FastAPI slot service · PostgreSQL',
+  'Reminder Service': 'Celery + Redis · WhatsApp API · Gemini translate',
+  'Divya confirms': 'React chat widget',
+  'QR Visit Pass': 'python-qrcode · JWT · FastAPI',
+  'Caregiver Consent': 'OAuth2 · consent ledger (PostgreSQL)',
+  'Needs wheelchair?': 'Boolean flag from intake',
+  'Alert Gate Team': 'WebSocket push · gate dashboard',
+  'Express QR Lane': 'FastAPI · Redis',
+  'QR Check-in': 'python-qrcode · JWT · Redis',
+  'QR Gate Scan': 'OpenCV QR scanner · JWT verify',
+  'Pass valid?': 'JWT check + appointment lookup',
+  'Wait Estimator': 'Queue model: pandas, statsmodels · Redis',
+  'Which lane?': 'KMeans cluster label',
+  'Gate Concierge': 'Gate dashboard · WebSocket',
+  'Triage Nurse': 'React tablet UI · Tamil & Hindi tap buttons',
+  'Medicine Check': 'FHIR MedicationStatement · Gemini extraction',
+  'High risk?': 'Rules + XGBoost risk score',
+  'Priority flag': 'WebSocket push to cabin screen',
+  'Home Symptoms': 'From booking chat (JSON state)',
+  'Triage Vitals': 'Nurse UI → FHIR Observation',
+  '15-sec Brief': 'Gemini 2.5 Pro summary · LangGraph',
+  'Dengue cluster nearby?': 'pandas pincode count · 7-day window',
+  'Add dengue alert': 'Rule + pre-filled NS1 order set',
+  'Doctor examines': 'No software. Paper pad.',
+  'Nurse snaps pad': 'Tablet camera · React',
+  'Pad Reader': 'Gemini Vision (multimodal) · Pydantic schema · pytesseract fallback',
+  'Brand in stock?': 'Pharmacy stock API · SQLAlchemy',
+  'Generic swap': 'RxNorm / drug-master lookup',
+  'Dose too high for age?': 'MedGemma on-prem · vLLM',
+  'Suggest 8mg start': 'MedGemma on-prem · Beers criteria rules',
+  'Doctor approves': 'Doctor digital sign-off · OAuth2 · audit log',
+  'Doctor approves ': '',
+  'Doctor Approves': 'Doctor digital sign-off · OAuth2 · audit log',
+  'Doctor orders NS1': 'FHIR ServiceRequest',
+  'Lab marks result': 'LIS integration · HL7 v2 / FHIR',
+  'Positive?': 'Result threshold rule',
+  'Draft govt health report': 'pandas · ReportLab PDF · govt API',
+  'Doctor 1-tap update': 'Push alert · FHIR MedicationRequest',
+  'Sync pharmacy + WhatsApp': 'FastAPI · WhatsApp Cloud API',
+  'Order at Counter #P-14': 'Pharmacy API · message queue (Redis Streams)',
+  'Buying here?': 'Patient choice flag',
+  'WhatsApp care plan': 'Gemini 2.5 Flash · WhatsApp API · Jinja',
+  'Pre-pack the bag': 'Pharmacy dashboard',
+  'One unified bill': 'Billing API · Razorpay UPI',
+  'Divya pays by UPI': 'Razorpay / UPI intent',
+  'Build care plan': 'Gemini 2.5 Flash · Jinja templates · Tamil/Hindi/EN',
+  'Recovery insight': 'pandas cohort query · SQL',
+  'WhatsApp + App': 'WhatsApp Cloud API · React Native',
+  'Day-3 check-in': 'Celery scheduler · WhatsApp API',
+  'How is he?': 'Gemini intent classifier (better/same/worse)',
+  'Nurse calls in 30 min': 'Escalation queue · 30-min SLA timer',
+  'Measure every visit': 'pandas · Metabase dashboard',
+  'Impact Calculator': 'Python · NumPy model',
+  'Payback under 6 months?': 'Simple ROI formula',
+  'Language and Vision AI': 'Gemini 2.5 (text + vision) · Whisper',
+  'K-Means and Rules': 'scikit-learn · Python rules',
+  'On-site MedGemma': 'MedGemma · vLLM · air-gapped GPU server',
+  'Doctor approval gate': 'OAuth2 · HPR ID · audit log',
+  'Existing hospital software': 'FHIR / HL7 adapters · REST'
+};
+const STACK_LINE = 'Python 3.12 · LangGraph · FastAPI · scikit-learn · pandas · Gemini 2.5 (cloud, no patient identifiers) · MedGemma on-prem (vLLM) · PostgreSQL + Redis · WhatsApp Cloud API · FHIR';
+
+const nd = (id, type, icon, title, desc, col, row, status = 'done') => ({ id, type, icon, title, desc, col, row, status });
+const ed = (a, b, label = '', dim = false) => ({ a, b, label, dim });
+const st = (done, active, hitl) => done ? 'done' : hitl ? 'hitl' : active ? 'active' : 'idle';
+
+function graphHTML(g, opts = {}) {
+  const GX = g.gx || 46;
+  const yOff = g.lanes ? 38 : 0;
+  const map = {}; let maxC = 0, maxR = 0;
+  g.nodes.forEach(n => { map[n.id] = n; maxC = Math.max(maxC, n.col); maxR = Math.max(maxR, n.row); });
+  const W = (maxC + 1) * (NW + GX) - GX;
+  const H = (maxR + 1) * (NH + GY) - GY + yOff;
+  const X = n => n.col * (NW + GX), Y = n => n.row * (NH + GY) + yOff;
+
+  let paths = '', labels = '';
+  g.edges.forEach(e => {
+    const a = map[e.a], b = map[e.b]; if (!a || !b) return;
+    let state = 'off';
+    if (e.dim) state = 'dim';
+    else if (a.status === 'done' && b.status === 'done') state = 'on';
+    else if (a.status === 'done' && (b.status === 'active' || b.status === 'hitl')) state = 'live';
+    let d, mx, my;
+    if (a.col === b.col) {
+      const x = X(a) + NW / 2, y1 = Y(a) + NH, y2 = Y(b);
+      d = `M${x} ${y1} L${x} ${y2 - 7}`; mx = x; my = (y1 + y2) / 2;
+    } else {
+      const x1 = X(a) + NW, y1 = Y(a) + NH / 2, x2 = X(b), y2 = Y(b) + NH / 2, dx = (x2 - x1) / 2;
+      d = y1 === y2 ? `M${x1} ${y1} L${x2 - 7} ${y2}` : `M${x1} ${y1} C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2 - 7} ${y2}`;
+      mx = (x1 + x2) / 2; my = (y1 + y2) / 2;
+      if (y1 !== y2 && Math.abs(x2 - x1) < 80) { mx = x1 + (x2 - x1) * 0.5; }
+    }
+    paths += `<path d="${d}" fill="none" stroke="${EDGE_COLOR[state]}" stroke-width="${state === 'dim' ? 2 : 3}" ${state === 'dim' || state === 'off' ? 'stroke-dasharray="5 5"' : ''} class="${state === 'live' ? 'ge-live' : ''}" marker-end="url(#ar-${state})"/>`;
+    if (e.label) labels += `<span class="g-elab ${state === 'on' || state === 'live' ? 'on' : state === 'dim' ? 'dim' : ''}" style="left:${mx}px;top:${my}px">${e.label}</span>`;
+  });
+  const defs = Object.keys(EDGE_COLOR).map(k => `<marker id="ar-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${EDGE_COLOR[k]}"/></marker>`).join('');
+  const lanes = (g.lanes || []).map(l => `<div class="g-lane" style="left:${l.col * (NW + GX)}px;width:${NW}px;background:${l.color}">${l.label}</div>`).join('');
+  const nodes = g.nodes.map(n => `
+    <div class="gn t-${n.type} s-${n.status}" style="left:${X(n)}px;top:${Y(n)}px;width:${NW}px;height:${NH}px">
+      <div class="in">
+        <div class="gn-h"><span class="gn-ic">${n.icon}</span>${TYPE_LABEL[n.type]}<span class="gn-s">${STATUS_LABEL[n.status]}</span></div>
+        <div class="gn-t">${n.title}</div>
+        <div class="gn-d">${n.desc}</div>${opts.mini ? '' : `<div class="gn-x">⌁ ${TECH[n.title] || TECH_DEFAULT[n.type]}</div>`}
+      </div>
+    </div>`).join('');
+  return `<div class="gfit ${opts.mini ? 'mini' : ''}" data-w="${W}" data-h="${H}">
+    <div class="gcanvas" style="width:${W}px;height:${H}px">
+      <svg width="${W}" height="${H}"><defs>${defs}</defs>${paths}</svg>${lanes}${labels}${nodes}
+    </div></div>`;
+}
+
+function fitGraphs() {
+  document.querySelectorAll('.gfit').forEach(el => {
+    const w = +el.dataset.w, h = +el.dataset.h, c = el.firstElementChild;
+    let sc = Math.min(1.1, (el.clientWidth - 6) / w);
+    if (el.classList.contains('mini')) sc = Math.min(sc, (window.innerHeight * 0.5) / h);
+    c.style.transform = `scale(${sc})`;
+    c.style.left = Math.max(0, (el.clientWidth - w * sc) / 2) + 'px';
+    el.style.height = (h * sc) + 'px';
+  });
+}
+window.addEventListener('resize', fitGraphs);
+
+/* ---------- graph definitions per demo step ---------- */
+const AGENT_TEXT = [
+  ['The whole relay, as a team of agents', 'Five stages, five owners. AI handles waiting and paperwork. Humans make every medical call.'],
+  ['Booking: the agent listens, then decides', 'Emergency signs? The agent checks first, then books.'],
+  ['Slot: the data picks the right lane', 'The system groups similar patients and decides if this is a long senior visit. If yes, it reserves a longer slot.'],
+  ['Visit pass: consent and wheelchair', 'Divya gives consent. The gate team is told before they arrive.'],
+  ['Arrival: scan, triage, flag', 'No registration line. A nurse adds vitals. High risk goes to the doctor first.'],
+  ['Pre-consult: the doctor knows before the door opens', 'Home symptoms and vitals become a 15-second brief. A nearby dengue cluster raises an alert.'],
+  ['Doctor cabin: paper pad in, safe prescription out', 'The agent reads the pad. Stock and dose are checked. The doctor signs.'],
+  ['Lab loop: result comes back, no second queue', 'A positive result updates the medicines remotely. The doctor approves in 1 tap.'],
+  ['Pharmacy: packed before Divya arrives', 'Order lands at the senior counter. One bill, one UPI tap.'],
+  ['Home: calm, clear, and watched over', 'Care plan in Tamil & Hindi, Hindi & English. Day-3 check. A worse reply goes to a nurse in 30 minutes.'],
+  ['Impact: does it pay back?', 'The same decision logic runs on the numbers.'],
+  ['Under the hood', 'Simple parts. Every medical decision still passes the doctor.']
+];
+
+function getGraph() {
+  const s = S.step;
+  if (s === 0) {
+    const lanes = STAGES.map((x, i) => ({ col: i, label: `${i + 1} · ${x.who}`, color: ['#0F766E', '#2563EB', '#7C3AED', '#B45309', '#BE123C'][i] }));
+    return {
+      gx: 56, lanes, nodes: [
+        nd('a1', 'agent', '🗣️', 'Booking Agent', 'Talks in Tamil & Hindi, notes symptoms', 0, 0),
+        nd('a2', 'decision', '🚨', 'Emergency signs?', 'No → OPD, Yes → ER nurse', 0, 1),
+        nd('a3', 'rule', '🎯', 'Priority Slot', 'K-Means picks the lane', 0, 2),
+        nd('b1', 'rule', '🔳', 'QR Check-in', 'No form, no counter', 1, 0),
+        nd('b2', 'decision', '🛣️', 'Which lane?', 'Quick, standard or senior', 1, 1),
+        nd('b3', 'human', '♿', 'Gate Concierge', 'Wheelchair is ready', 1, 2),
+        nd('c1', 'human', '🩺', 'Triage Nurse', 'Vitals in a few taps', 2, 0),
+        nd('c2', 'agent', '💊', 'Medicine Check', 'Reads daily pills and language', 2, 1),
+        nd('c3', 'decision', '⚠️', 'High risk?', 'Flag to doctor first', 2, 2),
+        nd('d1', 'agent', '📋', '15-sec Brief', 'Doctor sees all before the door opens', 3, 0),
+        nd('d2', 'agent', '📝', 'Pad Reader', 'Photo of paper pad becomes digital order', 3, 1),
+        nd('d3', 'human', '✍️', 'Doctor Approves', '1 tap, every time', 3, 2),
+        nd('e1', 'decision', '🧪', 'Lab positive?', 'Update medicines remotely', 4, 0),
+        nd('e2', 'rule', '📦', 'Pharmacy Pre-pack', 'Bag ready in 2 minutes', 4, 1),
+        nd('e3', 'agent', '💬', 'Care Plan', 'Tamil, Hindi & English on WhatsApp', 4, 2)
+      ],
+      edges: [ed('a1', 'a2'), ed('a2', 'a3', 'No'), ed('a3', 'b1'), ed('b1', 'b2'), ed('b2', 'b3', 'Senior'), ed('b3', 'c1'),
+        ed('c1', 'c2'), ed('c2', 'c3'), ed('c3', 'd1', 'Yes'), ed('d1', 'd2'), ed('d2', 'd3'), ed('d3', 'e1'), ed('e1', 'e2', 'Yes'), ed('e2', 'e3')]
+    };
+  }
+  if (s === 1) {
+    const c = S.chat;
+    return { nodes: [
+      nd('n1', 'trigger', '💬', 'Divya starts a chat', 'Voice or WhatsApp, in her language', 0, 1),
+      nd('n2', 'agent', '🗣️', 'Voice Intake', c >= 1 ? 'Knows it is Raghavan, 72' : 'Greets her in Tamil or Hindi', 1, 1, st(c >= 1, c === 0)),
+      nd('n3', 'agent', '📋', 'Symptoms and History', c >= 2 ? S.symptoms.join(', ') : 'Pulls BP history, asks symptoms', 2, 1, st(c >= 2, c === 1)),
+      nd('n4', 'decision', '🚨', 'Emergency signs?', c >= 3 ? 'No red flags, book OPD' : 'Chest pain, fainting → ER', 3, 1, st(c >= 3, c === 2)),
+      nd('n5', 'human', '🚑', 'ER fast-lane', 'Nurse calls back at once', 4, 0, 'dim'),
+      nd('n6', 'human', '♿', 'Wheelchair and Priority', S.wheelchair ? 'Gate team is pre-alerted' : 'Standard arrival', 4, 2, st(c >= 3, false, c === 2))
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4'), ed('n4', 'n5', 'Yes', true), ed('n4', 'n6', 'No')] };
+  }
+  if (s === 2) {
+    const after = S.step > 2;
+    return { nodes: [
+      nd('n1', 'rule', '🎯', 'Patient Grouping', 'Groups by age, medicines, history', 0, 1),
+      nd('n2', 'decision', '👴', 'Senior complex case?', 'Cluster 3: 74% seniors, 4+ pills', 1, 1),
+      nd('n3', 'agent', '📅', 'Senior 15-min slot', `Reserved ${S.slot} with Dr. Arvind`, 2, 0),
+      nd('n4', 'rule', '🗓️', 'Standard 8-min slot', 'Not needed for Raghavan', 2, 2, 'dim'),
+      nd('n5', 'agent', '🔔', 'Reminder Service', '24h Tamil & Hindi WhatsApp reminder', 3, 1),
+      nd('n6', 'human', '✅', 'Divya confirms', `Slot ${S.slot}`, 4, 1, 'done')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'Yes'), ed('n2', 'n4', 'No', true), ed('n3', 'n5'), ed('n4', 'n5', '', true), ed('n5', 'n6')] };
+  }
+  if (s === 3) {
+    const w = S.wheelchair;
+    return { nodes: [
+      nd('n1', 'rule', '🔳', 'QR Visit Pass', `#A-14 for ${S.slot}`, 0, 1),
+      nd('n2', 'human', '🤝', 'Caregiver Consent', 'Divya can check in, pay, see reports', 1, 1),
+      nd('n3', 'decision', '♿', 'Needs wheelchair?', w ? 'Yes' : 'No', 2, 1),
+      nd('n4', 'rule', '🚪', 'Alert Gate Team', `Wheelchair ready at ${S.slot}`, 3, 0, w ? 'done' : 'dim'),
+      nd('n5', 'rule', '⚡', 'Express QR Lane', 'Straight to the scanner', 3, 2, w ? 'dim' : 'done'),
+      nd('n6', 'end', '🎫', 'Pass ready', 'Show the QR at the gate', 4, 1)
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4', 'Yes', !w), ed('n3', 'n5', 'No', w), ed('n4', 'n6', '', !w), ed('n5', 'n6', '', w)] };
+  }
+  if (s === 4) {
+    const q = S.qrScanned, t = S.triageLogged;
+    return { nodes: [
+      nd('n1', 'rule', '🔳', 'QR Gate Scan', q ? 'Verified in 1.2 seconds' : 'Waiting for the scan', 0, 1, st(q, true)),
+      nd('n2', 'decision', '✅', 'Pass valid?', 'Right day, time, patient', 1, 1, st(q, false)),
+      nd('n3', 'rule', '⏱️', 'Wait Estimator', q ? '~2 min priority vs 38 min walk-in' : 'Waiting for scan', 2, 0, st(q, false)),
+      nd('n4', 'human', '🙋', 'Front-desk help', 'Only if the pass fails', 2, 2, 'dim'),
+      nd('n5', 'human', '🩺', 'Triage Nurse', t ? 'BP 148/92, Temp 99.6°F saved' : 'Takes vitals in a few taps', 3, 1, st(t, false, q && !t)),
+      nd('n6', 'decision', '⚠️', 'High risk?', 'BP up + fever + age 72', 4, 1, st(t, false)),
+      nd('n7', 'agent', '🚩', 'Priority flag', 'Sent to Cabin 04 screen', 5, 0, t ? 'done' : 'idle'),
+      nd('n8', 'rule', '🚶', 'Normal queue', 'Not needed', 5, 2, 'dim')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'Yes'), ed('n2', 'n4', 'No', true), ed('n3', 'n5'), ed('n4', 'n5', '', true), ed('n5', 'n6'), ed('n6', 'n7', 'Yes'), ed('n6', 'n8', 'No', true)] };
+  }
+  if (s === 5) {
+    return { nodes: [
+      nd('n1', 'agent', '📱', 'Home Symptoms', 'From the booking chat', 0, 0),
+      nd('n2', 'rule', '🩺', 'Triage Vitals', 'BP 148/92, Temp 99.6°F', 0, 2),
+      nd('n3', 'agent', '📋', '15-sec Brief', 'One clean summary for the doctor', 1, 1),
+      nd('n4', 'decision', '📍', 'Dengue cluster nearby?', 'Pincode 600045, Tambaram', 2, 1),
+      nd('n5', 'agent', '🦟', 'Add dengue alert', 'Suggests an NS1 test to the doctor', 3, 0),
+      nd('n6', 'rule', '➖', 'No extra alert', 'Not needed', 3, 2, 'dim'),
+      nd('n7', 'human', '👨‍⚕️', 'Doctor examines', 'Eye contact, paper pad, no screen', 4, 1, 'active')
+    ], edges: [ed('n1', 'n3'), ed('n2', 'n3'), ed('n3', 'n4'), ed('n4', 'n5', 'Yes'), ed('n4', 'n6', 'No', true), ed('n5', 'n7'), ed('n6', 'n7', '', true)] };
+  }
+  if (s === 6) {
+    const pc = S.padCaptured, sw = S.genericSwap, mg = S.medGemma8mg, sg = S.hprSigned;
+    return { nodes: [
+      nd('n1', 'human', '📸', 'Nurse snaps pad', 'One photo of the paper pad', 0, 1, pc ? 'done' : S.scanning ? 'active' : 'hitl'),
+      nd('n2', 'agent', '🔍', 'Pad Reader', pc ? 'Reads findings, Rx, lab order' : 'Waiting for the photo', 1, 1, st(pc, S.scanning)),
+      nd('n3', 'decision', '📦', 'Brand in stock?', pc ? 'Vertin is out of stock' : 'Checks live pharmacy stock', 2, 1, st(pc, false)),
+      nd('n4', 'rule', '🔁', 'Generic swap', 'Betahistine, 1 tap', 3, 0, sw ? 'done' : pc ? 'hitl' : 'idle'),
+      nd('n5', 'decision', '🛡️', 'Dose too high for age?', mg ? 'Gentler 8mg applied' : 'Private on-site AI checks', 4, 1, mg ? 'done' : pc ? 'active' : 'idle'),
+      nd('n6', 'agent', '🔒', 'Suggest 8mg start', 'Doctor decides', 5, 0, mg ? 'done' : pc ? 'hitl' : 'idle'),
+      nd('n7', 'human', '✍️', 'Doctor approves', sg ? 'Signed by doctor' : 'Needed before anything is sent', 6, 1, sg ? 'done' : pc ? 'hitl' : 'idle')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4', 'No'), ed('n3', 'n5', 'Yes', true), ed('n4', 'n5'), ed('n5', 'n6', 'Yes'), ed('n5', 'n7', 'No', mg), ed('n6', 'n7')] };
+  }
+  if (s === 7) {
+    const lab = S.optionalLab, res = S.labResult, pos = lab && res === 'positive';
+    const g = { nodes: [
+      nd('n1', 'human', '📝', 'Doctor orders NS1', 'Dengue antigen test', 0, 1),
+      nd('n2', 'human', '🧪', 'Lab marks result', lab ? (res === 'pending' ? 'Waiting for the lab' : `Result: ${res}`) : 'No lab ordered', 1, 1, res === 'pending' ? 'hitl' : 'done'),
+      nd('n3', 'decision', '❓', 'Positive?', res === 'pending' ? 'Waiting' : `NS1 is ${res}`, 2, 1, res === 'pending' ? 'idle' : 'done'),
+      nd('n4', 'rule', '🏛️', 'Draft govt health report', 'Area count only, no names', 3, 0, !pos ? (res === 'negative' ? 'dim' : 'idle') : S.idspSubmitted ? 'done' : 'hitl'),
+      nd('n5', 'human', '🔄', 'Doctor 1-tap update', 'Medicines changed remotely', 3, 1, !pos ? (res === 'negative' ? 'dim' : 'idle') : S.postLabApproved ? 'done' : 'hitl'),
+      nd('n6', 'end', '✅', 'No change needed', 'Keep the same medicines', 3, 2, res === 'negative' ? 'done' : 'dim'),
+      nd('n7', 'agent', '💬', 'Sync pharmacy + WhatsApp', 'New medicines, new plan', 4, 1, S.postLabApproved ? 'done' : 'idle')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4', 'Yes', res === 'negative'), ed('n3', 'n5', 'Yes', res === 'negative'), ed('n3', 'n6', 'No', res !== 'negative'), ed('n5', 'n7'), ed('n6', 'n7', '', res !== 'negative')] };
+    if (!lab) g.nodes.forEach(n => n.status = 'dim');
+    return g;
+  }
+  if (s === 8) {
+    return { nodes: [
+      nd('n1', 'rule', '📥', 'Order at Counter #P-14', `${getActiveMeds().length} medicines queued`, 0, 1),
+      nd('n2', 'decision', '🏥', 'Buying here?', 'Most do: stock fixed in the cabin', 1, 1),
+      nd('n3', 'agent', '💬', 'WhatsApp care plan', 'If medicines are bought outside', 2, 0, 'dim'),
+      nd('n4', 'rule', '📦', 'Pre-pack the bag', 'Ready before she arrives', 2, 1),
+      nd('n5', 'rule', '🧾', 'One unified bill', 'Consultation + medicines', 3, 1),
+      nd('n6', 'human', '💳', 'Divya pays by UPI', S.paid ? 'Paid' : 'Waiting for the tap', 4, 1, S.paid ? 'done' : 'hitl'),
+      nd('n7', 'end', '🎉', 'Bag handed over', '2 minutes, Raghavan stays seated', 5, 1, S.paid ? 'done' : 'idle')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'No', true), ed('n2', 'n4', 'Yes'), ed('n4', 'n5'), ed('n5', 'n6'), ed('n6', 'n7')] };
+  }
+  if (s === 9) {
+    const d = S.day3Check, pos = S.optionalLab && S.labResult === 'positive';
+    const br = v => !d ? 'idle' : d === v ? (v === 'worse' ? 'hitl' : 'done') : 'dim';
+    const dm = v => !!d && d !== v;
+    return { nodes: [
+      nd('n1', 'agent', '📝', 'Build care plan', 'Medicines, warning signs, review date', 0, 1),
+      nd('n2', 'rule', '📊', 'Recovery insight', pos ? '96% recover in 5–7 days nearby' : 'Standard guidance', 1, 1),
+      nd('n3', 'agent', '💬', 'WhatsApp + App', 'Tamil, Hindi & English', 2, 1),
+      nd('n4', 'agent', '⏰', 'Day-3 check-in', 'Asks how Raghavan feels', 3, 1, d ? 'done' : 'active'),
+      nd('n5', 'decision', '🙂', 'How is he?', d ? `Reply: ${d}` : 'Waiting for Divya', 4, 1, d ? 'done' : 'idle'),
+      nd('n6', 'end', '✅', 'Case closed', 'Recovering well', 5, 0, br('better')),
+      nd('n7', 'rule', '🔁', 'Re-check on Day 5', 'Same as before', 5, 1, br('same')),
+      nd('n8', 'human', '📞', 'Nurse calls in 30 min', 'Escalated at once', 5, 2, br('worse'))
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4'), ed('n4', 'n5'), ed('n5', 'n6', 'Better', dm('better')), ed('n5', 'n7', 'Same', dm('same')), ed('n5', 'n8', 'Worse', dm('worse'))] };
+  }
+  if (s === 10) {
+    return { nodes: [
+      nd('n1', 'rule', '📊', 'Measure every visit', '1,000-visit baseline vs OPD 2030', 0, 1),
+      nd('n2', 'agent', '🧮', 'Impact Calculator', `${S.opdVol} visits a day`, 1, 1),
+      nd('n3', 'decision', '💰', 'Payback under 6 months?', 'Yes: 4.5 months', 2, 1),
+      nd('n4', 'rule', '🚀', 'Scale to all OPDs', `~₹${(78.75 * S.opdVol / 500).toFixed(1)}L a year`, 3, 0),
+      nd('n5', 'human', '🔧', 'Tune with the team', 'Only if targets are missed', 3, 2, 'dim')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4', 'Yes'), ed('n3', 'n5', 'No', true)] };
+  }
+  return { nodes: [
+    nd('n1', 'trigger', '🗣️', 'Voice and WhatsApp', 'Tamil, Hindi, English', 0, 0),
+    nd('n2', 'trigger', '📸', 'Paper pad photo', 'Doctor keeps his habit', 0, 1),
+    nd('n3', 'trigger', '🧪', 'Lab and stock feeds', 'Already in the hospital', 0, 2),
+    nd('n4', 'agent', '🤖', 'Language and Vision AI', 'Understands Tamil, reads handwriting', 1, 0),
+    nd('n5', 'rule', '🎯', 'K-Means and Rules', 'Lanes, queues, stock swaps', 1, 1),
+    nd('n6', 'agent', '🔒', 'On-site MedGemma', 'Dose safety, data stays inside', 1, 2),
+    nd('n7', 'human', '✍️', 'Doctor approval gate', 'Nothing reaches a patient unsigned', 2, 1),
+    nd('n8', 'end', '🏥', 'Existing hospital software', 'Works with existing software', 3, 1)
+  ], edges: [ed('n1', 'n4'), ed('n2', 'n4'), ed('n3', 'n5'), ed('n4', 'n7'), ed('n5', 'n7'), ed('n6', 'n7'), ed('n7', 'n8')] };
+}
+
+function legendHTML() {
+  return `<div class="ag-legend">
+    ${Object.keys(TYPE_LABEL).map(k => `<span><i style="background:${TYPE_COLOR[k]}"></i>${TYPE_LABEL[k]}</span>`).join('')}
+    <span style="margin-left:auto">Green = done · Dashed = path not taken · Amber = waiting for a person</span>
+  </div>
+  <div class="ag-stack"><b>Stack</b> ${STACK_LINE}</div>`;
+}
+
+function renderAgentView() {
+  const g = getGraph(), sg = STAGES[STEP_STAGE[S.step]], tx = AGENT_TEXT[S.step];
+  $('#stage').innerHTML = `
+    <div class="ag">
+      <div class="ag-head">
+        <div>
+          <span class="stage-chip" style="--c:${sg.color}">${STEP_STAGE[S.step] + 1} · ${sg.who} — ${sg.name}</span>
+          <h3>${tx[0]}</h3><p>${tx[1]}</p>
+        </div>
+      </div>
+      ${graphHTML(g)}
+      ${legendHTML()}
+    </div>`;
+  fitGraphs(); requestAnimationFrame(fitGraphs);
+}
+
+/* ============================================================================
+   PRESENTATION DECK
+   ============================================================================ */
+const rv = d => `style="--d:${d}s"`;
+const bar = (label, sub, pct, txt, color, d) => `<div class="hb"><label>${label}${sub ? `<small>${sub}</small>` : ''}</label><div class="tr"><div class="fl" style="width:${pct}%;--c:${color};--d:${d}s">${txt}</div></div></div>`;
+const mt = (label, fr, to, d, unit = '') => `<div class="mt" ${rv(d)}><label>${label}</label><div class="fr">${fr}</div><div class="to">${to}<small>${unit}</small></div></div>`;
+const cd = (ic, t, p, d, extra = '') => `<div class="cd" ${rv(d)}>${extra}<div class="ic">${ic}</div><h4>${t}</h4><p>${p}</p></div>`;
+const cta = label => `<button class="cta rv" ${rv(0.9)} data-demo="1">▶ ${label}</button>`;
+const kick = (n, t) => `<div class="kick rv"><i>${n}</i>${t}</div>`;
+
+const BASE_SEG = [['Check-in', 14.9], ['Lobby queue', 47.7], ['Triage', 4.6], ['Doctor exam', 3.9], ['Paperwork', 5.9], ['Pharmacy', 20.7]];
+const BASE_TOT = BASE_SEG.reduce((a, b) => a + b[1], 0);
+
+const CT = '#0D9488', CA = '#D97706', CR = '#E11D48', CB = '#2563EB', CV = '#7C3AED';
+const pair = (label, sub, fp, ft, tp, tt, d) => `<div class="hb"><label>${label}${sub ? `<small>${sub}</small>` : ''}</label><div class="pr">
+  <div class="tr"><div class="fl" style="width:${fp}%;--c:#F59FB1;--d:${d}s">${ft}</div></div>
+  <div class="tr"><div class="fl" style="width:${tp}%;--c:${CT};--d:${d + .15}s">${tt}</div></div></div></div>`;
+const vbars = (items, max, hlIdx, d0 = .2) => `<div class="vb">${items.map((it, i) => `<div class="vc"><span>${it[1]}</span><i style="height:${it[1] / max * 82}%;--c:${[].concat(hlIdx).includes(i) ? CR : '#94A3B8'};--d:${d0 + i * .07}s"></i></div>`).join('')}</div>
+  <div class="vl">${items.map(it => `<span>${it[0]}</span>`).join('')}</div>`;
+const tg = (t, c) => `<span class="tag" style="--c:${c}">${t}</span>`;
+const T_AGENT = [CV, 'AI agent'], T_RULE = [CB, 'Smart rule'], T_ANA = [CT, 'Analytics'], T_HUM = [CA, 'Human'], T_PRI = ['#9333EA', 'Private AI'];
+const tool = (ic, t, p, ty, d) => cd(ic, t, p, d, tg(ty[1], ty[0]));
+const demoBtn = l => cta(l);
+const who = (s, tag) => kick(s, tag);
+
+const SLIDES = [
+  /* ---------------- OPEN ---------------- */
+  { stage: 0, tag: 'Opening', say: 'Hello everyone. We are Team OPD 2030. In 15 minutes, five of us will walk one patient through one hospital visit. Each of us will tell you the problem at our stage, the analysis we did, the tools we used, and the result.',
+    html: () => `<div class="sl center">
+      <div class="kick rv">OPD 2030</div>
+      <h1 class="mega rv" ${rv(.1)}>Fix the relay,<br><em>not the runners.</em></h1>
+      <p class="sub rv" ${rv(.25)}>CareFlow: AI agents that make a hospital outpatient (OPD) visit calm, fast and human.</p>
+      <div class="team rv" ${rv(.4)}>${STAGES.map(s => `<span style="--c:${s.color}">${s.who}<small>${s.name}</small></span>`).join('')}</div>
+      
+    </div>` },
+
+  /* ---------------- 1 DHANASHREE ---------------- */
+  { stage: 0, tag: 'Story · Background', say: 'Picture 9 AM in Chennai. Raghavan is 72, has a fever and feels dizzy. His daughter Divya carries a thick folder of old papers. The doctor needs 4 minutes. The visit will take over 90.',
+    html: () => `<div class="sl">
+      ${who('Dhanashree', 'Story · Business background')}
+      <h2 class="hh rv" ${rv(.1)}>4 minutes with the doctor.<br><em class="r">Over 90 minutes</em> in the hospital.</h2>
+      <p class="sub rv" ${rv(.2)}>Raghavan is 72. Fever, dizzy. His daughter Divya carries a folder of old papers.</p>
+      <div class="tl-bar">${BASE_SEG.map((s, i) => `<div class="${s[0] === 'Doctor exam' ? 'ex' : ''}" style="flex:${s[1]};--d:${.3 + i * .12}s" title="${s[0]}"></div>`).join('')}</div>
+      <div class="tl-leg rv" ${rv(1)}>${BASE_SEG.map(s => `<span class="${s[0] === 'Doctor exam' ? 'ex' : ''}">${s[0]} <b>${s[1]} min</b></span>`).join('')}</div>
+    </div>` },
+  { stage: 0, tag: 'Story · Problem statement', say: 'This is not a medical skill problem. Every desk runs fast on its own. The problem is the hand-off. The patient carries the baton, and the baton is paper. We studied 1,000 OPD visits to prove it.',
+    html: () => `<div class="sl">
+      ${who('Dhanashree', 'Story · Problem statement')}
+      <h2 class="hh rv" ${rv(.1)}>Every desk runs fast.<br><em>The patient carries the baton.</em></h2>
+      <div class="relay rv" ${rv(.25)}>
+        ${[['📱', 'Book'], ['🔳', 'Check-in'], ['🩺', 'Triage'], ['👨‍⚕️', 'Doctor'], ['💊', 'Pharmacy']].map((r, i, a) => `<div class="rn"><i>${r[0]}</i>${r[1]}</div>${i < a.length - 1 ? `<div class="rb"><span style="--d:${i * .45}s">📄</span></div>` : ''}`).join('')}
+      </div>
+      <div class="nums rv" ${rv(.5)}>
+        <div class="num"><b class="r">97.7<small style="font-size:.35em"> min</small></b><span>average visit, 1,000 OPD visits</span></div>
+        <div class="num"><b class="a">1 in 4</b><span>visits are long senior cases</span></div>
+        <div class="num"><b class="r">5.8%</b><span>leave without seeing a doctor</span></div>
+      </div>
+    </div>` },
+  { stage: 0, tag: 'Solution overview', say: 'Our answer is a team of AI agents. They book, check in, brief the doctor, read the paper pad and write the care plan. Look at the amber cards. A human signs every medical decision. Same doctors, same paper pad.',
+    html: () => { const sv = S.step; S.step = 0; const g = graphHTML(getGraph(), { mini: true }); S.step = sv;
+      return `<div class="sl">
+      ${who('Dhanashree', 'Proposed solution')}
+      <h2 class="hh rv" ${rv(.1)} style="max-width:none">One team of AI agents. <em>Humans sign every medical call.</em></h2>
+      <div class="gcard rv" ${rv(.3)}>${g}</div>
+      <div class="gleg rv" ${rv(.5)}>${Object.keys(TYPE_LABEL).filter(k => !['trigger', 'end'].includes(k)).map(k => `<span><i style="background:${TYPE_COLOR[k]}"></i>${TYPE_LABEL[k]}</span>`).join('')}</div>
+    </div>`; } },
+  { stage: 0, tag: 'Tools at a glance', say: 'Here is the whole toolbox in plain words. Analytics sorts patients. Language and vision agents speak Tamil or Hindi and read handwriting. A private AI inside the hospital checks doses. Rules handle stock and queues. And the doctor approves everything. Each of us will show you our part of it.',
+    html: () => `<div class="sl">
+      ${who('Dhanashree', 'Models, tools and technologies')}
+      <h2 class="hh rv" ${rv(.1)} style="max-width:none">Right tool for each job.<br><em>A human for every decision.</em></h2>
+      <div class="cards" style="--n:3">
+        ${tool('🎯', 'Patient Grouping (K-Means)', 'Sorts patients into three lanes.', T_ANA, .2)}
+        ${tool('🗣️', 'Language agent', 'Tamil, Hindi, English voice and chat.', T_AGENT, .3)}
+        ${tool('👁️', 'Vision reader', 'Turns the paper pad into a record.', T_AGENT, .4)}
+        ${tool('🔒', 'MedGemma, on-site', 'Checks doses. Data never leaves.', T_PRI, .5)}
+        ${tool('⚙️', 'Smart rules', 'Stock swaps, queues, reminders.', T_RULE, .6)}
+        ${tool('✍️', 'Doctor approval', 'Nothing reaches a patient unsigned.', T_HUM, .7)}
+      </div>
+    </div>` },
+  { stage: 0, tag: 'Analysis · Booking', say: 'We looked at when patients arrive and when they do not show up. Nearly half arrive between 9 and 11 in the morning, so the rush is built into booking. And no-shows climb steadily the further ahead the booking is: 12 percent same day, 37 percent a week ahead.',
+    html: () => `<div class="sl">
+      ${who('Dhanashree', 'Analysis · What 1,000 visits told us')}
+      <h2 class="hh rv" ${rv(.1)}>The rush and the no-shows<br><em>both start at booking.</em></h2>
+      <div class="two rv" ${rv(.2)}>
+        <div><h5>Patients arriving each hour<small>46% arrive between 9 and 11 AM</small></h5>
+          ${vbars([['8', 83], ['9', 153], ['10', 167], ['11', 140], ['12', 117], ['1', 93], ['2', 83], ['3', 88], ['4', 76]], 167, [1, 2, 3])}</div>
+        <div><h5>No-shows by how early we book<small>% of appointments missed</small></h5>
+          ${vbars([['Same day', 12], ['1 day', 11.3], ['2 days', 25.6], ['3 days', 28.4], ['5 days', 32.5], ['7 days', 36.6]], 36.6, 5)}</div>
+      </div>
+      <div class="ins rv" ${rv(.9)}>💡 Book far ahead and one in three walk away. So we remind them, in Tamil or Hindi, the day before.</div>
+    </div>` },
+  { stage: 0, tag: 'Tools · Booking', say: 'Here is what we used at booking. A language agent that talks in Tamil. A red-flag check for emergencies. K-Means to pick the senior slot. A reminder rule to stop no-shows. And a human coordinator one tap away. Let us show it live.',
+    html: () => `<div class="sl">
+      ${who('Dhanashree', 'Tools · Stage 1 Booking')}
+      <h2 class="hh rv" ${rv(.1)}>Five small tools.<br><em>One calm booking.</em></h2>
+      <div class="cards" style="--n:3">
+        ${tool('🗣️', 'Language agent', 'Books by voice or chat in Tamil, Hindi or English.', T_AGENT, .2)}
+        ${tool('🚨', 'Red-flag check', 'Chest pain or fainting goes to an ER nurse, not a slot.', T_RULE, .3)}
+        ${tool('🎯', 'Patient Grouping (K-Means)', 'Spots senior complex visits and gives a 15-minute slot.', T_ANA, .4)}
+        ${tool('🔔', 'Reminder service', 'Tamil reminder 24 hours before the visit.', T_RULE, .5)}
+        ${tool('🙋', 'Human fallback', 'One tap to a coordinator if Divya needs a person.', T_HUM, .6)}
+      </div>
+      ${demoBtn('Live Demo: Booking')}
+    </div>` },
+  { stage: 0, tag: 'Impact · Booking', say: 'The result at booking. No-shows halve, from 21.6 to 10.7 percent. Wrong-department visits fall from nearly 8 percent to under 2. Divya is booked, and the rush is spread out.',
+    html: () => `<div class="sl">
+      ${who('Dhanashree', 'Impact · Stage 1')}
+      <h2 class="hh rv" ${rv(.1)}>Book once, in Tamil or Hindi.<br><em>Nobody drops off.</em></h2>
+      <div class="mts" style="--n:3">
+        ${mt('Appointment no-shows', '21.6%', '10.7%', .25)}
+        ${mt('Sent to wrong department', '7.9%', '<2%', .4)}
+        ${mt('Rush hour', '46% at 9–11 AM', 'Spread out', .55)}
+      </div>
+    </div>` },
+
+  /* ---------------- 2 SANDHYA ---------------- */
+  { stage: 1, tag: 'Story · Check-in', say: 'Thanks Dhanashree. Divya is booked. Now the gate. Not every visit is equal. In our 1,000 visits, one in four is a long, hard senior visit that takes almost two and a half hours.',
+    html: () => `<div class="sl">
+      ${who('Sandhya', 'Story · The queue at the gate')}
+      <h2 class="hh rv" ${rv(.1)}>Not every visit is equal.<br><em class="r">One in four is long and hard.</em></h2>
+      <div class="hbars">
+        ${bar('Quick follow-up', '41% of visits', 66.3 / 1.9, '66 min', CT, .2)}
+        ${bar('Standard visit', '35% of visits', 100.3 / 1.9, '100 min', CA, .35)}
+        ${bar('Senior complex', '24% of visits', 147.7 / 1.9, '148 min', CR, .5)}
+      </div>
+      <p class="dnote rv" ${rv(.9)}>Average time in the hospital today. Check-in alone takes <b>14.9 minutes</b>.</p>
+    </div>` },
+  { stage: 1, tag: 'Analysis · K-Means', say: 'We let the data sort the line. Patient Grouping (K-Means) on 1,000 visits, using age, medicines and visit type, finds three groups. Three lanes on one road. The senior group is 74 percent seniors with over four medicines each, and its worst waits reach 188 minutes.',
+    html: () => `<div class="sl">
+      ${who('Sandhya', 'Analysis · Grouping similar patients (K-Means)')}
+      <h2 class="hh rv" ${rv(.1)}>The data found<br><em>three lanes on one road.</em></h2>
+      <div class="cards" style="--n:3">
+        ${cd('⚡', 'Quick follow-up', 'Avg age 39 · 0.8 medicines<br>Worst wait 81 min', .2, `${tg('41% of visits', CT)}`)}
+        ${cd('🧭', 'Standard visit', 'Avg age 36 · 1.9 medicines<br>Worst wait 123 min', .35, `${tg('35% of visits', CA)}`)}
+        ${cd('♿', 'Senior complex', 'Avg age 66 · 4.3 medicines<br>Worst wait 188 min', .5, `${tg('24% of visits', CR)}`)}
+      </div>
+      <div class="ins r rv" ${rv(.8)}>📍 Same doctors, same exam time (3.9 min). The difference is paperwork and waiting: senior paperwork is 9.8 min, quick is 3.7.</div>
+    </div>` },
+  { stage: 1, tag: 'Tools · Check-in', say: 'Here is what we used. A QR visit pass, so there is no form and no counter. A live wait estimator. The Patient Grouping (K-Means) sends each patient to the right lane. A gate concierge with a wheelchair is alerted before arrival. Let us show it live.',
+    html: () => `<div class="sl">
+      ${who('Sandhya', 'Tools · Stage 2 Check-in')}
+      <h2 class="hh rv" ${rv(.1)}>Scan once.<br><em>The lane is already chosen.</em></h2>
+      <div class="cards" style="--n:3">
+        ${tool('🔳', 'QR visit pass', 'Replaces the form and the counter. Verified in 1.2 seconds.', T_RULE, .2)}
+        ${tool('🎯', 'Lane router', 'K-Means result decides quick, standard or senior lane.', T_ANA, .3)}
+        ${tool('⏱️', 'Live wait estimator', 'Shows Divya her real wait: about 2 minutes, not 38.', T_RULE, .4)}
+        ${tool('🤝', 'Caregiver consent', 'Divya can check in, pay and see reports for her father.', T_RULE, .5)}
+        ${tool('♿', 'Gate concierge', 'A person with a wheelchair is alerted before arrival.', T_HUM, .6)}
+      </div>
+      ${demoBtn('Live Demo: Check-In')}
+    </div>` },
+  { stage: 1, tag: 'Impact · Check-in', say: 'The result. Check-in drops from 15 minutes to under two and a half. Almost nobody leaves without seeing a doctor. And a senior visit loses 72 minutes. Raghavan now rolls straight to triage.',
+    html: () => `<div class="sl">
+      ${who('Sandhya', 'Impact · Stage 2')}
+      <h2 class="hh rv" ${rv(.1)}>Scan once.<br><em>Skip the line.</em></h2>
+      <div class="mts" style="--n:3">
+        ${mt('Check-in wait', '14.9 min', '2.3', .25, ' min')}
+        ${mt('Left without being seen', '5.8%', '<1%', .4)}
+        ${mt('Senior visit, start to end', '148 min', '76', .55, ' min')}
+      </div>
+    </div>` },
+
+  /* ---------------- 3 JAHNAVI ---------------- */
+  { stage: 2, tag: 'Story · Triage', say: 'Thanks Sandhya. Raghavan reaches triage. Here is a risk nobody sees. For seniors, 27 in 100 visits start without a complete medicine list. Dad takes four pills. Nobody knows which. And most caregivers want to speak Tamil or Hindi or Hindi.',
+    html: () => `<div class="sl">
+      ${who('Jahnavi', 'Story · The hidden risk')}
+      <h2 class="hh rv" ${rv(.1)}>Dad takes four pills.<br><em class="r">Nobody knows which ones.</em></h2>
+      <div class="nums">
+        <div class="num rv" ${rv(.25)}><b class="r">26.7%</b><span>senior visits with medicine history missing</span></div>
+        <div class="num rv" ${rv(.4)}><b class="a">56.8%</b><span>caregivers prefer Tamil or Hindi</span></div>
+        <div class="num rv" ${rv(.55)}><b class="r">2 min</b><span>spent re-asking history in the cabin</span></div>
+      </div>
+    </div>` },
+  { stage: 2, tag: 'Analysis · Safety gap', say: 'We compared seniors with everyone else. Seniors are 2.9 times more likely to arrive with their medicine history missing. Four in ten need a wheelchair. They take more than twice the medicines. And we looked at language: over half of caregivers prefer Tamil or Hindi or Hindi, so local languages must be the default.',
+    html: () => `<div class="sl">
+      ${who('Jahnavi', 'Analysis · Seniors vs everyone else')}
+      <h2 class="hh rv" ${rv(.1)}>Seniors are <em class="r">2.9× more likely</em><br>to arrive with missing medicines.</h2>
+      <div class="two">
+        <div>
+          <h5>Seniors (60+) vs under 60<small>Share of visits</small></h5>
+          <div class="hbars">
+            ${pair('Medicine history missing', '', 26.7 / .35, '26.7% seniors', 9.2 / .35, '9.2% others', .2)}
+            ${pair('Need a wheelchair', '', 43.5 / .5, '43.5% seniors', 1, '0%', .35)}
+            ${pair('Active medicines', 'average per visit', 3.4 / 4.5 * 100, '3.4 seniors', 1.5 / 4.5 * 100, '1.5 others', .5)}
+          </div>
+        </div>
+        <div>
+          <h5>Caregiver language<small>What families prefer to speak</small></h5>
+          <div class="hbars">
+            ${bar('Tamil', '568 visits', 56.8 / .6, '56.8%', CT, .3)}
+            ${bar('English', '339 visits', 33.9 / .6, '33.9%', CB, .45)}
+            ${bar('Hindi / Telugu', '93 visits', 9.3 / .6, '9.3%', CV, .6)}
+          </div>
+        </div>
+      </div>
+    </div>` },
+  { stage: 2, tag: 'Tools · Triage', say: 'So we used four tools. A Tamil & Hindi first interface for the nurse, with tap buttons instead of typing. A medicine-history agent that pulls the daily pills before the patient reaches triage. A risk rule that flags high blood pressure plus fever plus age. And a priority flag that lands on the doctor screen. Let us show it live.',
+    html: () => `<div class="sl">
+      ${who('Jahnavi', 'Tools · Stage 3 Triage and safety')}
+      <h2 class="hh rv" ${rv(.1)}>Tell us once.<br><em>It travels ahead of the patient.</em></h2>
+      <div class="cards" style="--n:3">
+        ${tool('🗣️', 'Tamil & Hindi first screens', 'Tap buttons, not typing. Tamil, Hindi or English.', T_AGENT, .2)}
+        ${tool('💊', 'Medicine-history agent', 'Pulls the daily pills from past records before triage.', T_AGENT, .3)}
+        ${tool('⚠️', 'Risk rule', 'High BP plus fever plus age flags the patient as priority.', T_RULE, .4)}
+        ${tool('📋', '15-second brief', 'Symptoms, vitals and pills on the doctor screen.', T_AGENT, .5)}
+        ${tool('🩺', 'Triage nurse', 'Confirms vitals. Humans stay in charge.', T_HUM, .6)}
+      </div>
+      ${demoBtn('Live Demo: Triage')}
+    </div>` },
+  { stage: 2, tag: 'Impact · Safety', say: 'The result. Missing medicine history falls from 27 percent to under 5. The doctor stops re-asking, saving about a minute and a half. Medicine accuracy goes above 95 percent. And Raghavan flows straight to the cabin.',
+    html: () => `<div class="sl">
+      ${who('Jahnavi', 'Impact · Stage 3')}
+      <h2 class="hh rv" ${rv(.1)}>Tell us once.<br><em>Never twice.</em></h2>
+      <div class="mts" style="--n:4">
+        ${mt('Medicine history missing', '26.7%', '<5%', .25)}
+        ${mt('History re-asked in cabin', '2 min', '30', .4, ' sec')}
+        ${mt('Medicine accuracy', '~75%', '95%+', .55)}
+        ${mt('Triage time', '4.6 min', '3.3', .7, ' min')}
+      </div>
+    </div>` },
+
+  /* ---------------- 4 VIGNESH ---------------- */
+  { stage: 3, tag: 'Story · Doctor cabin', say: 'Thanks Jahnavi. Now the doctor cabin. In Indian hospitals only 24 percent of doctors type into a computer. They prefer paper. So paperwork takes almost 6 minutes, longer than the 4-minute exam. Written prescriptions carry about a 3 to 4 percent error rate.',
+    html: () => `<div class="sl">
+      ${who('Vignesh', 'Story · Inside the cabin')}
+      <h2 class="hh rv" ${rv(.1)}>More time on paper<br><em class="r">than on the patient.</em></h2>
+      <div class="hbars">
+        ${bar('Doctor exam', 'protected', 3.9 / 9.8 * 100, '3.9 min', CT, .2)}
+        ${bar('Cabin paperwork', 'average visit', 5.9 / 9.8 * 100, '5.9 min', CR, .35)}
+        ${bar('Paperwork, seniors', 'the hardest case', 100, '9.8 min', CR, .5)}
+      </div>
+      <div class="nums rv" ${rv(.8)}><div class="num"><b class="a">24%</b><span>of doctors type into a computer</span></div><div class="num"><b class="r">3.7%</b><span>prescription error rate</span></div></div>
+    </div>` },
+  { stage: 3, tag: 'Analysis · Paperwork and outbreaks', say: 'We split the cabin visit in two: exam and paperwork. The exam is 3.9 minutes for everyone, and we protect it. The paperwork is what grows, up to 9.8 minutes for seniors. We also mapped where patients live. A quarter of all visits come from one pincode, 600045, and it shows a dengue cluster. That is an early warning we can give the doctor.',
+    html: () => `<div class="sl">
+      ${who('Vignesh', 'Analysis · Exam vs paperwork, and where patients live')}
+      <h2 class="hh rv" ${rv(.1)}>The exam never changes.<br><em>The paperwork does.</em></h2>
+      <div class="two">
+        <div>
+          <h5>Cabin paperwork, before → after<small>Minutes per visit. The 3.9 min exam stays the same.</small></h5>
+          <div class="hbars">
+            ${pair('Quick follow-up', '', 3.7 / 9.8 * 100, '3.7 min', 1.4 / 9.8 * 100, '1.4', .2)}
+            ${pair('Standard visit', '', 5.8 / 9.8 * 100, '5.8 min', 2.2 / 9.8 * 100, '2.2', .35)}
+            ${pair('Senior complex', '', 100, '9.8 min', 3.7 / 9.8 * 100, '3.7', .5)}
+          </div>
+        </div>
+        <div>
+          <h5>Where patients live<small>Pincode analysis</small></h5>
+          <div class="nums"><div class="num rv" ${rv(.5)}><b class="r">25.8%</b><span>of visits from pincode 600045</span></div></div>
+          <div class="ins r rv" ${rv(.8)} style="margin-top:2vh">🦟 Dengue cluster found. Doctor gets an alert and a ready test order.</div>
+        </div>
+      </div>
+    </div>` },
+  { stage: 3, tag: 'Tools · Cabin and lab', say: 'We did not force the doctor onto a keyboard. He writes on his usual pad. The nurse snaps one photo. A vision reader turns it into a prescription. Live pharmacy stock is checked, a private AI inside the hospital checks the dose for a 72-year-old, and the doctor taps approve. When the lab result returns, the doctor updates the medicines remotely. Let us show it live.',
+    html: () => `<div class="sl">
+      ${who('Vignesh', 'Tools · Stage 4 Doctor and lab')}
+      <h2 class="hh rv" ${rv(.1)}>The doctor keeps his pad.<br><em>The system does the typing.</em></h2>
+      <div class="cards" style="--n:3">
+        ${tool('👁️', 'Vision reader', 'One photo of the pad becomes a structured prescription.', T_AGENT, .2)}
+        ${tool('📦', 'Live stock check', 'Out of stock? One tap swaps to a generic.', T_RULE, .3)}
+        ${tool('🔒', 'MedGemma, on-site', 'Dose check for age 72. Patient data never leaves the hospital.', T_PRI, .4)}
+        ${tool('🏛️', 'Outbreak report', 'Positive dengue result prepares the area health report automatically.', T_RULE, .5)}
+        ${tool('✍️', 'Doctor sign-off', 'Doctor approves in one tap. Always required.', T_HUM, .6)}
+      </div>
+      ${demoBtn('Live Demo: Doctor & Lab')}
+    </div>` },
+  { stage: 3, tag: 'Implementation framework', say: 'How does a hospital adopt this? It plugs in. Patients and staff use our agents on top, and the hospital software underneath stays exactly as it is. We propose three steps: pilot in one OPD wing, extend to all OPDs and pharmacy, then tune with doctor feedback. Setup costs 26 lakh rupees.',
+    html: () => `<div class="sl">
+      ${who('Vignesh', 'Implementation framework')}
+      <h2 class="hh rv" ${rv(.1)}>It plugs in.<br><em>Nothing gets ripped out.</em></h2>
+      <div class="layers">
+        <div class="ly top" ${rv(.2)}><b>People</b><span>Patient</span><span>Nurse</span><span>Doctor (paper pad)</span><span>Pharmacist</span></div>
+        <div class="ly mid" ${rv(.35)}><b>CareFlow agents</b><span>Booking</span><span>Brief</span><span>Pad reader</span><span>Safety check</span><span>Care plan</span></div>
+        <div class="ly bot" ${rv(.5)}><b>Hospital software</b><span>Patient records</span><span>Lab</span><span>Pharmacy stock</span></div>
+      </div>
+      <div class="ph"><div ${rv(.7)}><b>1 · Pilot</b><span>One OPD wing</span></div><div ${rv(.8)}><b>2 · Extend</b><span>All OPDs and pharmacy</span></div><div ${rv(.9)}><b>3 · Tune</b><span>Doctor feedback, new languages</span></div></div>
+      <p class="dnote rv" ${rv(1)}><b>₹26 lakh</b> setup · <b>₹9 lakh</b> a year to run</p>
+    </div>` },
+  { stage: 3, tag: 'Impact · Cabin', say: 'The result. Paperwork falls from 5.9 to 2.2 minutes, and the 4-minute exam stays fully protected. Prescription errors fall from 3.7 percent to under half a percent. That frees up about 35 visits a day. In rupees, 63 lakh a year.',
+    html: () => `<div class="sl">
+      ${who('Vignesh', 'Impact · Stage 4')}
+      <h2 class="hh rv" ${rv(.1)}>Same pad. Same doctor.<br><em>Half the paperwork.</em></h2>
+      <div class="mts" style="--n:4">
+        ${mt('Cabin paperwork', '5.9 min', '2.2', .25, ' min')}
+        ${mt('Prescription errors', '3.7%', '<0.5%', .4)}
+        ${mt('Exam time', 'never cut', '3.9', .55, ' min kept')}
+        ${mt('Extra visits a day', '', '+35', .7, ' = ₹63L / yr')}
+      </div>
+    </div>` },
+
+  /* ---------------- 5 ASHISH ---------------- */
+  { stage: 4, tag: 'Story · Pharmacy', say: 'Thanks Vignesh. The last mile. This is where hospitals lose 15 to 20 percent of pharmacy sales. Tired patients wait 20 minutes, and are turned away for out-of-stock brands.',
+    html: () => `<div class="sl">
+      ${who('Ashish', 'Story · The last mile')}
+      <h2 class="hh rv" ${rv(.1)}>The last mile<br><em class="r">loses patients and sales.</em></h2>
+      <div class="nums">
+        <div class="num rv" ${rv(.25)}><b class="r">20.7 min</b><span>average pharmacy wait</span></div>
+        <div class="num rv" ${rv(.4)}><b class="r">47.5%</b><span>of sales kept when the brand is out of stock</span></div>
+        <div class="num rv" ${rv(.55)}><b class="a">15–20%</b><span>pharmacy sales lost to leakage</span></div>
+      </div>
+    </div>` },
+  { stage: 4, tag: 'Analysis · Stock-outs', say: 'We split pharmacy demand by stock. When the brand is in stock, we keep 86 percent of sales. When it is out, only 47. Those customers also wait 28 minutes instead of 20. With an in-cabin swap, stock-out capture recovers to 82 percent, a 35 point gain, which is the biggest single lever in the whole pharmacy stage.',
+    html: () => `<div class="sl">
+      ${who('Ashish', 'Analysis · Why sales walk out')}
+      <h2 class="hh rv" ${rv(.1)}>A stock-out costs us<br><em class="r">half of the sale.</em></h2>
+      <div class="two">
+        <div>
+          <h5>Share of prescriptions bought here<small>Before → after in-cabin swap</small></h5>
+          <div class="hbars">
+            ${pair('Brand in stock', '920 visits', 86.2, '86.2%', 95.5, '95.5%', .2)}
+            ${pair('Brand out of stock', '80 visits', 47.5, '47.5%', 82.5, '82.5%', .4)}
+          </div>
+        </div>
+        <div>
+          <h5>Average pharmacy wait<small>Minutes</small></h5>
+          <div class="hbars">
+            ${bar('In stock', '', 20.1 / .3, '20.1 min', CT, .3)}
+            ${bar('Out of stock', '', 28 / .3, '28.0 min', CR, .45)}
+          </div>
+        </div>
+      </div>
+      <div class="ins rv" ${rv(.9)}>💡 Fix the stock-out inside the cabin, and the sale stays: +35 percentage points.</div>
+    </div>` },
+  { stage: 4, tag: 'Tools · Pharmacy and home', say: 'Here is what we used. A routing rule that sends the signed prescription straight to the senior counter. The stock-swap rule, done in the cabin. A care-plan agent that sends Tamil, Hindi & English instructions on WhatsApp. A recovery-insight analysis from our own data: 96 percent of similar cases recover in 5 to 7 days. And one bill, one UPI tap. Let us show it live.',
+    html: () => `<div class="sl">
+      ${who('Ashish', 'Tools · Stage 5 Pharmacy and reassurance')}
+      <h2 class="hh rv" ${rv(.1)}>Packed before she arrives.<br><em>Calm when she gets home.</em></h2>
+      <div class="cards" style="--n:3">
+        ${tool('📦', 'Counter routing', 'Signed prescription goes straight to senior counter P-14.', T_RULE, .2)}
+        ${tool('🔁', 'Stock swap', 'Done in the cabin, so the sale is never lost.', T_RULE, .3)}
+        ${tool('💬', 'Care-plan agent', 'Tamil, Hindi & English plan on WhatsApp: pills, warning signs, review date.', T_AGENT, .4)}
+        ${tool('📊', 'Recovery insight', '“96% of similar cases recover in 5–7 days.” Calm, not scary.', T_ANA, .5)}
+        ${tool('🧾', 'One bill, one tap', 'Consultation and medicines in one UPI payment.', T_RULE, .6)}
+      </div>
+      ${demoBtn('Live Demo: Pharmacy & Home')}
+    </div>` },
+  { stage: 4, tag: 'Impact · Time', say: 'Now put every stage together. Each patient gets 47 minutes back. Check-in, queue, paperwork and pharmacy all shrink. Total time in hospital goes from about 98 minutes to about 50.',
+    html: () => `<div class="sl">
+      ${who('Ashish', 'Expected business impact')}
+      <h2 class="hh rv" ${rv(.1)}>47 minutes given back<br><em>to every patient.</em></h2>
+      <div class="hbars">
+        ${BASE_SEG.filter(s => s[0] !== 'Doctor exam').map((s, i) => {
+          const to = { 'Check-in': 2.3, 'Lobby queue': 35.4, 'Triage': 3.3, 'Paperwork': 2.2, 'Pharmacy': 3.4 }[s[0]];
+          return bar(s[0], `${s[1]} → ${to} min`, s[1] / 47.7 * 100, `−${(s[1] - to).toFixed(1)} min`, CT, .2 + i * .12);
+        }).join('')}
+      </div>
+      <div class="nums rv" ${rv(1)}><div class="num"><b class="t">97.7 → 50.5</b><span>minutes, start to finish (−48%)</span></div></div>
+    </div>` },
+  { stage: 4, tag: 'Impact · Value', say: 'And the money. It costs 26 lakh to set up and 9 lakh a year to run. It returns 78 lakh 75 thousand rupees a year in net gain. It pays back in four and a half months. Patient satisfaction rises from 3 to 4.35 out of 5.',
+    html: () => `<div class="sl">
+      ${who('Ashish', 'Business value')}
+      <h2 class="hh rv" ${rv(.1)}>Costs ₹26 lakh.<br><em>Pays back in 4.5 months.</em></h2>
+      <div class="mts" style="--n:4">
+        ${mt('Net gain every year', '₹9L running cost', '₹78.75L', .25)}
+        ${mt('Patient satisfaction', '3.04 / 5', '4.35', .4, ' / 5')}
+        ${mt('Pharmacy sales kept', '83.1%', '94.5%', .55)}
+        ${mt('Slowest 1 in 10 visits', '150 min', '80', .7, ' min')}
+      </div>
+    </div>` },
+  { stage: 4, tag: 'Close', say: 'Raghavan and Divya are back home in under an hour. Medicines in hand, instructions in Tamil & Hindi, zero repeat lines. Same doctors, same paper pad. We just fixed the relay. Thank you. We are happy to take questions.',
+    html: () => `<div class="sl center">
+      <div class="kick rv">OPD 2030 · CareFlow</div>
+      <h1 class="mega rv" ${rv(.1)}>Home in <em>under an hour.</em></h1>
+      <p class="sub rv" ${rv(.3)}>Same doctors. Same paper pad. We fixed the relay.</p>
+      <div class="team rv" ${rv(.5)}>${STAGES.map(s => `<span style="--c:${s.color}">${s.who}</span>`).join('')}</div>
+      <p class="sub rv" ${rv(.7)} style="margin-top:2vh">Thank you. Questions?</p>
+    </div>` }
+];
+
+let V = { view: 'present' }, slideIdx = 0, notesOn = false;
+const firstSlideOf = sg => SLIDES.findIndex(s => s.stage === sg);
+
+function dockHTML() {
+  return [['present', '▶', 'Present', 'P'], ['demo', '●', 'Demo', 'D'], ['agent', '◇', 'Agent', 'A']]
+    .map(m => `<button data-mode="${m[0]}" class="${V.view === m[0] ? 'on' : ''}">${m[1]} ${m[2]} <kbd>${m[3]}</kbd></button>`).join('');
+}
+
+function renderDeck() {
+  const sl = SLIDES[slideIdx], sg = sl.stage;
+  const same = SLIDES.map((s, i) => [s, i]).filter(x => x[0].stage === sg);
+  $('#deck').innerHTML = `
+    <div class="dk-top">
+      <div class="dk-brand">OPD 2030 · <b>CareFlow</b></div>
+      <div class="dk-stages">${STAGES.map((s, i) => `<button class="dk-st ${i === sg ? 'on' : sg > i ? 'past' : ''}" style="--c:${s.color}" data-stage="${i}"><b>${i + 1}</b><span>${s.who}</span></button>`).join('')}</div>
+      <div class="dock">${dockHTML()}</div>
+    </div>
+    <div class="dk-body">${sl.html()}<div class="dk-notes ${notesOn ? 'show' : ''}"><small>Say · ${STAGES[sg].who}</small>${sl.say}</div></div>
+    <div class="dk-bot">
+      <span>${sl.tag}</span>
+      <div class="dk-dots">${same.map(x => `<i class="${x[1] === slideIdx ? 'on' : x[1] < slideIdx ? 'p' : ''}"></i>`).join('')}</div>
+      <span></span>
+    </div>`;
+  fitGraphs();
+}
+
+/* ============================================================================
+   MAIN RENDER & CONTROLS
+   ============================================================================ */
+function setView(mode) {
+  if (mode === V.view) return;
+  stopAuto();
+  if (V.view === 'present') {
+    const sg = SLIDES[slideIdx].stage;
+    if (STEP_STAGE[S.step] !== sg || S.step === 0) { S.step = STAGES[sg].demo; if (STAGES[sg].persona) { if (!S.persona) S.persona = {}; S.persona[S.step] = STAGES[sg].persona; } }
+  } else if (mode === 'present') {
+    const sg = STEP_STAGE[S.step];
+    if (SLIDES[slideIdx].stage !== sg) slideIdx = firstSlideOf(sg);
+  }
+  V.view = mode;
+  render();
+}
+
+function goSlide(i) {
+  slideIdx = Math.max(0, Math.min(SLIDES.length - 1, i));
+  render();
+}
+
+function render() {
+  document.body.dataset.view = V.view;
+  document.body.classList.toggle("way-available", S.step>=3);
+  location.hash = V.view + '/' + (V.view === 'present' ? slideIdx : S.step);
+  $('#dockH').innerHTML = dockHTML();
+
+  if (V.view === 'present') { renderDeck(); return; }
+
+  $('#stepsNav').innerHTML = STEPS.map((s, i) =>
+    `<button class="${i === S.step ? 'on' : i < S.step ? 'done' : ''}" data-i="${i}" style="--c:${STAGES[STEP_STAGE[i]].color}" title="${STAGES[STEP_STAGE[i]].who}"><span class="od"></span>${s.name}</button>`).join('');
+  document.querySelectorAll('#stepsNav button').forEach(b => b.onclick = () => { S.step = +b.dataset.i; render(); });
+  $('#progbar').style.width = (S.step / (STEPS.length - 1) * 100) + '%';
+  const act = document.querySelector('#stepsNav .on');
+  if (act && act.scrollIntoView) act.scrollIntoView({ inline: 'center', block: 'nearest' });
+
+  if ($('#personaBar')) $('#personaBar').innerHTML = personaBarHTML();
+  if (V.view === 'agent') renderAgentView();
+  else renderPersonaDemo();
+
+  $('#backBtn').disabled = S.step === 0;
+  $('#nextBtn').textContent = S.step === STEPS.length - 1 ? 'Restart ↺' : 'Next step →';
+}
+
+// Auto-Play (demo)
+let autoTimer = null;
+function stopAuto() {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  $('#autoBtn').textContent = 'Auto-play demo';
+  $('#autoBtn').classList.remove('active');
+}
+function runAutoStep() {
+  if (S.step === 1) { S.chat = 3; S.typing = false; }
+  if (S.step === 4) { S.qrScanned = true; S.triageLogged = true; }
+  if (S.step === 6) { S.padCaptured = true; S.genericSwap = true; S.medGemma8mg = true; S.hprSigned = true; }
+  if (S.step === 7) { S.optionalLab = true; S.labResult = 'positive'; S.idspSubmitted = true; S.postLabApproved = true; }
+  if (S.step === 8) { S.paid = true; }
+  if (S.step === 9) { S.day3Check = 'worse'; }
+  render();
+}
+$('#autoBtn').onclick = () => {
+  if (autoTimer) { stopAuto(); return; }
+  S = createInitialState();
+  $('#autoBtn').textContent = 'Stop auto-play';
+  $('#autoBtn').classList.add('active');
+  runAutoStep();
+  autoTimer = setInterval(() => {
+    if (S.step >= STEPS.length - 1) { stopAuto(); return; }
+    S.step++;
+    runAutoStep();
+  }, 4000);
+};
+$('#resetBtn').onclick = () => { stopAuto(); S = createInitialState(); lastWayRoute="gate"; render(); };
+$('#lgChk').onchange = e => { document.body.classList.toggle('large', e.target.checked); };
+$('#langSel').onchange = e => { S.lang = e.target.value; render(); };
+$('#backBtn').onclick = () => { stopAuto(); if (S.step > 0) { S.step--; render(); } };
+$('#nextBtn').onclick = () => {
+  stopAuto();
+  if (S.step === STEPS.length - 1) S = createInitialState(); else S.step++;
+  render();
+};
+
+// Clicks: dock, deck stage chips, demo buttons
+$('#wayClose').onclick=()=>$('#wayDialog').close();
+$('#wayDialog').addEventListener('click',e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close();}});
+document.addEventListener('click', e => {
+  if(e.target.closest('[data-open-way]')){openWayfinding();return;}
+  const m = e.target.closest('[data-mode]'); if (m) { setView(m.dataset.mode); return; }
+  const g = e.target.closest('[data-stage]'); if (g) { goSlide(firstSlideOf(+g.dataset.stage)); return; }
+  const dp = e.target.closest('[data-persona]'); if (dp) { setPersona(S.step, dp.dataset.persona); return; }
+  if (e.target.closest('[data-demo]')) {
+    const sg = SLIDES[slideIdx].stage; S.step = STAGES[sg].demo; if (STAGES[sg].persona) { if (!S.persona) S.persona = {}; S.persona[S.step] = STAGES[sg].persona; } V.view = 'present'; setView('demo');
+  }
+});
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if ($('#wayDialog').open) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'p') return setView('present');
+  if (k === 'd') return setView('demo');
+  if (k === 'a') return setView('agent');
+  if (k === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); return; }
+  if (V.view === 'present') {
+    if (k === 'n') { notesOn = !notesOn; return renderDeck(); }
+    if (['arrowright', 'pagedown', ' ', 'enter'].includes(k)) { e.preventDefault(); goSlide(slideIdx + 1); }
+    else if (['arrowleft', 'pageup', 'backspace'].includes(k)) { e.preventDefault(); goSlide(slideIdx - 1); }
+    else if (k === 'home') goSlide(0);
+    else if (k === 'end') goSlide(SLIDES.length - 1);
+    else if (/^[1-5]$/.test(k)) goSlide(firstSlideOf(+k - 1));
+  } else {
+    if (k === 'arrowright' && S.step < STEPS.length - 1) { stopAuto(); S.step++; render(); }
+    if (k === 'arrowleft' && S.step > 0) { stopAuto(); S.step--; render(); }
+  }
+});
+
+// Restore from URL hash
+(function () {
+  const m = /^#(present|demo|agent)\/(\d+)$/.exec(location.hash);
+  if (m) {
+    V.view = m[1];
+    if (m[1] === 'present') slideIdx = Math.min(+m[2], SLIDES.length - 1); else S.step = Math.min(+m[2], STEPS.length - 1);
+  }
+})();
+render();
+</script>
+</body>
+</html>

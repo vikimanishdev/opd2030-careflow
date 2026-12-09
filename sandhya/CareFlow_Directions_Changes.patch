@@ -1,0 +1,162 @@
+--- careflow_opd2030.html	2026-12-09 09:56:34.553914136 +0000
++++ CareFlow_OPD2030_Final_Directions.html	2026-12-09 09:56:35.416236177 +0000
+@@ -721,6 +721,28 @@
+ .pbtn:hover{background:#EEF3F5;color:var(--ink)}
+ .pbtn.on{background:var(--teal);color:#fff;box-shadow:0 2px 8px rgba(15,118,110,.28)}
+ .card.red{border-color:#FCA5A5;background:#FEF2F2}
++
++/* Visit-pass wayfinding: scoped to the map; original phone frame unchanged. */
++.wayfind{flex:none;border:1px solid var(--line);border-radius:13px;padding:10px;background:#fff}
++.wayfind h4{margin:0 0 3px;color:var(--teal-d);font-size:.95em}
++.wayfind .wf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}
++.wayfind .wf-tabs button{font:600 11px Inter,system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 2px;cursor:pointer}
++.wayfind .wf-tabs button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
++.wayfind svg{display:block;width:100%;height:auto;background:#F0F5F3;border-radius:9px}
++.wayfind .wf-directions{font-size:.82em;margin:7px 0 0;color:var(--ink)}
++.wayfind .wf-disclaimer{font-size:10px;color:var(--muted);margin-top:5px}
++.wayfind .route{stroke:#0F766E;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:8 5;animation:wfMove 1.3s linear infinite}
++@keyframes wfMove{to{stroke-dashoffset:-26}}
++@media(prefers-reduced-motion:reduce){.wayfind .route{animation:none}}
++
++.way-top-actions{display:flex;align-items:center;gap:6px;flex:none}.way-icon{display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff80;border-radius:10px;background:#ffffff18;color:white;cursor:pointer;flex:none}.way-icon svg{width:22px;height:22px}.way-global{position:fixed;right:18px;bottom:18px;z-index:80;border:0;border-radius:999px;background:var(--teal-d);color:white;font:700 13px Inter,system-ui,sans-serif;padding:11px 15px;box-shadow:0 4px 18px #14232b33;cursor:pointer}body[data-view=present] .way-global,body:not(.way-available) .way-global{display:none}body[data-view=demo]:has(.phone) .way-global{display:none}#wayDialog{width:min(440px,calc(100vw - 28px));max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:white;box-shadow:0 14px 60px #14232b55;overflow:auto}#wayDialog::backdrop{background:#14232b88}.way-dialog-head{position:sticky;top:0;z-index:1;background:var(--teal-d);color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}.way-dialog-head small{display:block;font-size:11px;opacity:.85}.way-dialog-head button{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:8px;font-size:18px;width:36px;height:36px;cursor:pointer}#wayContent{padding:12px}.wayfind .wf-tabs button{min-height:34px;font-size:12px}.wayfind .wf-directions{font-size:13px;line-height:1.5}
++
++.wayfind .wf-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
++.wayfind .wf-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:8px 2px;font-size:11px;border-radius:10px;line-height:1.2}
++.wayfind .wf-tabs button svg{width:25px;height:25px;background:none;border-radius:0;color:var(--teal);flex:none}
++.wayfind .wf-tabs button[aria-pressed=true]{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
++.way-icon{width:auto;min-width:36px;display:flex;align-items:center;gap:4px;padding:0 7px;font:600 11px Inter,system-ui,sans-serif;white-space:nowrap}
++.way-icon svg{width:18px;height:18px;flex:none}
+ </style>
+ </head>
+ <body>
+@@ -762,6 +784,8 @@
+ </footer>
+ 
+ <div id="deck" aria-live="polite"></div>
++<button id="wayGlobal" data-open-way class="way-global" aria-label="Open hospital directions">🧭 Directions</button>
++<dialog id="wayDialog" aria-labelledby="wayTitle"><div class="way-dialog-head"><div><b id="wayTitle">Hospital directions</b><small>CareFlow · Smart wayfinding</small></div><button id="wayClose" aria-label="Close directions">✕</button></div><div id="wayContent"></div></dialog>
+ 
+ <script>
+ /* ============================================================================
+@@ -881,7 +905,7 @@
+       <div class="screen">
+         <div class="top">
+           <div>${title}<small>${sub}</small></div>
+-          ${topRight ? `<div>${topRight}</div>` : ''}
++          <div class="way-top-actions">${topRight || ''} ${S.step>=3?`<button class="way-icon" data-open-way aria-label="Open hospital directions" title="Hospital directions">${wayIcon()}<span>Directions</span></button>`:''}</div>
+         </div>
+         <div class="body" id="pb">${body}</div>
+       </div>
+@@ -1023,6 +1047,46 @@
+ /* ============================================================================
+    STEP 3: VISIT PASS
+    ============================================================================ */
++
++let lastWayRoute='gate';
++function wayIcon(){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Z"/><path d="M8 15v-5h8m-3-3 3 3-3 3"/></svg>`;}
++function openWayfinding(){if(S.step<3)return;stopAuto();const dialog=$('#wayDialog');$('#wayContent').innerHTML=wayfindingCard();bindWayfinding(lastWayRoute);dialog.showModal();}
++function visitGate(){return S.wheelchair?'Gate 1 • Assisted care':'Gate 2 • Self check-in';}
++function wayDestinationIcon(k){const paths={"gate": "<path d=\"M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>", "opd": "<path d=\"M5 3v5a5 5 0 0 0 10 0V3M3 3h4m6 0h4M10 13v3a5 5 0 0 0 10 0v-3\"/><circle cx=\"20\" cy=\"11\" r=\"2\"/>", "blood": "<path d=\"M3 3h8M5 3v15a2 2 0 0 0 4 0V3M13 3h8m-6 0v15a2 2 0 0 0 4 0V3M5 12h4m6 0h4\"/>", "ct": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3\"/>", "mri": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3M7 12h10\"/>", "wc": "<circle cx=\"12\" cy=\"4\" r=\"2\"/><path d=\"m11 8 1 6h6l3 6M12 10h6M9 11a6 6 0 1 0 5 10\"/>", "food": "<path d=\"M4 3v6a3 3 0 0 0 6 0V3M7 3v18M20 3c-4 0-5 4-5 8h5m0-8v18\"/>", "pharmacy": "<path d=\"M5 19a5 5 0 0 1 0-7l7-7a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7 0ZM9 9l6 6\"/>"};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[k]}</svg>`;}
++function wayfindingCard(){return `<section class="wayfind" aria-label="Hospital wayfinding"><h4>Find your way</h4><div class="muted">${visitGate()} · Block A · Second Floor</div><div class="wf-tabs" aria-label="Choose a route">${[['gate','Entrance'],['opd','OPD'],['blood','Blood test'],['ct','CT scan'],['mri','MRI'],['wc','Washroom'],['food','Canteen'],['pharmacy','Pharmacy']].map(([k,l])=>`<button type="button" data-way="${k}" aria-pressed="${k==='gate'}">${wayDestinationIcon(k)}<span>${l}</span></button>`).join('')}</div><div id="wayMap"></div><div class="wf-directions" id="wayDirections" aria-live="polite"></div><div class="wf-disclaimer">Illustrative hospital layout · not live navigation or a verified floor plan.</div></section>`;}
++function bindWayfinding(initialRoute='gate'){
++ const box=document.querySelector('.wayfind');if(!box)return;
++ const rect=(x,y,w,h,l,fill='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="#A9BDB9"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-size="10" font-weight="600" fill="#14232B">${l}</text>`;
++ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#0F766E" stroke="white" stroke-width="2"/>`;
++ const path=d=>`<path class="route" d="${d}" marker-end="url(#wayArrow)"/>`;
++ const txt=(x,y,t)=>`<text x="${x}" y="${y}" font-size="10" fill="#52646E">${t}</text>`;
++ function draw(k){
++ lastWayRoute=k;let g='',d='';
++ if(k==='gate'){
++ g=rect(12,8,276,43,'Hospital · Block A','#DCECE7')+rect(17,69,124,35,'Gate 1 · Assisted',S.wheelchair?'#C4E9DC':'#fff')+rect(159,69,124,35,'Gate 2 · Self check-in',!S.wheelchair?'#C4E9DC':'#fff')+`<rect x="0" y="126" width="300" height="38" fill="#CBD5DA"/><path d="M0 145 H300" stroke="white" stroke-width="2" stroke-dasharray="12 8"/>`+txt(10,177,'Lakeview Main Road')+path(S.wheelchair?'M25 145 H79 V107':'M25 145 H221 V107')+dot(25,145);
++ d=S.wheelchair?'Follow Lakeview Main Road to Gate 1. Use the accessible drop-off; scan the QR or ask staff to scan it. Wait for your wheelchair at the assisted pickup point.':'Follow Lakeview Main Road to Gate 2. Scan your QR at the self check-in kiosk, then follow signs to Block A.';
++ }else if(k==='opd'){
++ g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,24,77,38,'Lift L1','#E2E8F0')+rect(182,24,106,38,'Cabin 04','#DCECE7')+rect(182,90,106,38,'OPD lounge','#C4E9DC')+rect(12,90,77,38,'Triage Bay 2')+path('M50 62 V77 H235 V88')+dot(50,62)+txt(12,155,'First Floor → Lift L1 → Second Floor')+txt(12,171,'General Medicine · follow teal route');
++ d='From First Floor, take Lift L1 to Second Floor. Follow the teal corridor to General Medicine OPD lounge, Cabin 04. Check with staff for Triage Bay 2 before consultation.'+(S.wheelchair?' Your concierge will escort you.':'');
++ }else if(k==='wc'){
++ g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,35,113,45,'OPD lounge','#DCECE7')+rect(188,35,100,45,'Accessible WC','#C4E9DC')+rect(12,119,82,37,'Lift L1')+path('M68 82 V100 H238 V82')+dot(68,82)+txt(109,117,'Main corridor');
++ d='From the OPD lounge, exit into the main corridor, turn right and follow the accessible washroom sign on the same floor.';
++ }else if(['blood','ct','mri','pharmacy'].includes(k)){
++ const name={blood:'Blood collection',ct:'CT imaging',mri:'MRI imaging',pharmacy:'Pharmacy'}[k];
++ const level=k==='blood'?1:0;
++ g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,23,113,38,'OPD lounge','#DCECE7')+rect(188,23,100,38,'Lift L1')+path('M68 63 V76 H238 V63')+dot(68,63)+`<path d="M238 82 V106" stroke="#64748B" stroke-width="2" marker-end="url(#wayArrow)"/>`+txt(10,111,'BLOCK A · '+(level===0?'GROUND FLOOR':'FIRST FLOOR'))+rect(188,119,100,38,'Lift L1')+rect(12,119,113,38,name,'#C4E9DC')+path('M238 159 V170 H68 V159');
++ d='From the OPD lounge, return to Lift L1 and descend to '+(level===0?'Ground Floor':'First Floor')+'. Turn left from the lift lobby towards '+name+'. '+(S.wheelchair?'Ask your concierge for an accessible escort. ':'')+(k==='pharmacy'?'Show your prescription or collection token at the pharmacy counter.':'Visit only when ordered or directed by your care team; confirm preparation and safety instructions with diagnostic staff.');
++ }else{
++ g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,23,113,38,'OPD lounge','#DCECE7')+rect(188,23,100,38,'Lift L1')+path('M68 63 V76 H238 V63')+dot(68,63)+`<path d="M238 82 V106" stroke="#64748B" stroke-width="2" marker-end="url(#wayArrow)"/>`+txt(10,111,'BLOCK A · FIRST FLOOR')+rect(188,119,100,38,'Lift L1')+rect(12,119,113,38,'Canteen','#C4E9DC')+path('M238 159 V170 H68 V159');
++ d='From the OPD lounge, return to Lift L1 and descend to First Floor. Turn left from the lift lobby towards the canteen. Follow any fasting instructions before eating or drinking.';
++ }
++ box.querySelector('#wayMap').innerHTML=`<svg viewBox="0 0 300 184" role="img" aria-label="Illustrative ${k==='wc'?'washroom':k==='food'?'canteen':k} route"><defs><marker id="wayArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="#0F766E"/></marker></defs>${g}</svg>`;
++ box.querySelector('#wayDirections').textContent=d;
++ box.querySelectorAll('[data-way]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.way===k)));
++ }
++ box.querySelectorAll('[data-way]').forEach(b=>b.onclick=()=>draw(b.dataset.way));draw(initialRoute);
++}
++
+ function step3Pass() {
+   phone('Digital Visit Pass', 'Caregiver Consent & Gate Assist', `
+     <div class="card" style="text-align:center">
+@@ -1031,9 +1095,10 @@
+       <div style="font-size:1.05em"><b>Raghavan S., 72M</b> · Token <b>#A-14</b></div>
+       <div class="muted">UHID: #UH-88412 • Pincode 600045 (Tambaram)</div>
+     </div>
++    <button class="btn ghost" data-open-way>🧭 Directions · ${visitGate()}</button>
+     <div class="ok"><b>Caregiver Consent Active:</b> Daughter <b>Divya</b> is authorized (Tamil + English) to check in, view reports &amp; pay.</div>
+     <div class="${S.wheelchair ? 'info' : 'card'}">
+-      <b>Gate Mobility Assist:</b> ${S.wheelchair ? '♿ Wheelchair & Concierge pre-alerted for ' + S.slot + ' arrival.' : 'Standard Express QR Gate Entry.'}
++      <b>Gate Mobility Assist:</b> ${S.wheelchair ? '♿ Wheelchair & Concierge pre-alerted for ' + S.slot + ' arrival.' : 'Gate 2 • Standard Express QR Gate Entry.'}
+     </div>
+     <button class="btn" id="toStep4">Arrive at Hospital Gate →</button>
+   `);
+@@ -1614,7 +1679,7 @@
+       <div class="grid2">
+         <div class="card ${S.wheelchair ? 'amber' : 'green'}">
+           <h4>Wheelchair Dispatch <span class="pill ${S.wheelchair ? 'a' : 'g'}">${S.wheelchair ? '♿ Wheelchair Ready' : 'Not Needed'}</span></h4>
+-          <p style="margin:6px 0 0">${S.wheelchair ? `Staff member assigned at Gate 1 for <b>${S.slot}</b> arrival of Raghavan S. (72M).` : 'Standard express QR walk-in lane.'}</p>
++          <p style="margin:6px 0 0">${S.wheelchair ? `Staff member assigned at Gate 1 for <b>${S.slot}</b> arrival of Raghavan S. (72M).` : 'Gate 2 • Standard express QR walk-in lane.'}</p>
+         </div>
+         <div class="card green">
+           <h4>Caregiver Consent <span class="pill g">Verified ✓</span></h4>
+@@ -1639,7 +1704,7 @@
+       phone('CareFlow • Live Visit Status', 'Raghavan S. • Token #A-14', `
+         <div class="card ${S.qrScanned ? 'green' : 'amber'}" style="text-align:center">
+           <div style="font-size:.82em;font-weight:800;text-transform:uppercase;color:var(--muted)">Gate Status</div>
+-          <div style="font-size:1.25em;font-weight:800;margin:4px 0">${S.triageLogged ? '✓ Triage Complete — Head to Cabin 04' : S.qrScanned ? '✓ Checked In! Skip Registration Desk' : 'Show QR #A-14 at Gate 1'}</div>
++          <div style="font-size:1.25em;font-weight:800;margin:4px 0">${S.triageLogged ? '✓ Triage Complete — Head to Cabin 04' : S.qrScanned ? '✓ Checked In! Skip Registration Desk' : 'Show QR #A-14 at ' + (S.wheelchair ? 'Gate 1' : 'Gate 2')}</div>
+           ${!S.qrScanned ? `<div class="qr-box" style="margin:10px auto">${qrSvg(88412)}</div>` : ''}
+           <p class="muted" style="margin:6px 0 0">${S.triageLogged ? 'Dr. Arvind already has Dad\'s vitals and daily BP pill.' : S.qrScanned ? (S.wheelchair ? '♿ Wheelchair concierge is coming to meet you. Est. wait: 2 min.' : 'Please walk straight to Triage Bay 2. Est. wait: 2 min.') : 'Zero paper forms. Scan takes 1 second.'}</p>
+         </div>
+@@ -2605,6 +2670,7 @@
+ 
+ function render() {
+   document.body.dataset.view = V.view;
++  document.body.classList.toggle("way-available", S.step>=3);
+   location.hash = V.view + '/' + (V.view === 'present' ? slideIdx : S.step);
+   $('#dockH').innerHTML = dockHTML();
+ 
+@@ -2653,7 +2719,7 @@
+     runAutoStep();
+   }, 4000);
+ };
+-$('#resetBtn').onclick = () => { stopAuto(); S = createInitialState(); render(); };
++$('#resetBtn').onclick = () => { stopAuto(); S = createInitialState(); lastWayRoute="gate"; render(); };
+ $('#lgChk').onchange = e => { document.body.classList.toggle('large', e.target.checked); };
+ $('#langSel').onchange = e => { S.lang = e.target.value; render(); };
+ $('#backBtn').onclick = () => { stopAuto(); if (S.step > 0) { S.step--; render(); } };
+@@ -2664,7 +2730,10 @@
+ };
+ 
+ // Clicks: dock, deck stage chips, demo buttons
++$('#wayClose').onclick=()=>$('#wayDialog').close();
++$('#wayDialog').addEventListener('click',e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close();}});
+ document.addEventListener('click', e => {
++  if(e.target.closest('[data-open-way]')){openWayfinding();return;}
+   const m = e.target.closest('[data-mode]'); if (m) { setView(m.dataset.mode); return; }
+   const g = e.target.closest('[data-stage]'); if (g) { goSlide(firstSlideOf(+g.dataset.stage)); return; }
+   const dp = e.target.closest('[data-persona]'); if (dp) { setPersona(S.step, dp.dataset.persona); return; }
+@@ -2675,6 +2744,7 @@
+ 
+ // Keyboard
+ document.addEventListener('keydown', e => {
++  if ($('#wayDialog').open) return;
+   if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+   const k = e.key.toLowerCase();
+   if (k === 'p') return setView('present');
