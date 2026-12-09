@@ -1,0 +1,38 @@
+<header>
+  <h1>
+    <span>OPD 2030 • CareFlow</span>
+    <span class="persona-pill">Raghavan S. (72M) &amp; Divya</span>
+  </h1>
+  <span class="spacer"></span>
+  <div class="dock" id="dockH"></div>
+  <span class="spacer"></span>
+  <button class="hbtn" id="autoBtn">Auto-play demo</button>
+  <button class="hbtn" id="resetBtn">Reset</button>
+  <label><input type="checkbox" id="lgChk"> Large text</label>
+  <label>Language
+    <select id="langSel">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="ta">தமிழ்</option>
+    </select>
+  </label>
+</header>
+
+<nav class="steps" id="stepsNav" aria-label="12-Step OPD Journey"></nav>
+<div class="prog"><i id="progbar"></i></div>
+
+<main>
+  <div id="personaBar"></div>
+  <section class="stage" id="stage"></section>
+</main>
+
+<div class="ctrl">
+  <button class="btn ghost" id="backBtn">← Back</button>
+  <button class="btn" id="nextBtn">Next step →</button>
+</div>
+
+<footer>
+  OPD 2030 • CareFlow — Patient: <b>Raghavan S. (72M, Token #A-14, Tambaram)</b> &amp; Daughter <b>Divya</b>
+</footer>
+
+<div id="deck" aria-live="polite"></div>

@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPD 2030 • CareFlow Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F7F9; --card:#FFFFFF; --ink:#14232B; --muted:#5B6B75; --line:#DCE3E8;
+  --teal:#0F766E; --teal-d:#0B4F4A; --teal-l:#E6F4F1;
+  --amber:#B45309; --amber-l:#FEF3C7;
+  --red:#B91C1C; --red-l:#FEE2E2;
+  --green:#15803D; --green-l:#DCFCE7;
+  --indigo:#4338CA; --indigo-l:#EEF2FF;
+  --blue:#1D4ED8; --blue-l:#DBEAFE;
+  --fs:15px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Inter",system-ui,-apple-system,"Noto Sans","Noto Sans Tamil","Noto Sans Devanagari",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:var(--fs);
+  line-height:1.5;
+  overflow-x:hidden;
+}
+body.large{--fs:18px}
+
+/* Top Header */
+header{
+  background:var(--teal-d);
+  color:#fff;
+  padding:12px 22px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+header h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+header .persona-pill{background:rgba(255,255,255,.16);padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+header .spacer{flex:1}
+header label{font-size:12.5px;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;opacity:.92}
+header select{padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#083B37;color:#fff;font-size:12.5px;font-family:inherit}
+header .hbtn{
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.1);
+  color:#fff;
+  border-radius:8px;
+  padding:5px 11px;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  font-family:inherit;
+  transition:background .15s;
+}
+header .hbtn:hover{background:rgba(255,255,255,.22)}
+header .hbtn.active{background:#F59E0B;border-color:#F59E0B;color:#14232B}
+
+/* Sticky 12-Step Progress Bar */
+.steps{
+  display:flex;
+  gap:6px;
+  padding:10px 20px;
+  overflow-x:auto;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+.steps button{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:999px;
+  padding:6px 12px;
+  font-size:12.5px;
+  font-weight:500;
+  cursor:pointer;
+  white-space:nowrap;
+  color:var(--muted);
+  font-family:inherit;
+  transition:all .15s;
+}
+.steps button:hover{border-color:var(--teal);color:var(--teal-d)}
+.steps button.done{background:var(--teal-l);color:var(--teal-d);border-color:#B9E3DD}
+.steps button.done::before{content:'✓ '}
+.steps button.on{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#22C55E);transition:width .3s ease}
+
+/* Centered Stethoscope Mode Toggle Bar */
+.mode-bar{
+  display:flex;
+  justify-content:center;
+  padding:18px 16px 4px;
+}
+.mode-pill{
+  display:inline-flex;
+  align-items:center;
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  padding:5px;
+  gap:4px;
+  box-shadow:0 4px 16px rgba(15,26,32,.06);
+  position:relative;
+}
+.mode-btn{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-family:inherit;
+  font-size:13.5px;
+  font-weight:700;
+  padding:8px 18px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:all .2s ease;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.mode-btn:hover{color:var(--teal-d)}
+.mode-btn.active{
+  background:var(--teal);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(15,118,110,.28);
+}
+.mode-btn.wf.active{
+  background:var(--indigo);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(67,56,202,.28);
+}
+.steth-center{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--teal-l);
+  color:var(--teal-d);
+  border:1.5px solid #B9E3DD;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:all .2s ease;
+  position:relative;
+  flex:none;
+}
+.steth-center:hover{transform:scale(1.06);background:var(--teal);color:#fff;border-color:var(--teal)}
+.steth-center.wf-on{background:var(--indigo-l);color:var(--indigo);border-color:#C7D2FE}
+.steth-center.wf-on:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+
+/* Live Pulse Dot on Toggle when Workflow Updates */
+.live-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#10B981;
+  position:absolute;
+  top:-1px;
+  right:-1px;
+  border:2px solid #fff;
+  display:none;
+}
+.live-dot.show{display:block;animation:pulseRing 1.4s infinite}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}
+  70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}
+  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
+}
+
+/* Full-Screen Single Centered Container */
+main{
+  max-width:1060px;
+  margin:0 auto;
+  padding:16px 20px 24px;
+}
+.stage{
+  display:flex;
+  justify-content:center;
+  width:100%;
+  animation:fadeIn .22s ease-out;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* Phone & Desk Frames */
+.phone{
+  width:400px;
+  max-width:100%;
+  background:#0F1A20;
+  border-radius:38px;
+  padding:12px;
+  box-shadow:0 14px 36px rgba(15,26,32,.18);
+}
+.phone .screen{
+  background:#fff;
+  border-radius:28px;
+  min-height:600px;
+  max-height:700px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.phone .top{background:var(--teal);color:#fff;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.phone .top small{display:block;font-weight:400;opacity:.88;font-size:12px;margin-top:2px}
+.phone .body{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:11px}
+
+.desk{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 6px 24px rgba(15,26,32,.05);
+}
+.desk .bar{
+  background:#0F1A20;
+  color:#F1F5F9;
+  padding:13px 20px;
+  font-weight:700;
+  font-size:14px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.desk .bar span.sub{font-weight:500;color:#94A3B8;font-size:12.5px}
+.desk .pad{padding:22px;display:flex;flex-direction:column;gap:16px}
+
+/* Shared UI Primitives */
+.bub{max-width:88%;padding:10px 14px;border-radius:15px;font-size:.94em}
+.bub.a{background:#EEF2F4;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.u{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1.5px solid var(--teal);
+  color:var(--teal-d);
+  background:#fff;
+  border-radius:999px;
+  padding:7px 14px;
+  cursor:pointer;
+  font-size:.88em;
+  font-weight:600;
+  font-family:inherit;
+  transition:all .15s;
+}
+.chip:hover{background:var(--teal-l)}
+.chip.sel{background:var(--teal);color:#fff}
+
+.btn{
+  border:0;
+  background:var(--teal);
+  color:#fff;
+  border-radius:10px;
+  padding:10px 18px;
+  font-size:.92em;
+  font-weight:700;
+  cursor:pointer;
+  font-family:inherit;
+  transition:background .15s,transform .05s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.btn:hover{background:var(--teal-d)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{background:#B8C4CB;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+.btn.ghost:hover{background:var(--teal-l)}
+.btn.ok-btn{background:var(--green)}
+.btn.ok-btn:hover{background:#166534}
+.btn.red-btn{background:var(--red)}
+.btn.red-btn:hover{background:#991B1B}
+.btn.sm{padding:7px 13px;font-size:.84em;border-radius:8px}
+
+.card{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:13px;padding:15px;background:#fff}
+.card.amber{border-left-color:var(--amber);background:#FFFDF7}
+.card.red{border-left-color:var(--red);background:#FFF9F9}
+.card.green{border-left-color:var(--green);background:#F7FEF9}
+.card.indigo{border-left-color:var(--indigo);background:#F8F9FF}
+.card h4{margin:0 0 8px;font-size:.98em;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.muted{color:var(--muted);font-size:.87em}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.75em;font-weight:700;white-space:nowrap}
+.pill.g{background:var(--green-l);color:var(--green)}
+.pill.a{background:var(--amber-l);color:var(--amber)}
+.pill.r{background:var(--red-l);color:var(--red)}
+.pill.i{background:var(--indigo-l);color:var(--indigo)}
+.pill.t{background:var(--teal-l);color:var(--teal-d)}
+.pill.b{background:var(--blue-l);color:var(--blue)}
+.pill.s{background:#E2E8F0;color:#475569}
+
+.note{background:var(--amber-l);border:1px solid #FDE68A;border-radius:11px;padding:11px 14px;font-size:.89em;color:#7A3B05}
+.ok{background:var(--green-l);border:1px solid #BBF7D0;border-radius:11px;padding:11px 14px;font-size:.89em;color:#14532D}
+.info{background:var(--blue-l);border:1px solid #BFDBFE;border-radius:11px;padding:11px 14px;font-size:.89em;color:#1E3A8A}
+.danger{background:var(--red-l);border:1px solid #FECACA;border-radius:11px;padding:11px 14px;font-size:.89em;color:#7F1D1D}
+
+table{width:100%;border-collapse:collapse;font-size:.9em}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.75em;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}.grid5{grid-template-columns:repeat(2,1fr)}}
+
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:720px){.kpi,.kpi.four{grid-template-columns:1fr 1fr}}
+.kpi div{background:var(--teal-l);border-radius:13px;padding:14px;text-align:center}
+.kpi strong{display:block;font-size:1.5em;color:var(--teal-d);font-weight:800}
+.kpi.red div{background:var(--red-l)}
+.kpi.red strong{color:var(--red)}
+
+/* Vitals Tile */
+.vt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px;text-align:center}
+.vt.warn{background:#FFFBEB;border-color:#F59E0B}
+.vt small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.vt b{font-size:14.5px;color:var(--ink)}
+.vt.warn b{color:var(--amber)}
+
+/* Bar Chart */
+.bars{display:flex;gap:16px;align-items:flex-end;height:104px;margin-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;font-size:.82em;text-align:center}
+.bars i{display:block;width:100%;border-radius:7px 7px 0 0;transition:height .35s ease}
+
+/* Story Step 0 Journey Map */
+.st{padding:6px 0 18px;border-bottom:1px solid var(--line)}
+.st h2{margin:3px 0 6px;font-size:1.3em;letter-spacing:-.01em}
+.st p{margin:0 0 12px}
+.st-n{font-size:.74em;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.08em}
+.jm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.jm{grid-template-columns:1fr}}
+.jm .c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:.85em;line-height:1.42}
+.jm .c.hot{background:#FFFAEB;border-color:#F5C99B}
+.jm .t{display:flex;justify-content:space-between;gap:6px;align-items:baseline;margin-bottom:8px}
+.jm .t span{font-size:.84em;font-weight:700;color:var(--teal)}
+.jm .c.hot .t span{color:#C2410C}
+.jm .ph{height:58px;border-radius:10px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:5px;margin-bottom:8px}
+.jm .c.hot .ph{background:#FDE9C8}
+.jm p{margin:3px 0}
+.jm .bs{color:var(--teal-d)}.jm .hd{color:#C2410C}
+
+/* Handwritten Pad & Scan Animation */
+.rx-wrap{position:relative;border:2px dashed #5EEAD4;border-radius:14px;padding:12px;background:#F1F5F9;overflow:hidden}
+.rx-pad{
+  background-color:#FFFDF8;
+  background-image:repeating-linear-gradient(to bottom,transparent 0px,transparent 27px,#E2E8F0 28px);
+  border:1px solid #CBD5E1;
+  border-radius:10px;
+  padding:14px 18px;
+}
+.rx-hand{font-family:"Caveat",cursive;font-size:24px;line-height:1.35;color:#1E293B}
+.rx-hand p{margin:3px 0}
+.scan-overlay{
+  position:absolute;inset:0;background:rgba(15,26,32,.82);backdrop-filter:blur(2px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:10;color:#fff;text-align:center;padding:16px;
+}
+.scan-beam{
+  position:absolute;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,#14B8A6,#22C55E,#14B8A6,transparent);
+  box-shadow:0 0 14px 3px rgba(34,197,94,.75);
+  animation:sweep 1.05s ease-in-out infinite;
+}
+.flash{position:absolute;inset:0;background:#fff;z-index:12;animation:flashOut .4s ease-out forwards;pointer-events:none}
+@keyframes sweep{0%{top:6%}50%{top:92%}100%{top:6%}}
+@keyframes flashOut{0%{opacity:.95}100%{opacity:0}}
+
+/* Collapsible MedGemma Pill */
+.mg-box{border:1px solid var(--line);border-radius:12px;background:#F8FAFC;overflow:hidden}
+.mg-head{width:100%;border:0;background:transparent;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-family:inherit;font-size:.88em;font-weight:700;color:var(--ink);text-align:left}
+.mg-head:hover{background:#F1F5F9}
+.mg-body{padding:13px 14px;background:#fff;border-top:1px solid var(--line);font-size:.88em;display:flex;flex-direction:column;gap:10px}
+
+/* WhatsApp Theme */
+.wa-bg{background:#ECE5DD;padding:12px;display:flex;flex-direction:column;gap:10px;border-radius:14px}
+.wa-msg{background:#fff;border-radius:12px;padding:11px 13px;font-size:.87em;box-shadow:0 1px 2px rgba(0,0,0,.08);max-width:94%}
+.wa-msg.out{background:#DCF8C6;align-self:flex-end;border:1px solid #BBF7D0}
+
+/* ============================================================================
+   NO-CODE VISUAL AGENT WORKFLOW CANVAS (FULL SCREEN, DOT-GRID, CLEAN)
+   ============================================================================ */
+.wf-canvas{
+  width:100%;
+  background-color:#F8FAFC;
+  background-image:radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
+  background-size:22px 22px;
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  box-shadow:0 8px 28px rgba(15,26,32,.05);
+}
+.wf-banner{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  box-shadow:0 2px 8px rgba(15,26,32,.04);
+}
+.wf-banner-left{display:flex;align-items:center;gap:12px}
+.wf-status-dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--indigo)}
+.wf-status-dot.done{background:var(--green)}
+.wf-status-dot.hitl{background:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.22)}
+.wf-status-dot.active{background:var(--indigo);box-shadow:0 0 0 4px rgba(67,56,202,.2)}
+.wf-banner h3{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
+.wf-banner p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+
+/* Flowchart Row (Horizontal on Desktop, Vertical on Mobile) */
+.flow-track{
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  gap:0;
+  padding:14px 4px;
+  overflow-x:auto;
+}
+.flow-node{
+  flex:1;
+  min-width:210px;
+  max-width:265px;
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  box-shadow:0 4px 14px rgba(15,26,32,.05);
+  transition:all .25s ease;
+  position:relative;
+}
+.flow-node.done{border-color:#22C55E;background:#F7FEF9}
+.flow-node.active{border-color:var(--indigo);background:#F8F9FF;box-shadow:0 6px 20px rgba(67,56,202,.12)}
+.flow-node.hitl{border-color:#F59E0B;background:#FFFBEB;box-shadow:0 6px 20px rgba(245,158,11,.14)}
+.flow-node.upcoming{border-color:#DCE3E8;background:#fff;opacity:.82}
+
+.fn-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.fn-icon{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  background:#F1F5F9;
+}
+.flow-node.done .fn-icon{background:#DCFCE7}
+.flow-node.active .fn-icon{background:#EEF2FF}
+.flow-node.hitl .fn-icon{background:#FEF3C7}
+
+.fn-title{font-weight:800;font-size:14.5px;color:var(--ink);line-height:1.25}
+.fn-desc{font-size:12.8px;color:var(--muted);line-height:1.4;flex:1}
+.fn-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
+
+/* Connector Arrow between Nodes */
+.flow-conn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  flex:none;
+}
+.flow-conn svg{width:42px;height:24px;overflow:visible}
+.flow-conn.v-arrow{display:none}
+
+@media(max-width:860px){
+  .flow-track{flex-direction:column;align-items:center;padding:8px 0}
+  .flow-node{width:100%;max-width:440px}
+  .flow-conn.h-arrow{display:none}
+  .flow-conn.v-arrow{display:flex;width:24px;height:34px}
+}
+
+.wf-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 16px;
+}
+.wf-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);align-items:center}
+.wf-legend span{display:inline-flex;align-items:center;gap:5px}
+.wf-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* Bottom Navigation */
+.ctrl{display:flex;justify-content:space-between;gap:10px;padding:0 20px 20px;max-width:1060px;margin:0 auto}
+.ctrl .btn{min-width:140px}
+footer{padding:0 20px 28px;max-width:1060px;margin:0 auto;color:var(--muted);font-size:12.5px;text-align:center}
+
+.typing{display:flex;gap:4px;padding:11px 13px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#94A3B8;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.3}40%{opacity:1}}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <span>OPD 2030 • CareFlow</span>
+    <span class="persona-pill">Raghavan S. (72M, Cluster 3) &amp; Divya</span>
+  </h1>
+  <span class="spacer"></span>
+  <button class="hbtn" id="autoBtn">Auto-play demo</button>
+  <button class="hbtn" id="resetBtn">Reset</button>
+  <label><input type="checkbox" id="lgChk"> Large text</label>
+  <label>Language
+    <select id="langSel">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="ta">தமிழ்</option>
+    </select>
+  </label>
+</header>
+
+<nav class="steps" id="stepsNav" aria-label="12-Step OPD Journey"></nav>
+<div class="prog"><i id="progbar"></i></div>
+
+<!-- Centered Stethoscope Mode Toggle -->
+<div class="mode-bar" id="modeBar">
+  <div class="mode-pill" role="tablist" aria-label="Switch between Live Demo and Agent Workflow">
+    <button class="mode-btn active" id="btnModeDemo" role="tab" aria-selected="true">
+      Live Demo
+    </button>
+    <button class="steth-center" id="btnStethToggle" title="Toggle between Live Demo & Agent Workflow" aria-label="Toggle between Live Demo and Agent Workflow">
+      <span class="live-dot" id="liveDot"></span>
+      <!-- Crisp Stethoscope SVG Icon -->
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+        <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+        <circle cx="20" cy="10" r="2"/>
+      </svg>
+    </button>
+    <button class="mode-btn wf" id="btnModeWf" role="tab" aria-selected="false">
+      Agent Workflow
+    </button>
+  </div>
+</div>
+
+<main>
+  <section class="stage" id="stage"></section>
+</main>
+
+<div class="ctrl">
+  <button class="btn ghost" id="backBtn">← Back</button>
+  <button class="btn" id="nextBtn">Next step →</button>
+</div>
+
+<footer>
+  OPD 2030 Interactive Blueprint • Single Persona: <b>Raghavan S. (72M, UHID #UH-88412, Token #A-14, Pincode 600045 Tambaram)</b> &amp; Daughter <b>Divya</b> • Synthetic demo data; not medical advice.
+</footer>
+
+<script>
+/* ============================================================================
+   CENTRAL REACTIVE STATE (STRICTLY SINGLE PERSONA: RAGHAVAN S., 72M)
+   ============================================================================ */
+function createInitialState() {
+  return {
+    step: 0,
+    viewMode: 'demo', // 'demo' | 'workflow'
+    wfUpdated: false, // pulses stethoscope indicator when Demo updates Workflow
+    lang: 'en',
+    // Step 1: Booking
+    chat: 0,
+    typing: false,
+    symptoms: ['Postural dizziness', 'Mild fever (2 days)'],
+    wheelchair: true,
+    // Step 2: Doctor & Slot
+    slot: '10:15 AM',
+    // Step 4: Arrive
+    qrScanned: false,
+    triageLogged: false,
+    // Step 6: Pad Snap & Sign-Off
+    optionalLab: true,
+    scanning: false,
+    padCaptured: false,
+    genericSwap: false,
+    medGemmaOpen: false,
+    medGemma8mg: false,
+    hprSigned: false,
+    // Step 7: Lab & Post-Lab Rx
+    labResult: 'pending', // 'pending' | 'negative' | 'positive'
+    idspSubmitted: false,
+    postLabApproved: false,
+    // Step 8: Pharmacy
+    paid: false,
+    // Step 9: Follow-up
+    mobileTab: 'app', // 'app' | 'wa'
+    day3Check: null, // 'better' | 'same' | 'worse'
+    // Step 10: Results
+    opdVol: 500
+  };
+}
+
+let S = createInitialState();
+const $ = sel => document.querySelector(sel);
+
+function notifyWorkflowChanged() {
+  if (S.viewMode === 'demo') S.wfUpdated = true;
+}
+
+const I18N = {
+  greet: {
+    en: "Hello! I'm the CareFlow booking assistant. Who is this visit for?",
+    hi: "नमस्ते! मैं केयरफ्लो बुकिंग सहायक हूँ। यह विज़िट किसके लिए है?",
+    ta: "வணக்கம்! நான் கேர்ஃப்ளோ முன்பதிவு உதவியாளர். இந்த வருகை யாருக்காக?"
+  },
+  whoAns: {
+    en: "My father, Raghavan (72)",
+    hi: "मेरे पिताजी, राघवन (72)",
+    ta: "என் அப்பா, ராகவன் (72)"
+  },
+  waGreet: {
+    en: "Hello Divya & Raghavan,",
+    hi: "नमस्ते दिव्या और राघवन जी,",
+    ta: "வணக்கம் திவ்யா & ராகவன்,"
+  },
+  day3: {
+    en: "Day 3 Check-In: How are Raghavan's fever and dizziness today?",
+    hi: "तीसरे दिन की जाँच: आज राघवन जी का बुखार और चक्कर कैसा है?",
+    ta: "3-ஆம் நாள் விசாரிப்பு: இன்று ராகவனின் காய்ச்சல் மற்றும் தலைச்சுற்றல் எப்படி உள்ளது?"
+  }
+};
+
+function getActiveMeds() {
+  if (S.optionalLab && S.labResult === 'positive' && S.postLabApproved) {
+    return [
+      { name: 'Amlodipine 5mg (Continued)', dose: '1-0-0 (After breakfast) • 30 days', price: 135, tag: 'Chronic BP' },
+      { name: 'Paracetamol 650mg (Replaces Vertin)', dose: '1-0-1 or SOS for fever/body ache • 5 days', price: 45, tag: 'Post-Lab Update' },
+      { name: 'WHO ORS Electrolytes Sachet', dose: '1 sachet in 1L water daily • 5 days', price: 110, tag: 'Dengue Hydration' }
+    ];
+  }
+  const strength = S.medGemma8mg ? '8mg' : '16mg';
+  return [
+    { name: 'Amlodipine 5mg', dose: '1-0-0 (After breakfast) • 30 days', price: 135, tag: 'In Stock • Counter 2' },
+    {
+      name: S.genericSwap ? `Betahistine ${strength} (Generic Swap)` : `Vertin ${strength}`,
+      dose: S.medGemma8mg ? '1-0-1 (8mg geriatric starter dose • After food) • 5 days' : '1-0-1 (After food) • 5 days',
+      price: S.genericSwap ? 95 : 140,
+      tag: S.genericSwap ? 'In Stock • Counter #P-14' : 'Stock Swap Pending'
+    }
+  ];
+}
+
+function qrSvg(seed) {
+  const n = 23, c = 7; let r = seed, cells = '';
+  const rnd = () => (r = (r * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  const finder = (x, y) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    let on;
+    if (finder(x, y)) {
+      const lx = x >= n - 7 ? x - (n - 7) : x, ly = y >= n - 7 ? y - (n - 7) : y;
+      on = lx === 0 || lx === 6 || ly === 0 || ly === 6 || (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4);
+    } else on = rnd() > 0.52;
+    if (on) cells += `<rect x="${x * c}" y="${y * c}" width="${c}" height="${c}"/>`;
+  }
+  return `<svg width="161" height="161" viewBox="0 0 ${n * c} ${n * c}" role="img" aria-label="Raghavan Token A-14 QR Pass"><rect width="${n * c}" height="${n * c}" fill="#fff"/><g fill="#14232B">${cells}</g></svg>`;
+}
+
+function phone(title, sub, body, topRight = '') {
+  $('#stage').innerHTML = `
+    <div class="phone">
+      <div class="screen">
+        <div class="top">
+          <div>${title}<small>${sub}</small></div>
+          ${topRight ? `<div>${topRight}</div>` : ''}
+        </div>
+        <div class="body" id="pb">${body}</div>
+      </div>
+    </div>`;
+}
+
+function desk(title, sub, body) {
+  $('#stage').innerHTML = `
+    <div class="desk">
+      <div class="bar"><span>${title}</span><span class="sub">${sub}</span></div>
+      <div class="pad" id="dp">${body}</div>
+    </div>`;
+}
+
+/* ============================================================================
+   12 STEPS DEFINITION
+   ============================================================================ */
+const STEPS = [
+  { name: '0 Story', render: step0Story },
+  { name: '1 Book', render: step1Book },
+  { name: '2 Doctor & Slot', render: step2Slot },
+  { name: '3 Visit Pass', render: step3Pass },
+  { name: '4 Arrive', render: step4Arrive },
+  { name: '5 Consult Brief', render: step5ConsultBrief },
+  { name: '6 Pad Snap & Sign-Off', render: step6PadSignOff },
+  { name: '7 Lab & Post-Lab Rx', render: step7LabPostRx },
+  { name: '8 Pharmacy', render: step8Pharmacy },
+  { name: '9 Follow-up', render: step9FollowUp },
+  { name: '10 Results', render: step10Results },
+  { name: '11 Tech', render: step11Tech }
+];
+
+/* ============================================================================
+   STEP 0: STORY
+   ============================================================================ */
+const JOURNEY = [
+  { n: 'Smart Booking', e: 'Anxious → Relieved', i: '📱🗣️', d: 'Divya speaks in Tamil, logs symptoms, taps wheelchair.', th: 'Hope Dad gets proper seating on arrival.', b: 'Maps Dr. Arvind, flags K-Means Cluster 3.', h: '1-tap human coordinator fallback.' },
+  { n: 'Gate & Triage', e: 'Worried → Assured', hot: true, i: '🏥♿', d: 'Scans QR #A-14; skips queue; nurse logs vitals.', th: 'Zero forms! Concierge brought Dad\'s wheelchair.', b: 'Pushes BP 148/92 & Tamil tag to cabin desk.', h: 'Gate concierge & triage nurse.' },
+  { n: 'Consult & Pad Snap', e: 'Heard & Calm', i: '🩺📝', d: 'Dr. Arvind examines screen-free; Nurse Meera snaps pad.', th: 'Doctor already knew his vitals & BP pill.', b: 'Paper pad reader + stock check + geriatric safety.', h: 'Dr. Arvind signs via HPR ID.' },
+  { n: 'Lab & Async Rx', e: 'Protected', i: '🧪📊', d: 'Tech Karthik marks Dengue Positive; IDSP drafted.', th: 'No need to queue again for a lab review!', b: 'Updates medicines remotely in 1 tap.', h: 'Doctor approves targeted Rx.' },
+  { n: 'Priority Pharmacy', e: 'Zero Fatigue', i: '💊💳', d: 'Counter #P-14 pre-packs meds; Divya pays via UPI.', th: 'Ready in 2 mins while Dad stays seated.', b: 'Stock swap resolved inside cabin.', h: 'Pharmacist verifies & hands over.' },
+  { n: 'Home Reassurance', e: 'Peace of Mind', i: '💬🏡', d: 'Bilingual Tamil/EN care plan + 96% recovery insight.', th: 'Clear warning signs & review date on phone.', b: 'Day-3 check-in escalates if symptoms worsen.', h: '30-min nurse callback if needed.' }
+];
+
+function step0Story() {
+  desk('OPD 2030 • The Story', 'Raghavan S. (72M, Cluster 3) & Daughter Divya', `
+    <section class="st">
+      <div class="st-n">1 · The Problem</div>
+      <h2>A 4-minute doctor exam takes 94 minutes in a Tier-1 Indian hospital</h2>
+      <p class="muted">Every department runs fast on its own, yet patients carry paper batons between silos. Our K-Means (K=3) model across 1,000 OPD visits proves <b>24.8%</b> are high-friction senior consults driving <b>61%</b> non-clinical admin drag.</p>
+      <div class="kpi red">
+        <div><strong>94 min</strong>avg Indian OPD turnaround</div>
+        <div><strong>20%</strong>appointment no-show rate</div>
+        <div><strong>22%</strong>pharmacy leakage &amp; stock-outs</div>
+      </div>
+    </section>
+    <section class="st" style="border-bottom:0;padding-bottom:4px">
+      <div class="st-n">2 · One Smooth Relay</div>
+      <h2>Six moments from home booking to calm recovery</h2>
+      <div class="jm">${JOURNEY.map((j, i) => `
+        <div class="c ${j.hot ? 'hot' : ''}">
+          <div class="t"><b>${i + 1}. ${j.n}${j.hot ? ' ★' : ''}</b><span>${j.e}</span></div>
+          <div class="ph" aria-hidden="true">${j.i}</div>
+          <p><b>Action:</b> ${j.d}</p>
+          <p><b>Thought:</b> “${j.th}”</p>
+          <p class="bs"><b>Behind the scenes:</b> ${j.b}</p>
+          <p class="hd"><b>Human check:</b> ${j.h}</p>
+        </div>`).join('')}
+      </div>
+    </section>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <button class="btn" id="startDemo">Start Live Demo →</button>
+      <span class="muted">Tip: Click the centered <b>stethoscope toggle</b> anytime to switch between Live Demo and the visual Agent Workflow.</span>
+    </div>
+  `);
+  $('#startDemo').onclick = () => { S.step = 1; render(); };
+}
+
+/* ============================================================================
+   STEP 1: BOOK
+   ============================================================================ */
+const SYMPTOM_OPTS = ['Postural dizziness', 'Mild fever (2 days)', 'Fatigue', 'Body ache'];
+function step1Book() {
+  let msgs = `<div class="bub a">${I18N.greet[S.lang]}</div>`;
+  if (S.chat >= 1) {
+    msgs += `<div class="bub u">${I18N.whoAns[S.lang]}</div>`;
+    msgs += `<div class="bub a">Got it — <b>Raghavan S. (72M, #UH-88412)</b>. What symptoms is he experiencing?</div>`;
+  }
+  if (S.chat >= 2) {
+    msgs += `<div class="bub u">${S.symptoms.join(', ')}</div>`;
+    msgs += `<div class="bub a">Baseline record found: <b>Hypertension (Amlodipine 5mg)</b>. Do you need a wheelchair at the gate?</div>`;
+  }
+  if (S.chat >= 3) {
+    msgs += `<div class="bub u">${S.wheelchair ? 'Yes — Wheelchair at Gate' : 'No wheelchair needed'}</div>`;
+    msgs += `<div class="bub a">All set! Intake saved and flagged for <b>Senior Priority</b>.</div>`;
+  }
+
+  let ctl = '';
+  if (S.typing) {
+    msgs += `<div class="bub a typing"><i></i><i></i><i></i></div>`;
+  } else if (S.chat === 0) {
+    ctl = `<div class="chips"><button class="chip" id="c0">${I18N.whoAns[S.lang]}</button></div>`;
+  } else if (S.chat === 1) {
+    ctl = `
+      <div class="chips">${SYMPTOM_OPTS.map(s => `<button class="chip ${S.symptoms.includes(s) ? 'sel' : ''}" data-sym="${s}">${s}</button>`).join('')}</div>
+      <button class="btn sm" id="c1" ${S.symptoms.length ? '' : 'disabled'}>Confirm symptoms →</button>`;
+  } else if (S.chat === 2) {
+    ctl = `
+      <div class="chips">
+        <button class="chip ${S.wheelchair ? 'sel' : ''}" id="wcYes">♿ Need Wheelchair at Gate</button>
+        <button class="chip ${!S.wheelchair ? 'sel' : ''}" id="wcNo">Walking Independently</button>
+      </div>
+      <button class="btn" id="c2">Find Best Doctor &amp; Slot →</button>`;
+  } else {
+    ctl = `<button class="btn" id="go2">See Suggested Doctor (Step 2) →</button>`;
+  }
+
+  phone('Book OPD Visit', 'Voice/Chat Assistant • Divya (Tamil/EN)', msgs + ctl, `<span class="pill t">${S.lang.toUpperCase()}</span>`);
+  const pb = $('#pb'); pb.scrollTop = pb.scrollHeight;
+
+  const advance = () => {
+    S.chat++; S.typing = true; notifyWorkflowChanged(); render();
+    setTimeout(() => { S.typing = false; if (S.step === 1) render(); }, 320);
+  };
+  if ($('#c0')) $('#c0').onclick = advance;
+  document.querySelectorAll('[data-sym]').forEach(b => b.onclick = () => {
+    const v = b.dataset.sym;
+    S.symptoms = S.symptoms.includes(v) ? S.symptoms.filter(x => x !== v) : [...S.symptoms, v];
+    notifyWorkflowChanged(); render();
+  });
+  if ($('#c1')) $('#c1').onclick = advance;
+  if ($('#wcYes')) $('#wcYes').onclick = () => { S.wheelchair = true; notifyWorkflowChanged(); render(); };
+  if ($('#wcNo')) $('#wcNo').onclick = () => { S.wheelchair = false; notifyWorkflowChanged(); render(); };
+  if ($('#c2')) $('#c2').onclick = advance;
+  if ($('#go2')) $('#go2').onclick = () => { S.step = 2; render(); };
+}
+
+/* ============================================================================
+   STEP 2: DOCTOR & SLOT
+   ============================================================================ */
+function step2Slot() {
+  const slots = [
+    { t: '10:15 AM', wait: '2m', ns: '6%' },
+    { t: '10:35 AM', wait: '5m', ns: '8%' },
+    { t: '11:00 AM', wait: '9m', ns: '12%' }
+  ];
+  phone('Doctor & Priority Slot', 'K-Means Cluster 3 Routing', `
+    <div class="card">
+      <h4>General Medicine OPD <span class="pill g">96% match</span></h4>
+      <div><b>Dr. Arvind Menon</b> <span class="muted">(Internal Medicine)</span></div>
+      <div style="margin-top:6px"><span class="pill a">Cluster 3 • High-Friction Senior</span></div>
+      <div class="muted" style="margin-top:6px">Matched from: ${S.symptoms.join(', ')}</div>
+    </div>
+    <div class="note">Emergency red flags checked (none found). K-Means assigned a <b>15-min Senior Priority slot</b> so Raghavan isn't rushed.</div>
+    <div><b>Select Priority Slot</b></div>
+    <div class="chips">${slots.map(x => `
+      <button class="chip ${S.slot === x.t ? 'sel' : ''}" data-slot="${x.t}">
+        ${x.t} · ${x.wait} wait · ${x.ns} NS
+      </button>`).join('')}
+    </div>
+    <div class="ok">24h Tamil WhatsApp reminder + 1-tap reschedule enabled to prevent no-shows.</div>
+    <button class="btn" id="confSlot">Confirm Slot (${S.slot}) →</button>
+  `);
+  document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { S.slot = b.dataset.slot; notifyWorkflowChanged(); render(); });
+  $('#confSlot').onclick = () => { S.step = 3; notifyWorkflowChanged(); render(); };
+}
+
+/* ============================================================================
+   STEP 3: VISIT PASS
+   ============================================================================ */
+function step3Pass() {
+  phone('Digital Visit Pass', 'Caregiver Consent & Gate Assist', `
+    <div class="card" style="text-align:center">
+      <div class="muted">Today ${S.slot} • General Medicine • Cabin 04</div>
+      <div style="display:flex;justify-content:center;padding:8px 0">${qrSvg(88412)}</div>
+      <div style="font-size:1.05em"><b>Raghavan S., 72M</b> · Token <b>#A-14</b></div>
+      <div class="muted">UHID: #UH-88412 • Pincode 600045 (Tambaram)</div>
+    </div>
+    <div class="ok"><b>Caregiver Consent Active:</b> Daughter <b>Divya</b> is authorized (Tamil + English) to check in, view reports &amp; pay.</div>
+    <div class="${S.wheelchair ? 'info' : 'card'}">
+      <b>Gate Mobility Assist:</b> ${S.wheelchair ? '♿ Wheelchair & Concierge pre-alerted for ' + S.slot + ' arrival.' : 'Standard Express QR Gate Entry.'}
+    </div>
+    <button class="btn" id="toStep4">Arrive at Hospital Gate (Step 4) →</button>
+  `);
+  $('#toStep4').onclick = () => { S.step = 4; render(); };
+}
+
+/* ============================================================================
+   STEP 4: ARRIVE & TRIAGE
+   ============================================================================ */
+function step4Arrive() {
+  const q = [
+    ['#A-11', 'Mr. Sundaram', 'In Cabin 04', 'g'],
+    ['#A-12', 'Mrs. Kavitha', 'Waiting (Triage Done)', 'a'],
+    ['#A-13', 'Mr. Prakash', 'Waiting (Triage Done)', 'a']
+  ];
+  desk('Hospital Gate & Geriatric Triage', '10:08 AM • Live K-Means Priority Queue', `
+    <div class="grid2">
+      <div class="card ${S.qrScanned ? 'green' : ''}">
+        <h4>1. Gate QR Check-In ${S.qrScanned ? '<span class="pill g">Checked In ✓</span>' : '<span class="pill a">At Gate</span>'}</h4>
+        ${S.qrScanned
+          ? `<p class="muted" style="margin:4px 0 0">Token <b>#A-14 (Raghavan S., 72M)</b> verified in 1.2s. ${S.wheelchair ? '♿ Wheelchair concierge dispatched.' : ''} Skipped registration queue.</p>`
+          : `<p class="muted" style="margin:4px 0 10px">Scan Divya's QR pass to bypass the 15-min registration line and alert gate concierge.</p>
+             <button class="btn sm" id="scanQrBtn">Scan patient QR (#A-14)</button>`}
+      </div>
+      <div class="card ${S.triageLogged ? 'green' : 'amber'}">
+        <h4>2. Triage Vitals &amp; Safety ${S.triageLogged ? '<span class="pill g">Synced to Cabin ✓</span>' : '<span class="pill a">Pending</span>'}</h4>
+        ${S.triageLogged
+          ? `<div class="grid5" style="margin-top:6px">
+               <div class="vt warn"><small>BP</small><b>148/92</b></div>
+               <div class="vt"><small>Pulse</small><b>78</b></div>
+               <div class="vt"><small>Temp</small><b>99.6°F</b></div>
+               <div class="vt"><small>SpO2</small><b>98%</b></div>
+               <div class="vt"><small>Wt</small><b>68 kg</b></div>
+             </div>
+             <div class="muted" style="margin-top:6px">Confirmed: <b>Amlodipine 5mg</b> daily • Language: <b>Tamil</b></div>`
+          : `<p class="muted" style="margin:4px 0 10px">Pre-visit symptoms already loaded. Log vitals, confirm daily BP pill &amp; Tamil tag.</p>
+             <button class="btn sm" id="logTriageBtn" ${S.qrScanned ? '' : 'disabled'}>Log Vitals &amp; Sync to Cabin</button>`}
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Token</th><th>Patient</th><th>Status</th></tr>
+      ${q.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="pill ${r[3]}">${r[2]}</span></td></tr>`).join('')}
+      ${S.qrScanned ? `<tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M • Cluster 3)</b></td><td><span class="pill t">${S.triageLogged ? 'Triage Synced → Cabin 04' : 'Checked In • Priority'}</span></td></tr>` : ''}
+    </table>
+
+    <div>
+      <b>Predicted Wait Time</b> <span class="muted">(Priority senior lane vs. standard walk-in)</span>
+      <div class="bars">
+        <div><i style="height:${S.qrScanned ? 18 : 8}px;background:var(--teal)"></i><b>Raghavan: 2m</b></div>
+        <div><i style="height:56px;background:#94A3B8"></i>Standard OPD: 15m</div>
+        <div><i style="height:88px;background:#CBD5E1"></i>Walk-In Peak: 38m</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end">
+      <button class="btn" id="toStep5" ${S.triageLogged ? '' : 'disabled'}>${S.triageLogged ? 'Enter Cabin 04 (Step 5) →' : 'Scan QR & Log Vitals to Continue'}</button>
+    </div>
+  `);
+  if ($('#scanQrBtn')) $('#scanQrBtn').onclick = () => { S.qrScanned = true; notifyWorkflowChanged(); render(); };
+  if ($('#logTriageBtn')) $('#logTriageBtn').onclick = () => { S.triageLogged = true; notifyWorkflowChanged(); render(); };
+  if ($('#toStep5')) $('#toStep5').onclick = () => { S.step = 5; render(); };
+}
+
+/* ============================================================================
+   STEP 5: CONSULT BRIEF (DR. ARVIND • 15-SEC GLANCE BRIEF)
+   ============================================================================ */
+function step5ConsultBrief() {
+  desk('Dr. Arvind Menon • 15-Second Pre-Consult Brief', '10:15 AM • Cabin 04 Desk Monitor', `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)">
+      <div>
+        <div style="font-size:1.25em;font-weight:800">Raghavan S., 72 yrs / Male <span class="pill a" style="vertical-align:middle;margin-left:6px">Cluster 3 • Senior Priority</span></div>
+        <div class="muted" style="margin-top:3px">UHID: #UH-88412 • Caregiver: Daughter Divya • Preferred Language: <b>Tamil</b></div>
+      </div>
+      <div style="background:var(--teal-l);color:var(--teal-d);padding:8px 14px;border-radius:12px;text-align:center">
+        <div style="font-size:10.5px;font-weight:800;text-transform:uppercase">OPD Token</div>
+        <div style="font-size:1.2em;font-weight:800">#A-14</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card indigo">
+        <h4>Pre-Consult Intake Symptoms <span class="pill i">From Home</span></h4>
+        <div style="font-weight:700;font-size:1.02em">${S.symptoms.join(' &amp; ')}</div>
+        <div class="muted" style="margin-top:6px">Baseline History: <b>Hypertension (Amlodipine 5mg)</b> • Pincode: <b>600045 (Tambaram)</b></div>
+      </div>
+      <div class="card">
+        <h4>Triage Vitals <span class="pill t">Nursing Station</span></h4>
+        <div class="grid5" style="margin-top:6px">
+          <div class="vt warn"><small>BP</small><b>148/92</b></div>
+          <div class="vt"><small>Pulse</small><b>78</b></div>
+          <div class="vt"><small>Temp</small><b>99.6°F</b></div>
+          <div class="vt"><small>SpO2</small><b>98%</b></div>
+          <div class="vt"><small>Wt</small><b>68 kg</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>📍 Locality Cluster Alert • Pincode 600045 (Tambaram):</b> Mild Dengue &amp; dehydration cluster detected in Raghavan's neighborhood over the last 7 days. Recommend Dengue NS1 + CBC screening if clinically indicated.
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:6px">
+      <span class="muted"><i>Dr. Arvind examines Raghavan with 100% eye contact and writes on his usual paper pad.</i></span>
+      <button class="btn" id="toStep6">Next: Nurse Pad Snap &amp; Sign-Off (Step 6) →</button>
+    </div>
+  `);
+  $('#toStep6').onclick = () => { S.step = 6; render(); };
+}
+
+/* ============================================================================
+   STEP 6: PAD SNAP & 1-TAP HPR SIGN-OFF (NURSE MEERA + DR. ARVIND)
+   ============================================================================ */
+function step6PadSignOff() {
+  const strength = S.medGemma8mg ? '8mg' : '16mg';
+  desk('Paper Pad Snap & 1-Tap HPR Sign-Off', '10:21–10:22 AM • Nurse Meera & Dr. Arvind Menon', `
+    <!-- Part 1: Nurse Meera's Tablet Snap -->
+    <div class="card ${S.padCaptured ? 'green' : ''}">
+      <h4>
+        <span>1. Nurse Meera • 1-Tap Paper Pad Capture</span>
+        <span class="pill ${S.padCaptured ? 'g' : 's'}">${S.padCaptured ? 'Handwriting Digitized ✓' : 'Ready to Snap'}</span>
+      </h4>
+      <div class="rx-wrap" style="margin-top:8px">
+        ${S.scanning ? `<div class="flash"></div><div class="scan-overlay"><div class="scan-beam"></div><b>Reading Handwritten Pad...</b><span style="font-size:12px;color:#5EEAD4">Checking live pharmacy stock &amp; geriatric safety...</span></div>` : ''}
+        <div class="rx-pad">
+          <div style="display:flex;justify-content:space-between;border-bottom:2px solid #0F766E33;padding-bottom:6px;margin-bottom:8px;font-size:12px">
+            <div><b style="color:var(--teal-d)">METRO MULTI-SPECIALTY OPD • CHENNAI</b><br><span class="muted">Dr. Arvind Menon (HPR-IN-994821) • Raghavan S. (72M)</span></div>
+            <span style="font-size:24px;font-weight:800;color:var(--teal-d);font-style:italic">℞</span>
+          </div>
+          <div class="rx-hand">
+            <p>Findings: Orthostatic BP drop, mild dehydration; r/o Dengue</p>
+            <p>1. Tab. Amlodipine 5mg — 1-0-0 (After breakfast) × 30 days</p>
+            <p>2. Tab. Vertin 16mg — 1-0-1 (After food) × 5 days</p>
+            <p>Diet: Low salt, 2.5L fluids/day; Review 15 Dec 2026</p>
+            ${S.optionalLab ? `<p style="color:var(--teal-d)">Lab Orders: Dengue NS1 Antigen + CBC</p>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <label style="display:flex;align-items:center;gap:8px;font-size:.88em;font-weight:600;cursor:pointer">
+          <input type="checkbox" id="optLabChk" ${S.optionalLab ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--teal)">
+          Include Lab Order: Dengue NS1 + CBC (#LAB-409)
+        </label>
+        <button class="btn sm" id="snapPadBtn" ${S.scanning ? 'disabled' : ''}>📸 ${S.padCaptured ? 'Re-Snap Pad' : 'Snap & Digitise Pad'}</button>
+      </div>
+    </div>
+
+    <!-- Part 2: Dr. Arvind's 1-Tap Review & HPR Sign-Off (Revealed after Snap) -->
+    ${S.padCaptured ? `
+      <div class="card ${S.genericSwap ? 'green' : 'amber'}">
+        <h4>
+          <span>2. Live Pharmacy Stock &amp; Generic Swap</span>
+          <span class="pill ${S.genericSwap ? 'g' : 'a'}">${S.genericSwap ? 'Swap Applied ✓' : '1 Out-of-Stock Alert'}</span>
+        </h4>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+          <div style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div><b>1. Amlodipine 5mg</b> <span class="muted">• 1-0-0 (After breakfast) × 30 days</span></div>
+            <span class="pill g">In Stock</span>
+          </div>
+          <div style="padding:10px 12px;border:1.5px solid ${S.genericSwap ? '#86EFAC' : '#F59E0B'};border-radius:10px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <div>
+              <b>2. ${S.genericSwap ? `Betahistine ${strength} (Swapped from Vertin)` : `Vertin ${strength}`}</b>
+              <div class="muted">${S.medGemma8mg ? '1-0-1 (8mg geriatric starter dose) × 5 days' : '1-0-1 (After food) × 5 days'}</div>
+            </div>
+            <button class="btn sm ${S.genericSwap ? 'ok-btn' : ''}" id="swapBtn">
+              ${S.genericSwap ? `Swapped: Betahistine ${strength} ✓` : `Swap to Betahistine ${strength} (In Stock)`}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Silent Collapsible On-Premise MedGemma Note -->
+      <div class="mg-box">
+        <button class="mg-head" id="mgToggle">
+          <span>🔒 Private Geriatric Safety Note (On-Premise MedGemma): <span style="color:var(--amber)">1 gentle dosing tip</span></span>
+          <span>${S.medGemmaOpen ? 'Hide ▲' : 'Tap to view ▼'}</span>
+        </button>
+        ${S.medGemmaOpen ? `
+          <div class="mg-body">
+            <div><b>Age 72 + Amlodipine 5mg:</b> Starting Betahistine at <b>8mg (1-0-1)</b> lowers orthostatic dizziness and fall risk. Runs privately inside the hospital.</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <button class="btn sm ${S.medGemma8mg ? 'ghost' : ''}" id="mgApplyBtn">
+                ${S.medGemma8mg ? 'Revert to 16mg' : 'Adjust Betahistine 16mg → 8mg'}
+              </button>
+              <span class="muted">100% Doctor's Call</span>
+            </div>
+          </div>` : ''}
+      </div>
+
+      ${S.hprSigned
+        ? `<div class="ok" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+             <div><b>✓ Signed by Dr. Arvind Menon (HPR-IN-994821)</b><br>Sent directly to Lab LIS, Senior Pharmacy Counter #P-14 &amp; Patient Portal.</div>
+             <button class="btn sm" id="toStep7">Next: Lab &amp; Post-Lab Rx (Step 7) →</button>
+           </div>`
+        : `<div style="display:flex;justify-content:flex-end">
+             <button class="btn ok-btn" id="signHprBtn">✓ 1-Tap Approve &amp; Sign Off (HPR-IN-994821)</button>
+           </div>`}
+    ` : `<div class="info">Tap <b>Snap &amp; Digitise Pad</b> above to watch the handwriting extract and check live pharmacy stock automatically.</div>`}
+  `);
+
+  $('#optLabChk').onchange = e => {
+    S.optionalLab = e.target.checked;
+    if (!S.optionalLab) { S.labResult = 'pending'; S.idspSubmitted = false; S.postLabApproved = false; }
+    notifyWorkflowChanged(); render();
+  };
+  $('#snapPadBtn').onclick = () => {
+    S.scanning = true; notifyWorkflowChanged(); render();
+    setTimeout(() => {
+      S.scanning = false; S.padCaptured = true; notifyWorkflowChanged();
+      if (S.step === 6) render();
+    }, 950);
+  };
+  if ($('#swapBtn')) $('#swapBtn').onclick = () => { S.genericSwap = !S.genericSwap; notifyWorkflowChanged(); render(); };
+  if ($('#mgToggle')) $('#mgToggle').onclick = () => { S.medGemmaOpen = !S.medGemmaOpen; render(); };
+  if ($('#mgApplyBtn')) $('#mgApplyBtn').onclick = () => { S.medGemma8mg = !S.medGemma8mg; notifyWorkflowChanged(); render(); };
+  if ($('#signHprBtn')) $('#signHprBtn').onclick = () => { S.hprSigned = true; notifyWorkflowChanged(); render(); };
+  if ($('#toStep7')) $('#toStep7').onclick = () => { S.step = 7; render(); };
+}
+
+/* ============================================================================
+   STEP 7: LAB LIS, IDSP & ASYNC POST-LAB RX
+   ============================================================================ */
+function step7LabPostRx() {
+  if (!S.optionalLab) {
+    desk('Diagnostic Lab & Post-Lab Re-Evaluation', 'No Lab Ordered', `
+      <div class="card" style="text-align:center;padding:24px">
+        <h3 style="margin:0 0 6px">No Lab Ordered — Direct to Pharmacy</h3>
+        <p class="muted">Lab Order was unchecked in Step 6. Simulate it below or jump straight to Pharmacy.</p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn ghost sm" id="simLabBtn">Simulate Lab Order (#LAB-409)</button>
+          <button class="btn sm" id="skipTo8">Continue to Pharmacy (Step 8) →</button>
+        </div>
+      </div>`);
+    $('#simLabBtn').onclick = () => { S.optionalLab = true; notifyWorkflowChanged(); render(); };
+    $('#skipTo8').onclick = () => { S.step = 8; render(); };
+    return;
+  }
+
+  const isPos = S.labResult === 'positive';
+  const strength = S.medGemma8mg ? '8mg' : '16mg';
+
+  desk('Lab Result (12:30 PM) & Async Post-Lab Rx (12:35 PM)', 'Tech Karthik → Govt IDSP → Dr. Arvind Menon', `
+    <div class="card">
+      <h4>
+        <span>1. Lab Station • Tech Karthik (#LAB-409)</span>
+        <span class="pill ${isPos ? 'r' : S.labResult === 'negative' ? 'g' : 'a'}">${isPos ? 'POSITIVE (Confirmed)' : S.labResult === 'negative' ? 'Normal / Negative' : 'Pending'}</span>
+      </h4>
+      <div class="grid2" style="margin-top:8px">
+        <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:.9em">
+          <b>Complete Blood Count (CBC)</b><br>
+          Hemoglobin: <b>13.4 g/dL</b><br>
+          Platelets: <b style="color:var(--amber)">1,45,000 /µL (Borderline)</b>
+        </div>
+        <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:.9em">
+          <b>Dengue NS1 Antigen Result</b>
+          <div class="chips" style="margin-top:8px">
+            <button class="chip ${S.labResult === 'pending' ? 'sel' : ''}" data-lab="pending">Pending</button>
+            <button class="chip ${S.labResult === 'negative' ? 'sel' : ''}" data-lab="negative">Normal / Neg</button>
+            <button class="chip ${isPos ? 'sel' : ''}" data-lab="positive" style="${isPos ? 'background:var(--red);border-color:var(--red)' : 'border-color:var(--red);color:var(--red)'}">POSITIVE (Confirmed)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${isPos ? `
+      <div class="card red">
+        <h4>2. Govt IDSP / IHIP L-Form (Auto-Drafted) <span class="pill r">Pincode 600045</span></h4>
+        <p class="muted" style="margin:0 0 10px">Counts &amp; area only — zero patient names shared. Ready for 1-click public health submission.</p>
+        <button class="btn sm ${S.idspSubmitted ? 'ok-btn' : 'red-btn'}" id="idspBtn" ${S.idspSubmitted ? 'disabled' : ''}>
+          ${S.idspSubmitted ? '✓ Submitted • Ack #TN-IDSP-2030-4419' : '1-Click Submit to District Surveillance'}
+        </button>
+      </div>
+
+      <div class="card indigo">
+        <h4>3. Dr. Arvind's Async Action Item <span class="pill ${S.postLabApproved ? 'g' : 'i'}">${S.postLabApproved ? 'Updated Rx Synced ✓' : 'Zero Repeat Cabin Queue'}</span></h4>
+        <div class="grid2" style="margin:8px 0">
+          <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:.88em">
+            <b>Initial Rx (10:22 AM)</b>
+            <ul style="margin:6px 0 0;padding-left:18px">
+              <li>Amlodipine 5mg — 1-0-0</li>
+              <li>${S.genericSwap ? 'Betahistine' : 'Vertin'} ${strength} — 1-0-1</li>
+            </ul>
+          </div>
+          <div style="background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:11px;font-size:.88em">
+            <b style="color:var(--teal-d)">Updated Dengue Protocol (12:35 PM)</b>
+            <ul style="margin:6px 0 0;padding-left:18px">
+              <li><b>Amlodipine 5mg</b> (Continued)</li>
+              <li><b>Paracetamol 650mg</b> (Replaces Vertin)</li>
+              <li><b>WHO ORS Sachet</b> (Hydration)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note" style="margin-bottom:10px"><b>🔒 Safety Guardrail:</b> NSAIDs (Ibuprofen / Aspirin) automatically blocked due to Dengue positivity &amp; Platelets 1.45L.</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <button class="btn ok-btn" id="approvePostLabBtn" ${S.postLabApproved ? 'disabled' : ''}>
+            ${S.postLabApproved ? '✓ Updated Rx Approved & Sent to Patient' : '1-Tap Approve Updated Rx & Notify Patient'}
+          </button>
+          <button class="btn ghost sm" id="toStep8">Next: Priority Pharmacy (Step 8) →</button>
+        </div>
+      </div>` : `
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn" id="toStep8">Next: Priority Pharmacy (Step 8) →</button>
+      </div>`}
+  `);
+
+  document.querySelectorAll('[data-lab]').forEach(b => b.onclick = () => {
+    S.labResult = b.dataset.lab;
+    if (S.labResult !== 'positive') { S.idspSubmitted = false; S.postLabApproved = false; }
+    notifyWorkflowChanged(); render();
+  });
+  if ($('#idspBtn')) $('#idspBtn').onclick = () => { S.idspSubmitted = true; notifyWorkflowChanged(); render(); };
+  if ($('#approvePostLabBtn')) $('#approvePostLabBtn').onclick = () => { S.postLabApproved = true; notifyWorkflowChanged(); render(); };
+  if ($('#toStep8')) $('#toStep8').onclick = () => { S.step = 8; render(); };
+}
+
+/* ============================================================================
+   STEP 8: PHARMACY
+   ============================================================================ */
+function step8Pharmacy() {
+  const meds = getActiveMeds();
+  const medTotal = meds.reduce((a, m) => a + m.price, 0);
+  const grandTotal = 600 + medTotal;
+
+  desk('Senior Priority Pharmacy Counter #P-14', 'Pre-Packed & Unified Bill • 2-Min Pickup', `
+    <div class="ok"><b>Zero 25-Min Queue:</b> Order routed to Priority Counter <b>#P-14</b> the second Dr. Arvind tapped Approve. Raghavan stays seated while Divya picks up the pre-packed bag.</div>
+    <table>
+      <tr><th>Active Medication</th><th>Schedule</th><th>Status</th><th>Price</th></tr>
+      ${meds.map(m => `<tr><td><b>${m.name}</b></td><td class="muted">${m.dose}</td><td><span class="pill g">${m.tag}</span></td><td><b>₹${m.price}</b></td></tr>`).join('')}
+    </table>
+    <div class="card">
+      <h4>Unified OPD Bill <span class="pill t">1 Counter • 1 Payment</span></h4>
+      <div>General Medicine Consultation (Dr. Arvind Menon): <b>₹600</b></div>
+      <div>Pre-Packed Medicines (${meds.length} items): <b>₹${medTotal}</b></div>
+      <div style="font-size:1.12em;margin-top:6px"><b>Total Payable: ₹${grandTotal}</b></div>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        ${S.paid
+          ? `<span class="pill g">✓ Paid ₹${grandTotal} by Divya (UPI)</span>
+             <button class="btn sm" id="toStep9">Next: Follow-up &amp; Reassurance (Step 9) →</button>`
+          : `<button class="btn ok-btn" id="payBtn">Pay ₹${grandTotal} via UPI (Divya)</button>`}
+      </div>
+    </div>
+  `);
+  if ($('#payBtn')) $('#payBtn').onclick = () => { S.paid = true; notifyWorkflowChanged(); render(); };
+  if ($('#toStep9')) $('#toStep9').onclick = () => { S.step = 9; render(); };
+}
+
+/* ============================================================================
+   STEP 9: FOLLOW-UP & REASSURANCE
+   ============================================================================ */
+function step9FollowUp() {
+  const meds = getActiveMeds();
+  const isPos = S.optionalLab && S.labResult === 'positive';
+  const tabs = `
+    <div style="display:flex;gap:6px">
+      <button class="chip ${S.mobileTab === 'app' ? 'sel' : ''}" id="tabApp" style="flex:1;text-align:center">📱 Patient App</button>
+      <button class="chip ${S.mobileTab === 'wa' ? 'sel' : ''}" id="tabWa" style="flex:1;text-align:center">💬 WhatsApp</button>
+    </div>`;
+
+  let body = '';
+  if (S.mobileTab === 'app') {
+    body = `
+      ${tabs}
+      ${isPos ? `
+        <div class="ok" style="border-width:2px">
+          <b>📊 Cohort Recovery Reassurance (Pincode 600045)</b><br>
+          Good news: Hospital recovery data shows <b>96% of patients in your locality with these exact symptoms recover fully within 5–7 days</b> with home hydration and rest.
+        </div>` : ''}
+      <div class="card" style="padding:11px">
+        <h4 style="font-size:.9em">Active Medicines <span class="pill g">${isPos && S.postLabApproved ? 'Updated Post-Lab ✓' : 'Signed ✓'}</span></h4>
+        ${meds.map((m, i) => `<div style="font-size:.86em;margin-top:4px"><b>${i + 1}. ${m.name}</b><div class="muted">${m.dose}</div></div>`).join('')}
+      </div>
+      <div class="note" style="font-size:.84em">
+        <b>⚠️ Return Immediately If:</b> Persistent vomiting, severe abdominal pain, bleeding gums/nose, or extreme drowsiness.<br>
+        <b>📅 Booked Review:</b> Tuesday, 15 Dec 2026 • 10:30 AM
+      </div>
+      <div class="card" style="padding:11px">
+        <div style="font-size:.86em;font-weight:700;margin-bottom:7px">${I18N.day3[S.lang]}</div>
+        <div class="chips">
+          <button class="chip ${S.day3Check === 'better' ? 'sel' : ''}" data-d3="better">Better</button>
+          <button class="chip ${S.day3Check === 'same' ? 'sel' : ''}" data-d3="same">Same</button>
+          <button class="chip ${S.day3Check === 'worse' ? 'sel' : ''}" data-d3="worse" style="${S.day3Check === 'worse' ? 'background:var(--red);border-color:var(--red)' : 'border-color:var(--red);color:var(--red)'}">Worse</button>
+        </div>
+        ${S.day3Check === 'worse' ? `<div class="danger" style="margin-top:8px"><b>Nurse Alerted:</b> Calling Divya within <b>30 minutes</b>. Visit ER immediately if severe.</div>` : ''}
+        ${S.day3Check && S.day3Check !== 'worse' ? `<div class="ok" style="margin-top:8px">Great to hear! Review confirmed for 15 Dec 2026.</div>` : ''}
+      </div>`;
+  } else {
+    body = `
+      ${tabs}
+      <div class="wa-bg">
+        <div class="wa-msg">
+          <b>${I18N.waGreet[S.lang]}</b><br>
+          Raghavan's visit with <b>Dr. Arvind Menon</b> is complete.<br>
+          <b>Medicines:</b> ${meds.map(m => m.name).join(', ')}.<br>
+          <b>Review:</b> Tue, 15 Dec 2026 • 10:30 AM.
+        </div>
+        ${isPos ? `
+          <div class="wa-msg out">
+            <b>📋 Lab Report Ready (Dengue NS1: POSITIVE)</b><br>
+            <b>📊 Good News:</b> 96% of patients in Pincode 600045 with these symptoms recover in <b>5–7 days</b>.<br>
+            <b>💊 Updated Rx:</b> ${meds.map(m => m.name).join(', ')}.<br>
+            <b>⚠️ Red Flags:</b> Persistent vomiting, severe stomach pain, bleeding.
+          </div>` : ''}
+        <div class="wa-msg">
+          <b>${I18N.day3[S.lang]}</b>
+          <div class="chips" style="margin-top:6px">
+            <button class="chip ${S.day3Check === 'better' ? 'sel' : ''}" data-d3="better">Better</button>
+            <button class="chip ${S.day3Check === 'same' ? 'sel' : ''}" data-d3="same">Same</button>
+            <button class="chip ${S.day3Check === 'worse' ? 'sel' : ''}" data-d3="worse">Worse</button>
+          </div>
+        </div>
+        ${S.day3Check === 'worse' ? `<div class="wa-msg out" style="background:#FEE2E2;border-color:#FCA5A5"><b>Nurse Alerted:</b> Calling Divya within 30 mins.</div>` : ''}
+      </div>`;
+  }
+
+  phone('Patient App & WhatsApp', 'Raghavan S. • Caregiver: Divya (Tamil/EN)', body, `<span class="pill g">Live</span>`);
+  $('#tabApp').onclick = () => { S.mobileTab = 'app'; render(); };
+  $('#tabWa').onclick = () => { S.mobileTab = 'wa'; render(); };
+  document.querySelectorAll('[data-d3]').forEach(b => b.onclick = () => { S.day3Check = b.dataset.d3; notifyWorkflowChanged(); render(); });
+}
+
+/* ============================================================================
+   STEP 10: RESULTS
+   ============================================================================ */
+function step10Results() {
+  const v = S.opdVol;
+  const hrsSaved = Math.round((v * 43.5) / 60);
+  const netGain = (78.75 * (v / 500)).toFixed(1);
+  desk('OPD 2030 • Clinical & Financial Impact', 'Validated on 1,000-Visit Master Dataset', `
+    <div class="kpi four">
+      <div><strong>50.5m</strong>vs 94m baseline TAT</div>
+      <div><strong>2.3m</strong>vs 6.0m cabin admin</div>
+      <div><strong>₹78.75L/yr</strong>annual net gain</div>
+      <div><strong>4.5 mo</strong>Capex payback</div>
+    </div>
+    <div class="card">
+      <h4>Hospital Scale Simulator <span class="pill t">${v} OPD visits/day</span></h4>
+      <input type="range" id="volSlider" min="200" max="1500" step="50" value="${v}" style="width:100%;accent-color:var(--teal);margin:8px 0">
+      <div class="grid3" style="font-size:.9em">
+        <div><b>~${hrsSaved} hrs/day</b><br><span class="muted">Patient waiting hours saved</span></div>
+        <div><b>~${Math.round(v * 0.07)} visits/day</b><br><span class="muted">Extra doctor capacity unlocked</span></div>
+        <div><b>~₹${netGain} Lakh/yr</b><br><span class="muted">Projected net contribution</span></div>
+      </div>
+    </div>
+    <div class="ok"><b>Zero Rip-and-Replace:</b> Plugs into existing hospital software (₹26L Capex + ₹9L/yr Opex). Raghavan &amp; Divya are home in under 55 minutes with medicines in hand and zero repeat queues.</div>
+  `);
+  $('#volSlider').oninput = e => { S.opdVol = +e.target.value; notifyWorkflowChanged(); render(); $('#volSlider').focus(); };
+}
+
+/* ============================================================================
+   STEP 11: TECH
+   ============================================================================ */
+function step11Tech() {
+  const rows = [
+    ['Patient Routing', 'K-Means Clustering (K=3)', 'Smart Analytics', 'Spots the 24.8% high-friction seniors & complex cases'],
+    ['Paper Pad Capture', 'Vision-LLM Reader', 'AI Agent', 'Zero doctor typing; reads handwriting into structured records'],
+    ['Stock Substitution', 'Live Pharmacy Stock Check', 'Smart Rule', 'Resolves out-of-stock brands inside the cabin in 1 tap'],
+    ['Clinical Safety', 'On-Premise MedGemma', 'Private Local AI', 'Geriatric dosing & NSAID checks with zero external data sharing'],
+    ['Approval Gate', 'Doctor HPR Sign-Off', 'Human Check', 'Clinician approves every prescription & lab update'],
+    ['Outbreak Watch', 'Locality Cluster + Govt IDSP', 'Public Health', 'Flags Pincode 600045 Dengue clusters anonymously']
+  ];
+  desk('How It Works Under the Hood', 'Simple, Safe & Built for Real Indian Hospitals', `
+    <div class="ok"><b>Design Rule:</b> AI handles language and handwriting, Smart Analytics handles queues and clusters, and Humans approve every medical decision.</div>
+    <table>
+      <tr><th>Capability</th><th>Engine</th><th>Role</th><th>Why It Matters</th></tr>
+      ${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="pill i">${r[2]}</span></td><td class="muted">${r[3]}</td></tr>`).join('')}
+    </table>
+  `);
+}
+
+/* ============================================================================
+   SIMPLE, NO-CODE VISUAL AGENT WORKFLOW SCREEN (FLOWCHART CANVAS)
+   ============================================================================ */
+function getWorkflowModel() {
+  const st = S.step;
+  if (st === 0) {
+    return {
+      banner: 'End-to-End Relay Overview',
+      summary: 'Watch how AI Agents, Smart Rules, and Human Checks work together across Raghavan\'s entire visit.',
+      nodes: [
+        { icon: '🗣️', title: 'Voice Intake', desc: 'Captures symptoms in Tamil at home.', status: 'done', role: 'AI Agent' },
+        { icon: '🎯', title: 'K-Means Priority Router', desc: 'Flags Cluster 3 senior for wheelchair & priority lane.', status: 'done', role: 'Smart Rule' },
+        { icon: '📝', title: 'Paper Pad Reader', desc: 'Digitizes Dr. Arvind\'s pad + checks live stock.', status: 'done', role: 'AI Agent' },
+        { icon: '👨‍⚕️', title: 'Doctor 1-Tap Sign-Off', desc: 'Approves e-Rx, lab updates & sends WhatsApp care plan.', status: 'done', role: 'Human Check' }
+      ]
+    };
+  }
+  if (st === 1) {
+    return {
+      banner: S.chat >= 3 ? 'Intake Completed — Ready for Doctor Matching' : 'Listening to Divya\'s Voice/Chat Intake',
+      summary: `Current symptoms: ${S.symptoms.join(', ') || 'Waiting'} • Wheelchair at Gate: ${S.wheelchair ? 'Yes' : 'No'}`,
+      nodes: [
+        { icon: '🗣️', title: 'Voice Intake in Tamil', desc: S.chat >= 1 ? 'Identified Raghavan S. (72M, #UH-88412).' : 'Greets Divya in her chosen language.', status: S.chat >= 1 ? 'done' : 'active', role: 'AI Agent' },
+        { icon: '📋', title: 'Symptom & History Pull', desc: S.chat >= 2 ? `Saved: ${S.symptoms.join(', ')} + Amlodipine 5mg.` : 'Extracts symptoms & loads past BP history.', status: S.chat >= 2 ? 'done' : S.chat === 1 ? 'active' : 'upcoming', role: 'AI Agent' },
+        { icon: '♿', title: 'Wheelchair & Priority Flag', desc: S.wheelchair ? 'Pre-alerts Gate 1 concierge for wheelchair.' : 'Standard mobility arrival noted.', status: S.chat >= 3 ? 'done' : S.chat === 2 ? 'hitl' : 'upcoming', role: 'Human Check' }
+      ]
+    };
+  }
+  if (st === 2) {
+    return {
+      banner: `Priority Slot Matched: ${S.slot} with Dr. Arvind Menon`,
+      summary: 'K-Means automatically reserves a 15-minute senior slot and enables 24-hour Tamil reminders.',
+      nodes: [
+        { icon: '🚨', title: 'Emergency Red-Flag Check', desc: 'Confirmed no acute ER signs; safe for OPD.', status: 'done', role: 'Smart Rule' },
+        { icon: '🎯', title: 'K-Means Priority Router', desc: 'Grouped Raghavan into Cluster 3 (Senior Complex).', status: 'done', role: 'Smart Rule' },
+        { icon: '📅', title: 'No-Show Guard & Slot Lock', desc: `Reserved ${S.slot} + 24h Tamil WhatsApp reminder.`, status: 'done', role: 'AI Agent' }
+      ]
+    };
+  }
+  if (st === 3) {
+    return {
+      banner: 'Digital Visit Pass #A-14 Issued',
+      summary: 'Caregiver consent is recorded for Divya, and Gate 1 is pre-alerted.',
+      nodes: [
+        { icon: '🔳', title: 'Digital QR Pass', desc: `Issued one-day pass #A-14 for ${S.slot}.`, status: 'done', role: 'Smart Rule' },
+        { icon: '🤝', title: 'Caregiver Consent', desc: 'Divya authorized to check in, view reports & pay.', status: 'done', role: 'Human Check' },
+        { icon: '♿', title: 'Gate Concierge Alert', desc: S.wheelchair ? 'Wheelchair team notified for 10:15 AM arrival.' : 'Express QR lane ready.', status: 'done', role: 'Smart Rule' }
+      ]
+    };
+  }
+  if (st === 4) {
+    return {
+      banner: S.triageLogged ? 'Gate Check-In & Triage Complete — Synced to Cabin 04' : S.qrScanned ? 'QR Verified — Waiting for Triage Nurse Vitals' : 'Waiting for Gate QR Scan',
+      summary: S.triageLogged ? 'BP 148/92, Temp 99.6°F, Amlodipine 5mg & Tamil tag are live on Dr. Arvind\'s screen.' : 'Scan QR #A-14 in Live Demo to watch the queue & triage nodes light up.',
+      nodes: [
+        { icon: '🔳', title: 'QR Gate Check-In', desc: S.qrScanned ? 'Verified in 1.2s; skipped 15-min registration line.' : 'Waiting to scan Divya\'s QR pass at gate.', status: S.qrScanned ? 'done' : 'active', role: 'Smart Rule' },
+        { icon: '⏱️', title: 'Live Wait Estimator', desc: S.qrScanned ? 'Estimated wait: 2 mins (Priority) vs 38m walk-in.' : 'Calculates live priority wait time.', status: S.qrScanned ? 'done' : 'upcoming', role: 'Smart Rule' },
+        { icon: '🩺', title: 'Triage Nurse Vitals Sync', desc: S.triageLogged ? 'BP 148/92, Temp 99.6°F & Amlodipine pushed to Cabin.' : 'Nurse logs vitals & confirms daily BP pill.', status: S.triageLogged ? 'done' : S.qrScanned ? 'hitl' : 'upcoming', role: 'Human Check' }
+      ]
+    };
+  }
+  if (st === 5) {
+    return {
+      banner: '15-Second Pre-Consult Brief Live on Dr. Arvind\'s Desk',
+      summary: 'All intake symptoms, triage vitals, and the Pincode 600045 Dengue alert are ready before the door opens.',
+      nodes: [
+        { icon: '📋', title: 'Pre-Consult Summary', desc: 'Combines home symptoms + triage vitals in 15 secs.', status: 'done', role: 'AI Agent' },
+        { icon: '📍', title: 'Locality Outbreak Watch', desc: 'Flags Pincode 600045 (Tambaram) Dengue cluster.', status: 'done', role: 'Smart Rule' },
+        { icon: '👨‍⚕️', title: 'Screen-Free Exam', desc: 'Dr. Arvind examines Raghavan & writes on paper pad.', status: 'active', role: 'Human Check' }
+      ]
+    };
+  }
+  if (st === 6) {
+    return {
+      banner: S.hprSigned ? 'Signed by Dr. Arvind — Dispatched to Lab & Pharmacy' : S.padCaptured ? 'Waiting for Dr. Arvind\'s 1-Tap Sign-Off' : 'Waiting for Nurse Meera to Snap Paper Pad',
+      summary: S.hprSigned ? 'Zero typing required. Stock swap & geriatric check completed inside the cabin.' : 'Interact with Pad Snap, Generic Swap, MedGemma & Sign-Off in Live Demo.',
+      nodes: [
+        { icon: '📸', title: 'Paper Pad Reader', desc: S.padCaptured ? 'Extracted Findings, Rx, Diet & Lab Order cleanly.' : 'Nurse Meera snaps 1 photo of the paper pad.', status: S.padCaptured ? 'done' : S.scanning ? 'active' : 'hitl', role: 'AI Agent' },
+        { icon: '💊', title: 'Live Pharmacy Stock Check', desc: S.genericSwap ? 'Swapped out-of-stock Vertin → Betahistine.' : S.padCaptured ? 'Vertin out of stock — 1-tap swap ready.' : 'Checks downstairs pharmacy stock automatically.', status: S.genericSwap ? 'done' : S.padCaptured ? 'hitl' : 'upcoming', role: 'Smart Rule' },
+        { icon: '🔒', title: 'Private Geriatric Safety', desc: S.medGemma8mg ? 'Applied gentler 8mg starter dose for Age 72.' : S.padCaptured ? '1 silent dosing tip available (Doctor\'s call).' : 'Checks dose safety privately inside hospital.', status: S.medGemma8mg ? 'done' : S.padCaptured ? 'active' : 'upcoming', role: 'AI Agent' },
+        { icon: '✍️', title: 'Doctor 1-Tap Approval', desc: S.hprSigned ? 'Signed via HPR-IN-994821 & dispatched.' : 'Mandatory clinician approval before sending.', status: S.hprSigned ? 'done' : S.padCaptured ? 'hitl' : 'upcoming', role: 'Human Check' }
+      ]
+    };
+  }
+  if (st === 7) {
+    const isPos = S.optionalLab && S.labResult === 'positive';
+    return {
+      banner: !S.optionalLab ? 'No Lab Ordered — Direct to Pharmacy' : (S.postLabApproved ? 'Closed-Loop Lab Update Complete — Zero Repeat Queue' : isPos ? 'Dengue Positive — Waiting for IDSP & Doctor 1-Tap Update' : 'Waiting for Lab Result at LIS Station'),
+      summary: isPos ? 'Positive lab result auto-drafts the Govt IDSP report and alerts Dr. Arvind to update medicines remotely.' : 'Mark Dengue NS1 Positive in Live Demo to trigger the closed-loop workflow.',
+      nodes: [
+        { icon: '🧪', title: 'Lab Result Entry', desc: !S.optionalLab ? 'Skipped (no lab ordered).' : `Dengue NS1 Antigen: ${S.labResult.toUpperCase()}.`, status: !S.optionalLab ? 'done' : S.labResult !== 'pending' ? 'done' : 'hitl', role: 'Human Check' },
+        { icon: '🏛️', title: 'Govt IDSP Report', desc: !isPos ? 'Only triggers on confirmed positive.' : S.idspSubmitted ? 'Submitted anonymously • Ack #4419.' : 'Auto-drafted for Pincode 600045.', status: !isPos ? 'upcoming' : S.idspSubmitted ? 'done' : 'hitl', role: 'Smart Rule' },
+        { icon: '🔄', title: 'Async Post-Lab Rx Update', desc: !isPos ? 'No medicine change needed.' : S.postLabApproved ? 'Paracetamol 650 + ORS synced (NSAIDs blocked).' : 'Dr. Arvind prompted to update Rx remotely.', status: !isPos ? 'upcoming' : S.postLabApproved ? 'done' : 'hitl', role: 'Human Check' }
+      ]
+    };
+  }
+  if (st === 8) {
+    return {
+      banner: S.paid ? 'Medicines Collected & Unified Bill Paid' : 'Pre-Packed at Senior Counter #P-14 — Ready for Pickup',
+      summary: 'Pharmacy wait drops from 25 minutes to 2 minutes while Raghavan stays comfortably seated.',
+      nodes: [
+        { icon: '📦', title: 'Priority Counter #P-14', desc: `Pre-packed ${getActiveMeds().length} active medicines automatically.`, status: 'done', role: 'Smart Rule' },
+        { icon: '🧾', title: 'Unified Bill Calculator', desc: 'Combines consultation + medicines into 1 exact bill.', status: 'done', role: 'Smart Rule' },
+        { icon: '💳', title: '1-Tap UPI Payment', desc: S.paid ? 'Paid by Divya; bag handed over by pharmacist.' : 'Waiting for Divya to tap Pay in Live Demo.', status: S.paid ? 'done' : 'hitl', role: 'Human Check' }
+      ]
+    };
+  }
+  if (st === 9) {
+    const isPos = S.optionalLab && S.labResult === 'positive';
+    return {
+      banner: S.day3Check === 'worse' ? 'Escalated — Nurse Callback Scheduled Within 30 Mins' : 'Bilingual Care Plan & Recovery Reassurance Active',
+      summary: 'Replaces post-visit panic with calm Tamil/English guidance and automated Day-3 symptom tracking.',
+      nodes: [
+        { icon: '📊', title: 'Cohort Recovery Insight', desc: isPos ? 'Shared "96% in Pincode 600045 recover in 5–7 days".' : 'Standard recovery guidance active.', status: 'done', role: 'Smart Rule' },
+        { icon: '💬', title: 'WhatsApp & App Sync', desc: 'Sent active meds, red-flag signs & 15 Dec review.', status: 'done', role: 'AI Agent' },
+        { icon: '🩺', title: 'Day-3 Symptom Check-In', desc: S.day3Check === 'worse' ? 'Reply: WORSE → Escalated to nurse (30m SLA).' : S.day3Check ? `Reply: ${S.day3Check.toUpperCase()} → On track.` : 'Waiting for Divya\'s Day-3 reply.', status: S.day3Check === 'worse' ? 'hitl' : S.day3Check ? 'done' : 'active', role: S.day3Check === 'worse' ? 'Human Check' : 'AI Agent' }
+      ]
+    };
+  }
+  return {
+    banner: 'Hospital-Wide Impact & Governance Active',
+    summary: `Scaled for ${S.opdVol} OPD visits/day • 4.5-month payback • Zero rip-and-replace.`,
+    nodes: [
+      { icon: '📈', title: 'K-Means Baseline Audit', desc: '1,000-visit dataset validates 24.8% Cluster 3.', status: 'done', role: 'Smart Rule' },
+      { icon: '🔒', title: 'Private Hospital Safety', desc: 'On-premise safety checks keep patient data local.', status: 'done', role: 'AI Agent' },
+      { icon: '🏥', title: 'Clinical Review Board', desc: 'Doctors & nurses govern every automated step.', status: 'done', role: 'Human Check' }
+    ]
+  };
+}
+
+function renderWorkflowView() {
+  const wf = getWorkflowModel();
+  const hasHitl = wf.nodes.some(n => n.status === 'hitl');
+  const hasActive = wf.nodes.some(n => n.status === 'active');
+  const dotCls = hasHitl ? 'hitl' : hasActive ? 'active' : 'done';
+
+  const statusMeta = {
+    done: ['Completed ✓', 'g'],
+    active: ['Active Now', 'i'],
+    hitl: ['Waiting for Human', 'a'],
+    upcoming: ['Up Next', 's']
+  };
+  const rolePill = {
+    'AI Agent': 'i',
+    'Smart Rule': 'b',
+    'Human Check': 'a'
+  };
+
+  const hArrow = (done) => `
+    <div class="flow-conn h-arrow" aria-hidden="true">
+      <svg viewBox="0 0 42 24">
+        <line x1="0" y1="12" x2="34" y2="12" stroke="${done ? '#22C55E' : '#CBD5E1'}" stroke-width="2.5" stroke-dasharray="${done ? 'none' : '4 3'}"/>
+        <polygon points="32,7 41,12 32,17" fill="${done ? '#22C55E' : '#CBD5E1'}"/>
+      </svg>
+    </div>`;
+
+  const vArrow = (done) => `
+    <div class="flow-conn v-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 34">
+        <line x1="12" y1="0" x2="12" y2="26" stroke="${done ? '#22C55E' : '#CBD5E1'}" stroke-width="2.5" stroke-dasharray="${done ? 'none' : '4 3'}"/>
+        <polygon points="7,24 12,33 17,24" fill="${done ? '#22C55E' : '#CBD5E1'}"/>
+      </svg>
+    </div>`;
+
+  let trackHtml = '';
+  wf.nodes.forEach((n, idx) => {
+    const [sLabel, sCls] = statusMeta[n.status];
+    trackHtml += `
+      <div class="flow-node ${n.status}">
+        <div class="fn-top">
+          <div class="fn-icon" aria-hidden="true">${n.icon}</div>
+          <span class="pill ${rolePill[n.role]}">${n.role}</span>
+        </div>
+        <div class="fn-title">${n.title}</div>
+        <div class="fn-desc">${n.desc}</div>
+        <div class="fn-foot">
+          <span class="pill ${sCls}">${sLabel}</span>
+          <span class="muted" style="font-size:11.5px;font-weight:700">Step ${idx + 1}</span>
+        </div>
+      </div>`;
+    if (idx < wf.nodes.length - 1) {
+      const doneEdge = n.status === 'done';
+      trackHtml += hArrow(doneEdge) + vArrow(doneEdge);
+    }
+  });
+
+  $('#stage').innerHTML = `
+    <div class="wf-canvas">
+      <div class="wf-banner">
+        <div class="wf-banner-left">
+          <span class="wf-status-dot ${dotCls}"></span>
+          <div>
+            <h3>${wf.banner}</h3>
+            <p>${wf.summary}</p>
+          </div>
+        </div>
+        <button class="btn ghost sm" id="backToDemoBtn">← Back to Live Demo</button>
+      </div>
+
+      <div class="flow-track">${trackHtml}</div>
+
+      <div class="wf-footer">
+        <div class="wf-legend">
+          <span><i style="background:#22C55E"></i> Completed</span>
+          <span><i style="background:#4338CA"></i> Active Now</span>
+          <span><i style="background:#F59E0B"></i> Waiting for Human</span>
+          <span><i style="background:#CBD5E1"></i> Up Next</span>
+        </div>
+        <span class="muted">Updates live with every click in <b>Live Demo</b></span>
+      </div>
+    </div>`;
+
+  $('#backToDemoBtn').onclick = () => setViewMode('demo');
+}
+
+/* ============================================================================
+   MAIN RENDER & CONTROLS
+   ============================================================================ */
+function setViewMode(mode) {
+  S.viewMode = mode;
+  if (mode === 'workflow') S.wfUpdated = false;
+  render();
+}
+
+function render() {
+  // Stepper
+  $('#stepsNav').innerHTML = STEPS.map((st, i) =>
+    `<button class="${i === S.step ? 'on' : i < S.step ? 'done' : ''}" data-i="${i}">${st.name}</button>`).join('');
+  document.querySelectorAll('#stepsNav button').forEach(b => b.onclick = () => {
+    S.step = +b.dataset.i;
+    render();
+  });
+  $('#progbar').style.width = (S.step / (STEPS.length - 1) * 100) + '%';
+  const act = document.querySelector('#stepsNav .on');
+  if (act && act.scrollIntoView) act.scrollIntoView({ inline: 'center', block: 'nearest' });
+
+  // Stethoscope Toggle State
+  const isWf = S.viewMode === 'workflow';
+  $('#btnModeDemo').classList.toggle('active', !isWf);
+  $('#btnModeDemo').setAttribute('aria-selected', String(!isWf));
+  $('#btnModeWf').classList.toggle('active', isWf);
+  $('#btnModeWf').setAttribute('aria-selected', String(isWf));
+  $('#btnStethToggle').classList.toggle('wf-on', isWf);
+  $('#liveDot').classList.toggle('show', S.wfUpdated && !isWf);
+
+  // Render Active Full-Screen View
+  if (isWf) renderWorkflowView();
+  else STEPS[S.step].render();
+
+  // Footer Prev/Next
+  $('#backBtn').disabled = S.step === 0;
+  $('#nextBtn').textContent = S.step === STEPS.length - 1 ? 'Restart Blueprint ↺' : 'Next step →';
+}
+
+// Toggle Handlers
+$('#btnModeDemo').onclick = () => setViewMode('demo');
+$('#btnModeWf').onclick = () => setViewMode('workflow');
+$('#btnStethToggle').onclick = () => setViewMode(S.viewMode === 'demo' ? 'workflow' : 'demo');
+
+// Auto-Play
+let autoTimer = null;
+function stopAuto() {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  $('#autoBtn').textContent = 'Auto-play demo';
+  $('#autoBtn').classList.remove('active');
+}
+function runAutoStep() {
+  if (S.step === 1) { S.chat = 3; S.typing = false; }
+  if (S.step === 4) { S.qrScanned = true; S.triageLogged = true; }
+  if (S.step === 6) { S.padCaptured = true; S.genericSwap = true; S.medGemma8mg = true; S.hprSigned = true; }
+  if (S.step === 7) { S.optionalLab = true; S.labResult = 'positive'; S.idspSubmitted = true; S.postLabApproved = true; }
+  if (S.step === 8) { S.paid = true; }
+  if (S.step === 9) { S.day3Check = 'worse'; }
+  notifyWorkflowChanged();
+  render();
+}
+$('#autoBtn').onclick = () => {
+  if (autoTimer) { stopAuto(); return; }
+  S = createInitialState();
+  $('#autoBtn').textContent = 'Stop auto-play';
+  $('#autoBtn').classList.add('active');
+  runAutoStep();
+  autoTimer = setInterval(() => {
+    if (S.step >= STEPS.length - 1) { stopAuto(); return; }
+    S.step++;
+    runAutoStep();
+  }, 4000);
+};
+
+$('#resetBtn').onclick = () => { stopAuto(); S = createInitialState(); render(); };
+$('#lgChk').onchange = e => { document.body.classList.toggle('large', e.target.checked); };
+$('#langSel').onchange = e => { S.lang = e.target.value; notifyWorkflowChanged(); render(); };
+$('#backBtn').onclick = () => { stopAuto(); if (S.step > 0) { S.step--; render(); } };
+$('#nextBtn').onclick = () => {
+  stopAuto();
+  if (S.step === STEPS.length - 1) S = createInitialState();
+  else S.step++;
+  render();
+};
+
+document.addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight' && S.step < STEPS.length - 1) { stopAuto(); S.step++; render(); }
+  if (e.key === 'ArrowLeft' && S.step > 0) { stopAuto(); S.step--; render(); }
+});
+
+render();
+</script>
+</body>
+</html>
