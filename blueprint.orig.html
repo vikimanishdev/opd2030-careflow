@@ -610,7 +610,7 @@ function createInitialState() {
     idspSubmitted: false,
     postLabApproved: false,
     // Step 8: Pharmacy
-    pharmacyChoice: 'hospital',
+    pharmacyChoice: null,
     paid: false,
     // Step 9: Follow-up
     mobileTab: 'app', // 'app' | 'wa'
@@ -1258,52 +1258,66 @@ function step7LabPostRx() {
 /* ============================================================================
    STEP 8: PHARMACY
    ============================================================================ */
+const STAGE5 = { pharmacy: '20.7 → 3.4 min', capture: '83.1% → 94.5%', visit: '97.7 → 50.5 min', exam: '3.9 min', saved: 47.1956 };
+
 function pharmacyChoiceChips() {
   return `<div class="chips" role="group" aria-label="Where to get medicines">
-    <button class="chip ${S.pharmacyChoice !== 'outside' ? 'sel' : ''}" data-ph-choice="hospital">🏥 Pick up here (Counter #P-14)</button>
-    <button class="chip ${S.pharmacyChoice === 'outside' ? 'sel' : ''}" data-ph-choice="outside">🏪 Buy outside (Patient choice)</button>
+    <button class="chip ${S.pharmacyChoice === 'hospital' ? 'sel' : ''}" data-ph-choice="hospital" aria-pressed="${S.pharmacyChoice === 'hospital'}">🏥 Pick up here</button>
+    <button class="chip ${S.pharmacyChoice === 'outside' ? 'sel' : ''}" data-ph-choice="outside" aria-pressed="${S.pharmacyChoice === 'outside'}">🏪 Buy outside</button>
   </div>`;
 }
 
-function step8Pharmacy() {
-  const meds = getActiveMeds();
-  const outside = S.pharmacyChoice === 'outside';
-  const medTotal = meds.reduce((a, m) => a + m.price, 0);
-  const grandTotal = outside ? 600 : 600 + medTotal;
-
-  desk('Senior Priority Pharmacy Counter #P-14', 'Pre-Packed & Patient Choice • 2-Min Pickup', `
-    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <div><b>Where is Divya getting the medicines?</b><div class="muted">Patient choice is always respected — care plan &amp; follow-up stay identical either way.</div></div>
-      ${pharmacyChoiceChips()}
-    </div>
-    ${outside
-      ? `<div class="ok"><b>Outside purchase selected:</b> No hospital pharmacy charge. Signed prescription, local-language care plan, and Day-3 nurse follow-up remain 100% available.</div>`
-      : `<div class="ok"><b>Zero 25-Min Queue:</b> Order routed to Priority Counter <b>#P-14</b> the second Dr. Arvind tapped Approve. Raghavan stays seated while Divya picks up the pre-packed bag.</div>`}
-    <table>
-      <tr><th>Active Medication</th><th>Schedule</th><th>Status</th><th>Price</th></tr>
-      ${meds.map(m => `<tr><td><b>${m.name}</b></td><td class="muted">${m.dose}</td><td><span class="pill ${outside ? 's' : 'g'}">${outside ? 'Signed Rx for outside' : m.tag}</span></td><td><b>${outside ? '—' : '₹' + m.price}</b></td></tr>`).join('')}
-    </table>
-    <div class="card">
-      <h4>Unified OPD Bill <span class="pill t">${outside ? 'Consultation Only' : '1 Counter • 1 Payment'}</span></h4>
-      <div>General Medicine Consultation (Dr. Arvind Menon): <b>₹600</b></div>
-      <div>${outside ? 'Medicines: <b>Purchased outside (₹0 here)</b>' : `Pre-Packed Medicines (${meds.length} items): <b>₹${medTotal}</b>`}</div>
-      <div style="font-size:1.12em;margin-top:6px"><b>Total Payable: ₹${grandTotal}</b></div>
-      <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        ${S.paid
-          ? `<span class="pill g">✓ Paid ₹${grandTotal} by Divya (UPI)</span>
-             <button class="btn sm" id="toStep9">Next: Home Care &amp; Follow-up →</button>`
-          : `<button class="btn ok-btn" id="payBtn">Pay ₹${grandTotal} via UPI (Divya)</button>
-             ${outside ? `<button class="btn ghost sm" id="toStep9">Skip to Home Care Plan →</button>` : ''}`}
-      </div>
-    </div>
-  `);
+function bindPharmacy() {
   document.querySelectorAll('[data-ph-choice]').forEach(b => b.onclick = () => {
     if (S.pharmacyChoice !== b.dataset.phChoice) S.paid = false;
     S.pharmacyChoice = b.dataset.phChoice;
     notifyWorkflowChanged(); render();
   });
-  if ($('#payBtn')) $('#payBtn').onclick = () => { S.paid = true; notifyWorkflowChanged(); render(); };
+  if ($('#payBtn')) $('#payBtn').onclick = () => { S.pharmacyChoice = 'hospital'; S.paid = true; notifyWorkflowChanged(); render(); };
   if ($('#toStep9')) $('#toStep9').onclick = () => { S.step = 9; render(); };
+}
+
+function step8Pharmacy() {
+  const meds = getActiveMeds();
+  const here = S.pharmacyChoice === 'hospital';
+  const outside = S.pharmacyChoice === 'outside';
+  const medTotal = meds.reduce((a, m) => a + m.price, 0);
+  const grandTotal = 600 + medTotal;
+
+  desk('Pharmacy • Counter P-14', 'After the doctor signs the prescription', `
+    <div class="card">
+      <h4>Prescription received <span class="pill ${here ? 'g' : outside ? 't' : 'a'}">${here ? 'Hospital pickup' : outside ? 'Buy outside' : 'Waiting for choice'}</span></h4>
+      <p class="muted" style="margin:4px 0 8px">The pharmacist checks live stock for ${meds.length} signed items. Divya chooses where to get the medicines:</p>
+      ${pharmacyChoiceChips()}
+    </div>
+    ${here ? `
+      <div class="card green">
+        <h4>Collect at Counter P-14 <span class="pill g">Demo example: 2-min pickup</span></h4>
+        <p class="muted" style="margin:4px 0 0">The pharmacist prepares the bag while Raghavan stays seated. <i>(2-minute pickup is this demo's example; the 1,000-visit dataset average is 20.7 → 3.4 min.)</i></p>
+      </div>
+      <table>
+        <tr><th>Active Medication</th><th>Schedule</th><th>Status</th><th>Price</th></tr>
+        ${meds.map(m => `<tr><td><b>${m.name}</b></td><td class="muted">${m.dose}</td><td><span class="pill g">${m.tag}</span></td><td><b>₹${m.price}</b></td></tr>`).join('')}
+      </table>
+      <div class="card">
+        <h4>Demo Bill — ₹${grandTotal} <span class="pill t">Consult ₹600 + Meds ₹${medTotal}</span></h4>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          ${S.paid
+            ? `<span class="pill g">✓ Simulated UPI payment complete</span>
+               <button class="btn sm" id="toStep9">View home care plan →</button>`
+            : `<button class="btn ok-btn" id="payBtn">Simulate UPI payment (₹${grandTotal})</button>`}
+        </div>
+      </div>` : outside ? `
+      <div class="ok">
+        <b>Buy outside selected.</b> Use the signed prescription at a pharmacy of your choice. No hospital pharmacy payment is needed—your care plan and follow-up stay available.
+      </div>
+      <div><button class="btn sm" id="toStep9">View home care plan →</button></div>` : `
+      <div class="info">Select <b>Pick up here</b> or <b>Buy outside</b> above (or switch to Divya's phone) to continue.</div>`}
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <button class="btn ghost sm" data-persona="patient">View Divya's phone →</button>
+    </div>
+  `);
+  bindPharmacy();
 }
 
 /* ============================================================================
@@ -1311,73 +1325,55 @@ function step8Pharmacy() {
    ============================================================================ */
 function step9FollowUp() {
   const meds = getActiveMeds();
-  const isPos = S.optionalLab && S.labResult === 'positive';
+  const wa = S.mobileTab === 'wa';
+  const outside = S.pharmacyChoice === 'outside';
+  const statusMap = {
+    better: 'Reply recorded: Better.',
+    same: 'Reply recorded: Same. A Day 5 check-in is scheduled in the demo.',
+    worse: "Review needed: Divya reported 'Worse'. Sent to the nurse for review."
+  };
+  const status = statusMap[S.day3Check];
+
   const tabs = `
     <div style="display:flex;gap:6px">
-      <button class="chip ${S.mobileTab === 'app' ? 'sel' : ''}" id="tabApp" style="flex:1;text-align:center">📱 Patient App</button>
-      <button class="chip ${S.mobileTab === 'wa' ? 'sel' : ''}" id="tabWa" style="flex:1;text-align:center">💬 WhatsApp</button>
+      <button class="chip ${wa ? '' : 'sel'}" id="tabApp" style="flex:1;text-align:center">📱 Patient App</button>
+      <button class="chip ${wa ? 'sel' : ''}" id="tabWa" style="flex:1;text-align:center">💬 WhatsApp</button>
     </div>`;
 
-  let body = '';
-  if (S.mobileTab === 'app') {
-    body = `
-      ${tabs}
-      ${S.pharmacyChoice === 'outside' ? `<div class="info" style="font-size:.84em"><b>Purchased outside:</b> Your signed prescription, local-language care plan &amp; Day-3 check-in stay 100% active.</div>` : ''}
-      ${isPos ? `
-        <div class="ok" style="border-width:2px">
-          <b>📊 Cohort Recovery Reassurance (Pincode 600045)</b><br>
-          Good news: <b>${I18N.reassure[S.lang]}</b>
-        </div>` : ''}
-      <div class="card" style="padding:11px">
-        <h4 style="font-size:.9em">Active Medicines <span class="pill g">${isPos && S.postLabApproved ? 'Updated Post-Lab ✓' : 'Signed ✓'}</span></h4>
-        ${meds.map((m, i) => `<div style="font-size:.86em;margin-top:4px"><b>${i + 1}. ${m.name}</b><div class="muted">${m.dose}</div></div>`).join('')}
+  const planCard = `
+    <div class="${wa ? 'wa-msg' : 'card'}" style="${wa ? '' : 'padding:11px'}">
+      <h4 style="font-size:.92em;margin:0 0 6px">Doctor's Care Plan <span class="pill g">Signed ✓</span></h4>
+      <p style="margin:0 0 6px;font-size:.86em">${outside ? 'Buying outside does not change the prescription, care plan, or access to follow-up.' : 'Same care plan available in Patient App and WhatsApp.'}</p>
+      ${meds.map((m, i) => `<div style="font-size:.85em;margin-top:4px"><b>${i + 1}. ${m.name}</b><div class="muted">${m.dose}</div></div>`).join('')}
+      <div class="note" style="font-size:.82em;margin-top:8px">
+        <b>Home Instructions:</b> Follow Dr. Arvind's signed schedule, stay hydrated, and watch for warning signs (persistent vomiting, severe pain, bleeding, or drowsiness).<br>
+        <b>Review:</b> Tue, 15 Dec 2026 • 10:30 AM
       </div>
-      <div class="note" style="font-size:.84em">
-        <b>⚠️ Return Immediately If:</b> Persistent vomiting, severe abdominal pain, bleeding gums/nose, or extreme drowsiness.<br>
-        <b>📅 Booked Review:</b> Tuesday, 15 Dec 2026 • 10:30 AM
-      </div>
-      <div class="card" style="padding:11px">
-        <div style="font-size:.86em;font-weight:700;margin-bottom:7px">${I18N.day3[S.lang]}</div>
-        <div class="chips">
-          <button class="chip ${S.day3Check === 'better' ? 'sel' : ''}" data-d3="better">Better</button>
-          <button class="chip ${S.day3Check === 'same' ? 'sel' : ''}" data-d3="same">Same</button>
-          <button class="chip ${S.day3Check === 'worse' ? 'sel' : ''}" data-d3="worse" style="${S.day3Check === 'worse' ? 'background:var(--red);border-color:var(--red)' : 'border-color:var(--red);color:var(--red)'}">Worse</button>
-        </div>
-        ${S.day3Check === 'worse' ? `<div class="danger" style="margin-top:8px"><b>Nurse Alerted:</b> Calling Divya within <b>30 minutes</b>. Visit ER immediately if severe.</div>` : ''}
-        ${S.day3Check && S.day3Check !== 'worse' ? `<div class="ok" style="margin-top:8px">Great to hear! Review confirmed for 15 Dec 2026.</div>` : ''}
-      </div>`;
-  } else {
-    body = `
-      ${tabs}
-      <div class="wa-bg">
-        <div class="wa-msg">
-          <b>${I18N.waGreet[S.lang]}</b><br>
-          Raghavan's visit with <b>Dr. Arvind Menon</b> is complete.<br>
-          <b>Medicines:</b> ${meds.map(m => m.name).join(', ')}.<br>
-          <b>Review:</b> Tue, 15 Dec 2026 • 10:30 AM.
-        </div>
-        ${isPos ? `
-          <div class="wa-msg out">
-            <b>📋 Lab Report Ready (Dengue NS1: POSITIVE)</b><br>
-            <b>📊 Good News:</b> ${I18N.reassure[S.lang]}<br>
-            <b>💊 Updated Rx:</b> ${meds.map(m => m.name).join(', ')}.<br>
-            <b>⚠️ Red Flags:</b> Persistent vomiting, severe stomach pain, bleeding.
-          </div>` : ''}
-        <div class="wa-msg">
-          <b>${I18N.day3[S.lang]}</b>
-          <div class="chips" style="margin-top:6px">
-            <button class="chip ${S.day3Check === 'better' ? 'sel' : ''}" data-d3="better">Better</button>
-            <button class="chip ${S.day3Check === 'same' ? 'sel' : ''}" data-d3="same">Same</button>
-            <button class="chip ${S.day3Check === 'worse' ? 'sel' : ''}" data-d3="worse">Worse</button>
-          </div>
-        </div>
-        ${S.day3Check === 'worse' ? `<div class="wa-msg out" style="background:#FEE2E2;border-color:#FCA5A5"><b>Nurse Alerted:</b> Calling Divya within 30 mins.</div>` : ''}
-      </div>`;
-  }
+    </div>`;
 
-  phone('Patient App & WhatsApp', 'Raghavan S. • Caregiver: Divya (Local languages / EN)', body, `<span class="pill g">Live</span>`);
+  const day3Card = `
+    <div class="${wa ? 'wa-msg' : 'card'}" style="${wa ? '' : 'padding:11px'}">
+      <div style="font-size:.86em;font-weight:700;margin-bottom:7px">${I18N.day3[S.lang]}</div>
+      <div class="chips">
+        <button class="chip ${S.day3Check === 'better' ? 'sel' : ''}" data-d3="better">Better</button>
+        <button class="chip ${S.day3Check === 'same' ? 'sel' : ''}" data-d3="same">Same</button>
+        <button class="chip ${S.day3Check === 'worse' ? 'sel' : ''}" data-d3="worse" style="${S.day3Check === 'worse' ? 'background:var(--red);border-color:var(--red)' : 'border-color:var(--red);color:var(--red)'}">Worse</button>
+      </div>
+      ${status ? `<div class="${S.day3Check === 'worse' ? 'danger' : 'ok'}" role="status" style="margin-top:8px">${status}</div>` : ''}
+    </div>`;
+
+  const body = `
+    ${tabs}
+    ${wa ? `<div class="wa-bg"><div class="wa-msg"><b>${I18N.waGreet[S.lang]}</b><br>Raghavan's visit with <b>Dr. Arvind Menon</b> is complete.</div>${planCard}${day3Card}</div>` : `${planCard}${day3Card}`}
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost sm" data-persona="nurse" style="flex:1">View nurse desk</button>
+      <button class="btn sm" id="toStep10" style="flex:1">See impact →</button>
+    </div>`;
+
+  phone('Care Plan & Follow-Up', 'Raghavan S. • Caregiver: Divya (Local languages / EN)', body, `<span class="pill g">Live</span>`);
   $('#tabApp').onclick = () => { S.mobileTab = 'app'; render(); };
   $('#tabWa').onclick = () => { S.mobileTab = 'wa'; render(); };
+  $('#toStep10').onclick = () => { S.step = 10; render(); };
   document.querySelectorAll('[data-d3]').forEach(b => b.onclick = () => { S.day3Check = b.dataset.d3; notifyWorkflowChanged(); render(); });
 }
 
@@ -1386,26 +1382,20 @@ function step9FollowUp() {
    ============================================================================ */
 function step10Results() {
   const v = S.opdVol;
-  const hrsSaved = Math.round((v * 47.2) / 60);
-  const netGain = (78.75 * (v / 500)).toFixed(1);
-  desk('OPD 2030 • Clinical & Financial Impact', 'Based on 1,000 hospital visits', `
-    <div class="kpi four">
-      <div><strong>50.5m</strong>down from 97.7 min</div>
-      <div><strong>2.2m</strong>down from 5.9 min paperwork</div>
-      <div><strong>₹78.75L/yr</strong>annual net gain</div>
-      <div><strong>4.5 mo</strong>payback time</div>
+  const hrsSaved = Math.round((v * STAGE5.saved) / 60);
+  desk('Pharmacy & OPD Impact', 'Baseline vs. CareFlow simulation · 1,000 visits', `
+    <div class="kpi three">
+      <div><strong>${STAGE5.pharmacy}</strong>Average pharmacy wait</div>
+      <div><strong>${STAGE5.capture}</strong>Visits using hospital pharmacy</div>
+      <div><strong>${STAGE5.visit}</strong>Average full visit time</div>
     </div>
+    <div class="ok"><b>About 47 minutes saved per visit on average.</b> Average doctor clinical exam time stays protected at <b>${STAGE5.exam}</b>.</div>
     <div class="card">
-      <h4>Hospital Scale Simulator <span class="pill t">${v} OPD visits/day</span></h4>
+      <h4>Daily Volume Projection <span class="pill t">${v} OPD visits/day</span></h4>
       <input type="range" id="volSlider" min="200" max="1500" step="50" value="${v}" style="width:100%;accent-color:var(--teal);margin:8px 0">
-      <div class="grid3" style="font-size:.9em">
-        <div><b>~${hrsSaved} hrs/day</b><br><span class="muted">Patient waiting hours saved</span></div>
-        <div><b>~${Math.round(v * 0.07)} visits/day</b><br><span class="muted">Extra doctor capacity unlocked</span></div>
-        <div><b>~₹${netGain} Lakh/yr</b><br><span class="muted">Projected net contribution</span></div>
-      </div>
+      <p style="margin:6px 0 0">Projected patient-hours saved per day: <b>~${hrsSaved} patient-hours/day</b> <span class="muted">(${v} × 47.1956 ÷ 60)</span></p>
+      <p class="muted" style="margin:4px 0 0;font-size:.86em">This is a modelled projection from the merged 1,000-visit dataset, not a measured live hospital result. Validate in a supervised pilot before scaling.</p>
     </div>
-    <p class="muted" style="margin:0;font-size:.85em">Note: Scale simulator figures are modelled projections from our 1,000-visit dataset (20.7 → 3.4m pharmacy wait; 83.1% → 94.5% capture), not measured live hospital results.</p>
-    <div class="ok"><b>Nothing to replace:</b> It works with the hospital's existing software. It costs ₹26 lakh to set up and ₹9 lakh a year to run. Raghavan &amp; Divya are home in under 55 minutes with medicines in hand and zero repeat queues.</div>
   `);
   $('#volSlider').oninput = e => { S.opdVol = +e.target.value; notifyWorkflowChanged(); render(); $('#volSlider').focus(); };
 }

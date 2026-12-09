@@ -282,40 +282,40 @@ function getGraph() {
     return g;
   }
   if (s === 8) {
+    const here = S.pharmacyChoice === 'hospital';
     const out = S.pharmacyChoice === 'outside';
+    const chosen = here || out;
     return { nodes: [
-      nd('n1', 'rule', '📥', 'Signed prescription', `${getActiveMeds().length} active medicines`, 0, 1),
-      nd('n2', 'decision', '🏥', 'Buying here?', out ? 'Divya chose Buy Outside' : 'Divya chose Counter #P-14', 1, 1),
-      nd('n3', 'agent', '💬', 'Outside Rx + Care Plan', 'Zero pharmacy fee; same follow-up', 2, 0, out ? 'done' : 'dim'),
-      nd('n4', 'rule', '📦', 'Pre-pack at #P-14', 'Ready in 2 min while Dad sits', 2, 2, out ? 'dim' : 'done'),
-      nd('n5', 'rule', '🧾', 'One unified bill', out ? 'Consult only (₹600)' : 'Consult + medicines', 3, 1),
-      nd('n6', 'human', '💳', 'Divya pays by UPI', S.paid ? 'Paid ✓' : 'Waiting for UPI tap', 4, 1, S.paid ? 'done' : 'hitl'),
-      nd('n7', 'end', '🎉', out ? 'Care plan active' : 'Bag handed over', out ? 'Same follow-up either way' : '2 min, Raghavan stays seated', 5, 1, S.paid || out ? 'done' : 'idle')
-    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'Outside', !out), ed('n2', 'n4', 'Pick up', out), ed('n3', 'n5', '', !out), ed('n4', 'n5', '', out), ed('n5', 'n6'), ed('n6', 'n7')] };
+      nd('n1', 'trigger', '📝', 'Signed prescription', `${getActiveMeds().length} doctor-approved items`, 0, 1),
+      nd('n2', 'rule', '📦', 'Check stock', 'Pharmacy inventory rule', 1, 1),
+      nd('n3', 'decision', '❓', 'Divya chooses', here ? 'Pick up here' : out ? 'Buy outside' : "Waiting for Divya's choice", 2, 1, chosen ? 'done' : 'hitl'),
+      nd('n4', 'human', '💊', 'Pharmacist prepares bag', S.paid ? 'Simulated UPI paid ✓' : 'Prepares bag at Counter P-14', 3, 0, out ? 'dim' : here ? (S.paid ? 'done' : 'hitl') : 'idle'),
+      nd('n5', 'end', '🏪', 'No hospital pharmacy payment', 'Buy at pharmacy of choice', 3, 2, here ? 'dim' : out ? 'done' : 'idle'),
+      nd('n6', 'rule', '💬', 'Same care plan & follow-up', 'Available either way', 4, 1, (out || S.paid) ? 'done' : 'idle')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4', 'Pick up here', out), ed('n3', 'n5', 'Buy outside', here), ed('n4', 'n6', '', out), ed('n5', 'n6', '', here)] };
   }
   if (s === 9) {
-    const d = S.day3Check, pos = S.optionalLab && S.labResult === 'positive';
+    const d = S.day3Check;
     const br = v => !d ? 'idle' : d === v ? (v === 'worse' ? 'hitl' : 'done') : 'dim';
     const dm = v => !!d && d !== v;
     return { nodes: [
-      nd('n1', 'agent', '📝', 'Build care plan', 'Medicines, warning signs, review date', 0, 1),
-      nd('n2', 'rule', '📊', 'Recovery insight', pos ? '96% recover in 5–7 days nearby' : 'Standard guidance', 1, 1),
-      nd('n3', 'agent', '💬', 'WhatsApp + App', 'Local languages & English', 2, 1),
-      nd('n4', 'agent', '⏰', 'Day-3 check-in', 'Asks how Raghavan feels', 3, 1, d ? 'done' : 'active'),
-      nd('n5', 'decision', '🙂', 'How is he?', d ? `Reply: ${d}` : 'Waiting for Divya', 4, 1, d ? 'done' : 'idle'),
-      nd('n6', 'end', '✅', 'Case closed', 'Recovering well', 5, 0, br('better')),
-      nd('n7', 'rule', '🔁', 'Re-check on Day 5', 'Same as before', 5, 1, br('same')),
-      nd('n8', 'human', '📞', 'Nurse calls in 30 min', 'Escalated at once', 5, 2, br('worse'))
-    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4'), ed('n4', 'n5'), ed('n5', 'n6', 'Better', dm('better')), ed('n5', 'n7', 'Same', dm('same')), ed('n5', 'n8', 'Worse', dm('worse'))] };
+      nd('n1', 'rule', '💬', 'Share care plan', 'App & WhatsApp', 0, 1),
+      nd('n2', 'rule', '⏰', 'Day 3 check-in', 'Scheduled reminder rule', 1, 1),
+      nd('n3', 'decision', '🙂', 'Divya replies', d ? `Reply: ${d}` : 'Waiting for reply', 2, 1, d ? 'done' : 'hitl'),
+      nd('n4', 'end', '✅', 'Record reply', 'Better', 3, 0, br('better')),
+      nd('n5', 'rule', '🔁', 'Day 5 check-in', 'Same (scheduled in demo)', 3, 1, br('same')),
+      nd('n6', 'human', '🩺', 'Nurse reviews', 'Worse — nurse decides next step', 3, 2, br('worse'))
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4', 'Better', dm('better')), ed('n3', 'n5', 'Same', dm('same')), ed('n3', 'n6', 'Worse', dm('worse'))] };
   }
   if (s === 10) {
     return { nodes: [
-      nd('n1', 'rule', '📊', 'Measure every visit', '1,000-visit baseline vs OPD 2030', 0, 1),
-      nd('n2', 'agent', '🧮', 'Impact Calculator', `${S.opdVol} visits a day`, 1, 1),
-      nd('n3', 'decision', '💰', 'Payback under 6 months?', 'Yes: 4.5 months', 2, 1),
-      nd('n4', 'rule', '🚀', 'Scale to all OPDs', `~₹${(78.75 * S.opdVol / 500).toFixed(1)}L a year`, 3, 0),
-      nd('n5', 'human', '🔧', 'Tune with the team', 'Only if targets are missed', 3, 2, 'dim')
-    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4', 'Yes'), ed('n3', 'n5', 'No', true)] };
+      nd('n1', 'trigger', '📊', 'Merged 1,000-visit dataset', 'Baseline & simulation inputs', 0, 1),
+      nd('n2', 'rule', '🧮', 'Compare baseline vs simulation', `${S.opdVol} visits/day projection`, 1, 1),
+      nd('n3', 'rule', '💊', 'Pharmacy wait', STAGE5.pharmacy, 2, 0),
+      nd('n4', 'rule', '🏥', 'Hospital pharmacy use', STAGE5.capture, 2, 1),
+      nd('n5', 'rule', '⏱️', 'Full visit time', `${STAGE5.visit} (exam ${STAGE5.exam})`, 2, 2),
+      nd('n6', 'human', '🧪', 'Validate in a pilot', 'A/B pilot & safety gates before scale', 3, 1, 'hitl')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n2', 'n4'), ed('n2', 'n5'), ed('n3', 'n6'), ed('n4', 'n6'), ed('n5', 'n6')] };
   }
   return { nodes: [
     nd('n1', 'trigger', '🗣️', 'Voice and WhatsApp', 'Local languages & English', 0, 0),
@@ -593,86 +593,84 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 5: PHARMACY, HOME & ROI ---------------- */
-  { stage: 4, tag: 'Stage 5 · Problem Today', src: 'Source: OPD 2030 Dataset (n = 1,000: 20.7m pharmacy wait; in-stock capture 86.2% vs stock-out 47.5% at 28m wait; baseline CSAT 3.04 / 5).', say: 'The last mile is where hospitals lose 15 to 20% of pharmacy sales. Exhausted families face a 20-minute pharmacy line, get turned away for out-of-stock brands—cutting capture to 47.5%—and go home anxious, forgetting half the verbal instructions.',
+  { stage: 4, tag: 'Stage 5 · Pharmacy Wait', src: 'Source: OPD 2030 Dataset (n = 1,000: 20.7m avg pharmacy wait; 83.1% baseline in-house pharmacy capture).', say: 'The consultation is over, but the waiting is not. Divya still has to queue for medicines. If an item is unavailable, the family may need another stop—and the hospital misses a chance to fill the prescription in-house.',
     html: () => `<div class="sl">
-      ${stageKick(5, 'Pharmacy & Home · The Problem Today')}
+      ${stageKick(5, 'Pharmacy · The Problem Today')}
       <div class="story-grid">
         <div class="story-copy">
-          <h2 class="hh rv" ${rv(.1)}>Exhausted at the counter. <em class="r">Anxious at home.</em></h2>
-          ${dual('Patient View (Fatigue & Fear)', [
-            '<b>20.7-min</b> pharmacy queue at the end of a long visit',
-            'Turned away for out-of-stock brands—hunting outside shops',
-            'Forget verbal instructions & panic if a lab test turns positive'
-          ], 'Hospital View (Revenue Leakage)', [
-            '<b>15–20%</b> of pharmacy revenue walks out the door',
-            'Stock-outs slash capture from <b>86.2% → 47.5%</b> (28m wait)',
-            'Low patient satisfaction (<b>3.04 / 5</b>) hurts repeat visits'
+          <h2 class="hh rv" ${rv(.1)}>The consultation is over.<br><em class="r">The waiting isn't.</em></h2>
+          ${dual('Patient View', [
+            'Divya still has to queue for medicines after a long visit',
+            'If an item is unavailable, the family may need another stop',
+            'Tired caregivers easily miss instructions after leaving'
+          ], 'Hospital View', [
+            'Average pharmacy wait today: <b>20.7 minutes</b>',
+            'When brands are out of stock, families walk outside',
+            'The hospital misses a chance to fill the prescription in-house'
           ], 'prob', .2)}
         </div>
-        ${photo('pharmacy_queue.jpg', 'Long pharmacy queues drive families away & leak hospital revenue')}
+        ${photo('pharmacy_queue.jpg', 'Even after seeing the doctor, families face another queue for medicines')}
       </div>
     </div>` },
 
-  { stage: 4, tag: 'Stage 5 · CareFlow Solution', src: 'Basis: In-cabin swap + #P-14 pre-pack simulation (stock-out capture 47.5% → 82.5%; overall 83.1% → 94.5%); care plan stays active if bought outside.', say: 'With CareFlow, stock is swapped inside the cabin, so the order goes straight to Senior Counter P-14. Divya picks up a pre-packed bag in 2 minutes while Dad stays seated, and receives a calm local-language WhatsApp care plan with a Day-3 nurse check-in.',
+  { stage: 4, tag: 'Stage 5 · Two Choices', src: 'Basis: Patient-choice pharmacy flow — buying outside never changes the prescription, care plan, or access to follow-up.', say: 'One prescription, two ways to get medicines. Pick up here: the pharmacist checks stock and prepares the bag, and Divya collects it while Raghavan stays seated. Buy outside: Divya keeps the signed prescription, care plan, and follow-up. Let us open the pharmacy demo.',
     html: () => `<div class="sl">
-      ${stageKick(5, 'Pharmacy & Home · CareFlow Solution')}
+      ${stageKick(5, 'Pharmacy · One Prescription, Two Ways')}
       <div class="story-grid">
         <div class="story-copy">
-          <h2 class="hh rv" ${rv(.1)}>Pre-packed in 2 minutes.<br><em>Calm recovery in local languages.</em></h2>
-          ${dual('Patient Experience', [
-            'Pre-packed at Senior Counter #P-14 in <b>2 min</b> while Dad stays seated',
-            'One unified UPI bill—no running between billing &amp; pharmacy',
-            'Local-language WhatsApp plan: <i>“96% recover in 5–7 days”</i> + Day-3 check-in'
-          ], 'Hospital Value & Revenue', [
-            'Stock-out capture recovers: <b>47.5% → 82.5%</b> (+35 pp)',
-            'Overall in-house pharmacy capture lifts: <b>83.1% → 94.5%</b>',
-            'Recovers <b>+₹52.5 Lakh/yr</b> in retained pharmacy sales'
+          <h2 class="hh rv" ${rv(.1)}>One prescription.<br><em>Two ways to get medicines.</em></h2>
+          ${dual('Pick Up Here (Counter P-14)', [
+            'Pharmacist checks live stock and prepares the bag',
+            'Divya collects it while Raghavan stays comfortably seated',
+            'Simple unified bill with simulated UPI checkout'
+          ], 'Buy Outside (Patient Choice)', [
+            'Divya keeps the exact same signed prescription',
+            'Zero hospital pharmacy charge or lock-in',
+            'Full home care plan &amp; Day-3 follow-up stay available'
           ], 'sol', .2)}
-          ${demoBtn('Live Demo: Pharmacy & Home')}
+          ${demoBtn('Open pharmacy demo')}
         </div>
-        ${photo('pharmacy_pickup.jpg', 'Pre-packed bag in 2 minutes while Dad rests comfortably')}
+        ${photo('pharmacy_pickup.jpg', 'Prepared bag ready at Counter P-14 while Raghavan stays seated')}
       </div>
     </div>` },
 
-  { stage: 4, tag: 'End-to-End Impact', src: 'Source: Stage simulation on n = 1,000 visits (Check-in −12.6m, Lobby −12.3m, Triage −1.3m, Paperwork −3.7m, Pharmacy −17.3m; 3.9m exam untouched).', say: 'Put all five stages together. Every single patient gets 47 minutes of their life back—dropping total hospital time from 97.7 minutes to 50.5 minutes, while keeping the 3.9-minute doctor exam 100% protected.',
+  { stage: 4, tag: 'Stage 5 · Pharmacy Impact', src: 'Caption: Baseline vs. simulation, based on the merged 1,000-visit dataset.', say: 'Less time in the queue, and more prescriptions filled here. In our 1,000-visit simulation, average pharmacy wait drops from 20.7 to 3.4 minutes, and visits using the hospital pharmacy rise from 83.1 to 94.5 percent.',
     html: () => `<div class="sl">
-      ${stageKick(5, 'End-to-End Impact · Time Given Back')}
-      <h2 class="hh rv" ${rv(.1)}>47 minutes given back<br><em>to every patient.</em></h2>
+      ${stageKick(5, 'Pharmacy Impact · Merged 1,000-Visit Dataset')}
+      <h2 class="hh rv" ${rv(.1)}>Less time in the queue.<br><em>More prescriptions filled here.</em></h2>
+      <div class="mts" style="--n:2">
+        ${mt('Average pharmacy wait', '20.7 min', '3.4', .25, ' min')}
+        ${mt('Visits using hospital pharmacy', '83.1%', '94.5%', .45)}
+      </div>
+      <div class="ins rv" ${rv(.65)}><p style="margin:0">📊 <b>Baseline vs. simulation, based on the merged 1,000-visit dataset.</b> Modeled operational impact—not yet measured in a live hospital.</p></div>
+    </div>` },
+
+  { stage: 4, tag: 'End-to-End Impact & Rollout', src: 'Source: All-five-stage simulation on n = 1,000 OPD visits (97.7 → 50.5m full visit; 3.9m exam untouched); validated via progressive A/B pilot.', say: 'Across all five stages—not pharmacy alone—patients save about 47 minutes per visit on average, bringing the full visit from 97.7 to 50.5 minutes while keeping average doctor exam time at 3.9 minutes. And we validate this safely through a progressive A/B rollout before scaling hospital-wide.',
+    html: () => `<div class="sl">
+      ${stageKick(5, 'All Five Stages · Modeled Impact & Rollout')}
+      <h2 class="hh rv" ${rv(.1)}>About 47 minutes saved<br><em>per visit on average.</em></h2>
       <div class="hbars">
         ${BASE_SEG.filter(s => s[0] !== 'Doctor exam').map((s, i) => {
           const to = { 'Check-in': 2.3, 'Lobby queue': 35.4, 'Triage': 3.3, 'Paperwork': 2.2, 'Pharmacy': 3.4 }[s[0]];
           const saved = +(s[1] - to).toFixed(1);
-          return bar(s[0], `${s[1]} → ${to} min`, Math.max(12, saved / 17.3 * 100), `−${saved} min`, CT, .2 + i * .1);
+          return bar(s[0], `${s[1]} → ${to} min`, Math.max(12, saved / 17.3 * 100), `−${saved} min`, CT, .15 + i * .08);
         }).join('')}
       </div>
-      <div class="nums rv" ${rv(.8)}><div class="num"><b class="t">97.7 → 50.5 min</b><span>start to finish (−48% faster, 3.9m doctor exam untouched)</span></div></div>
+      <div class="ins rv" ${rv(.65)}><p style="margin:0">⏱️ <b>Full visit: 97.7 → 50.5 min</b> (average doctor exam stays at <b>3.9 min</b>; modelled impact of all five stages, not pharmacy alone).<br>🚀 <b>Progressive A/B Rollout:</b> Wk 1–4 A/B pilot (1 wing, shadow mode) → Wk 5–12 stage rollout (safety gates &amp; instant rollback) → Mo 4+ hospital-wide guardrail dashboard.</p></div>
     </div>` },
 
-  { stage: 4, tag: 'Business Value & ROI', src: 'Basis: Scale-free % lifts from n = 1,000 simulation; rupee benchmark modelled at 500 OPD/day × 300 days/yr (₹26L setup, ₹9L/yr Opex → ~₹78.75L/yr net).', say: 'Because every hospital is a different size, we measure impact in scale-free percentages first: 48 percent faster visits, 7 percent extra doctor capacity, an 11.4 point jump in pharmacy capture, and 43 percent higher patient satisfaction. Applied to a typical 500-OPD-a-day hospital, that projects roughly 78.75 lakh a year in net contribution and a 4.5-month payback—verified through our A/B pilot before full rollout.',
-    html: () => `<div class="sl">
-      ${stageKick(5, 'Business Value, ROI & Rollout')}
-      <h2 class="hh rv" ${rv(.1)}>Percentage-first impact.<br><em>Scales to any hospital size.</em></h2>
-      <div class="mts" style="--n:4">
-        <div class="mt" ${rv(.2)}><label>End-to-end visit time</label><div class="to">−48%</div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">97.7 → 50.5 min (exam protected)</div></div>
-        <div class="mt" ${rv(.35)}><label>Extra doctor capacity</label><div class="to">+7%</div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">From −62% cabin paperwork</div></div>
-        <div class="mt" ${rv(.5)}><label>Pharmacy capture</label><div class="to">+11.4<small> pp</small></div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">83.1% → 94.5% in-house</div></div>
-        <div class="mt" ${rv(.65)}><label>Patient satisfaction</label><div class="to">+43%</div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">CSAT 3.04 → 4.35 / 5</div></div>
-      </div>
-      <div class="ins rv" ${rv(.8)}><p style="margin:0">📊 <b>500-OPD/day Benchmark:</b> Projects <b>~₹78.75L/yr net gain</b> (after ₹9L/yr Opex) &amp; <b>~4.5-month payback</b> on ₹26L setup.<br>🚀 <b>Whole-System Progressive Rollout:</b> Wk 1–4 A/B pilot (1 wing, shadow mode) → Wk 5–12 stage rollout (safety gates &amp; instant rollback) → Mo 4+ hospital-wide with live guardrail dashboard (exam ≥ 3.9m, Rx error &lt;0.5%).</p></div>
-    </div>` },
-
-  /* ---------------- 14. CLOSE ---------------- */
-  { stage: 4, tag: 'Closing', src: 'OPD 2030 · CareFlow — Figures from n = 1,000 modelled dataset & published Indian OPD studies (Datta IJCM 2024; Oikonomidi JAMIA 2023).', say: 'Raghavan and Divya are back home in under an hour—medicines in hand, instructions in local languages, and zero repeat lines. Same doctors, same paper pad—we just gave patients their time back. Thank you, we are happy to take questions.',
+  /* ---------------- 16. CLOSE ---------------- */
+  { stage: 4, tag: 'Closing', src: 'OPD 2030 · CareFlow — Baseline vs. simulation on merged 1,000-visit dataset & published Indian OPD benchmarks.', say: 'The visit ends with a clear plan. Divya knows where to get the medicines, what to do at home, and how to flag a concern. Less waiting. Same exam time. Follow-up either way. Thank you.',
     html: () => `<div class="sl">
       <div class="story-grid">
         <div class="story-copy">
           <div class="kick rv">OPD 2030 · CareFlow</div>
-          <h1 class="mega rv" ${rv(.1)} style="font-size:clamp(32px,5vw,76px)">Home in <em>under an hour.</em></h1>
-          <p class="sub rv" ${rv(.25)}>Medicines in hand. Instructions in local languages. Zero repeat lines.</p>
-          <p class="sub rv" ${rv(.4)}><b>Same doctors. Same paper pad. Time given back to every patient.</b></p>
+          <h1 class="mega rv" ${rv(.1)} style="font-size:clamp(30px,4.6vw,68px)">The visit ends with<br><em>a clear plan.</em></h1>
+          <p class="sub rv" ${rv(.25)}>Divya knows where to get the medicines, what to do at home, and how to flag a concern.</p>
+          <p class="sub rv" ${rv(.4)}><b>Less waiting. Same exam time. Follow-up either way.</b></p>
           <p class="sub rv" ${rv(.55)} style="margin-top:1vh;color:var(--tl);font-weight:700">Thank you. Questions?</p>
         </div>
-        ${photo('home_calm.jpg', 'Back home in under an hour—calm, clear, and cared for')}
+        ${photo('home_calm.jpg', 'Less waiting. Same exam time. Follow-up either way.')}
       </div>
     </div>` }
 ];
