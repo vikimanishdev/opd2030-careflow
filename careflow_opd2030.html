@@ -798,6 +798,22 @@ body[data-view=demo]:has(.phone) .way-global{display:none}
 .steps{gap:4px;padding:8px 14px;justify-content:center}
 .steps button{padding:5px 9px;font-size:11.8px}
 .way-global{bottom:70px;right:18px}
+
+/* Slide 1 cinematic blurred top-view hospital background */
+.sl.hero-bg{position:relative;min-height:100%;overflow:hidden}
+.sl.hero-bg::before{
+  content:'';position:absolute;inset:-14px;z-index:0;
+  background:url('images/hero_topview.jpg') center/cover no-repeat;
+  filter:blur(2.5px) saturate(.95);
+  opacity:.42;
+  transform:scale(1.03);
+}
+.sl.hero-bg::after{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse 68% 62% at 50% 50%, rgba(247,250,251,.84) 0%, rgba(247,250,251,.55) 68%, rgba(247,250,251,.36) 100%);
+}
+.sl.hero-bg > *{position:relative;z-index:1}
+.sl.hero-bg .team span{background:rgba(255,255,255,.88);backdrop-filter:blur(6px)}
 </style>
 </head>
 <body>
@@ -2574,7 +2590,7 @@ const dual = (pTitle, pList, hTitle, hList, mode = 'prob', d = .2) => `
 const SLIDES = [
   /* ---------------- INTRO (3 SLIDES) ---------------- */
   { stage: -1, tag: 'Introduction', say: 'Hello everyone. In the next 15 minutes, we will share a real healthcare problem we studied, how CareFlow fixes it with AI agents, and walk one patient—Raghavan, 72—through all five stages live.',
-    html: () => `<div class="sl center">
+    html: () => `<div class="sl center hero-bg">
       <div class="kick rv">OPD 2030 · CareFlow</div>
       <h1 class="mega rv" ${rv(.1)}>4 minutes of care.<br><em>90 minutes of waiting.</em></h1>
       <p class="sub rv" ${rv(.25)}>CareFlow uses AI agents to give patients their time back—without changing how doctors work.</p>

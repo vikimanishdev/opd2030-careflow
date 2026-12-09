@@ -285,3 +285,19 @@ body[data-view=demo]:has(.phone) .way-global{display:none}
 .steps{gap:4px;padding:8px 14px;justify-content:center}
 .steps button{padding:5px 9px;font-size:11.8px}
 .way-global{bottom:70px;right:18px}
+
+/* Slide 1 cinematic blurred top-view hospital background */
+.sl.hero-bg{position:relative;min-height:100%;overflow:hidden}
+.sl.hero-bg::before{
+  content:'';position:absolute;inset:-14px;z-index:0;
+  background:url('images/hero_topview.jpg') center/cover no-repeat;
+  filter:blur(2.5px) saturate(.95);
+  opacity:.42;
+  transform:scale(1.03);
+}
+.sl.hero-bg::after{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse 68% 62% at 50% 50%, rgba(247,250,251,.84) 0%, rgba(247,250,251,.55) 68%, rgba(247,250,251,.36) 100%);
+}
+.sl.hero-bg > *{position:relative;z-index:1}
+.sl.hero-bg .team span{background:rgba(255,255,255,.88);backdrop-filter:blur(6px)}

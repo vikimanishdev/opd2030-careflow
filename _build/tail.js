@@ -385,7 +385,7 @@ const dual = (pTitle, pList, hTitle, hList, mode = 'prob', d = .2) => `
 const SLIDES = [
   /* ---------------- INTRO (3 SLIDES) ---------------- */
   { stage: -1, tag: 'Introduction', say: 'Hello everyone. In the next 15 minutes, we will share a real healthcare problem we studied, how CareFlow fixes it with AI agents, and walk one patient—Raghavan, 72—through all five stages live.',
-    html: () => `<div class="sl center">
+    html: () => `<div class="sl center hero-bg">
       <div class="kick rv">OPD 2030 · CareFlow</div>
       <h1 class="mega rv" ${rv(.1)}>4 minutes of care.<br><em>90 minutes of waiting.</em></h1>
       <p class="sub rv" ${rv(.25)}>CareFlow uses AI agents to give patients their time back—without changing how doctors work.</p>
