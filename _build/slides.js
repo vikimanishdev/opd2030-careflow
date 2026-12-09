@@ -203,7 +203,7 @@ const SLIDES = [
       </div>
     </div>` },
 
-  { stage: 3, tag: 'Stage 4 · CareFlow Solution & Rollout', say: 'Dr. Arvind keeps his paper pad and full eye contact. Nurse Meera snaps one photo—our AI reads it, swaps out-of-stock brands, runs a private dose check inside the hospital, and Dr. Arvind approves in one tap. Later, positive lab results update medicines remotely. And it plugs right into existing hospital software.',
+  { stage: 3, tag: 'Stage 4 · CareFlow Solution & Rollout', say: 'Dr. Arvind keeps his paper pad and full eye contact. Nurse Meera snaps one photo—our AI reads it, swaps out-of-stock brands, runs a private dose check inside the hospital, and Dr. Arvind approves in one tap. Later, positive lab results update medicines remotely. And instead of a risky big-bang launch, we roll out progressively: a 4-week A/B pilot in one OPD wing, stage-by-stage expansion with safety gates and instant rollback, and a live guardrail dashboard.',
     html: () => `<div class="sl">
       ${stageKick(4, 'Doctor & Lab · Solution & Plug-In Framework')}
       <h2 class="hh rv" ${rv(.1)}>Same paper pad. Zero typing.<br><em>Plugs right into existing software.</em></h2>
@@ -214,7 +214,7 @@ const SLIDES = [
       ], 'Hospital Value & Implementation', [
         'Paperwork cut 62% (<b>5.9m → 2.2m</b>); Rx errors <b>3.7% → &lt;0.5%</b>',
         'Unlocks <b>+35 extra OPD visits/day (+₹63 Lakh/yr)</b>',
-        '<b>Zero rip-and-replace:</b> 12-week supervised pilot (audit log &amp; rollback) → Extend → Scale'
+        '<b>Progressive A/B Rollout:</b> Wk 1–4 A/B pilot (1 wing, shadow mode) → Wk 5–12 stage rollout (safety gates &amp; instant rollback) → Mo 4+ scale with live guardrail dashboard'
       ], 'sol', .2)}
       ${demoBtn('Live Demo: Doctor & Lab')}
     </div>` },
@@ -275,16 +275,17 @@ const SLIDES = [
       <div class="nums rv" ${rv(.8)}><div class="num"><b class="t">97.7 → 50.5 min</b><span>start to finish (−48% faster, 3.9m doctor exam untouched)</span></div></div>
     </div>` },
 
-  { stage: 4, tag: 'Business Value & ROI', say: 'And financially, it pays for itself in four and a half months. Setup costs 26 lakh rupees and running costs 9 lakh a year—delivering 78.75 lakh in annual net gain and lifting patient satisfaction from 3.04 to 4.35 out of 5.',
+  { stage: 4, tag: 'Business Value & ROI', say: 'Because every hospital is a different size, we measure impact in scale-free percentages first: 48 percent faster visits, 7 percent extra doctor capacity, an 11.4 point jump in pharmacy capture, and 43 percent higher patient satisfaction. Applied to a typical 500-OPD-a-day hospital, that projects roughly 78.75 lakh a year in net contribution and a 4.5-month payback—verified through our A/B pilot before full rollout.',
     html: () => `<div class="sl">
-      ${stageKick(5, 'Business Value & ROI')}
-      <h2 class="hh rv" ${rv(.1)}>Costs ₹26 lakh.<br><em>Pays back in 4.5 months.</em></h2>
+      ${stageKick(5, 'Business Value & Measurable ROI')}
+      <h2 class="hh rv" ${rv(.1)}>Percentage-first impact.<br><em>Scales to any hospital size.</em></h2>
       <div class="mts" style="--n:4">
-        ${mt('Annual net gain', '₹9L/yr running cost', '₹78.75L', .2)}
-        ${mt('Patient satisfaction', '3.04 / 5', '4.35', .35, ' / 5')}
-        ${mt('Pharmacy capture', '83.1%', '94.5%', .5)}
-        ${mt('Slowest 1 in 10 visits', '150 min', '80', .65, ' min')}
+        <div class="mt" ${rv(.2)}><label>End-to-end visit time</label><div class="to">−48%</div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">97.7 → 50.5 min (exam protected)</div></div>
+        <div class="mt" ${rv(.35)}><label>Extra doctor capacity</label><div class="to">+7%</div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">From −62% cabin paperwork</div></div>
+        <div class="mt" ${rv(.5)}><label>Pharmacy capture</label><div class="to">+11.4<small> pp</small></div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">83.1% → 94.5% in-house</div></div>
+        <div class="mt" ${rv(.65)}><label>Patient satisfaction</label><div class="to">+43%</div><div class="muted" style="font-size:clamp(12px,1.1vw,15px)">CSAT 3.04 → 4.35 / 5</div></div>
       </div>
+      <div class="ins rv" ${rv(.8)}><p style="margin:0">📊 <b>Illustrative 500-OPD/day hospital benchmark:</b> Projects <b>~₹78.75L/yr net contribution</b> (after ₹9L/yr running cost) and <b>~4.5-month payback</b> on ₹26L setup — measured via controlled A/B pilot with safety guardrails (exam ≥ 3.9m, Rx error &lt;0.5%).</p></div>
     </div>` },
 
   /* ---------------- 14. CLOSE ---------------- */
