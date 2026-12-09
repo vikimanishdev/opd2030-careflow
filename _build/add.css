@@ -236,3 +236,21 @@ body:not([data-view=present]) #deck{display:none}
 .hmap-wrap svg{width:100%;height:auto;display:block;border-radius:10px;background:#fff}
 .hmap-leg{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11.5px;color:#475569;font-weight:600}
 .hmap-leg span{display:inline-flex;align-items:center;gap:4px}
+
+/* Jahnavi merge: Vitals steppers & Live Wait Range Bar */
+.vt.bad{background:#FEE2E2;border-color:#FCA5A5}.vt.bad b{color:#B91C1C}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+@media(max-width:720px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+.vcell{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:8px 9px;display:flex;flex-direction:column;gap:5px}
+.vcell.warn{border-color:#F59E0B;background:#FFFBEB}
+.vcell.bad{border-color:#DC2626;background:#FEF2F2}
+.vcell-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:var(--muted)}
+.vstep{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.vstep button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#F8FAFC;font:800 15px Inter;color:var(--ink);cursor:pointer;line-height:1}
+.vstep button:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.vstep button:disabled{opacity:.45;cursor:not-allowed}
+.vstep b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.wbox{background:#F8FAFC;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.wbar{height:8px;border-radius:999px;background:#E2E8F0;position:relative;overflow:hidden}
+.wbar i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--teal);transition:all .25s}
+.wbar b{position:absolute;top:0;bottom:0;border-radius:999px;background:rgba(15,118,110,.28);transition:all .25s}

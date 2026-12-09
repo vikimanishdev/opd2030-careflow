@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareFlow: Live Wait-Time Updates (Phone view)</title>
+<style>
+:root{--bg:#F3F6F8;--card:#fff;--ink:#14232B;--muted:#5B6B75;--line:#DCE3E8;--teal:#0F766E;--teal-d:#0B4F4A;--teal-l:#E3F4F1;--amber:#B45309;--amber-l:#FEF3C7;--red:#B91C1C;--red-l:#FEE2E2;--green:#15803D;--green-l:#DCFCE7;--purple:#5B3FB5;--purple-l:#EEE9FB;--blue:#1D4ED8;--blue-l:#DBEAFE;--fs:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:1.5}
+body.large{--fs:19px}
+header{background:var(--teal-d);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.01em}
+header .tag{font-size:13px;opacity:.88}
+header .spacer{flex:1}
+header label{font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.steps{display:flex;gap:6px;padding:12px 24px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.steps button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap;color:var(--muted);font-family:inherit;cursor:default}
+.steps button.done{background:var(--teal-l);color:var(--teal-d);border-color:#B9E3DD}
+.steps button.done::before{content:'\2713 '}
+.steps button.on{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:100%;width:36.4%;background:linear-gradient(90deg,var(--teal),#22C55E)}
+main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding:24px;max-width:1240px;margin:0 auto}
+@media(max-width:920px){main{grid-template-columns:1fr}}
+.stage{display:flex;justify-content:center;align-items:flex-start}
+.phone{width:360px;max-width:100%;background:#0f1a20;border-radius:36px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.phone .screen{background:#fff;border-radius:26px;height:640px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.phone .top{background:var(--teal);color:#fff;padding:14px 16px;font-weight:600}
+.phone .top small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.phone .body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+/* push notification */
+.push{position:absolute;top:8px;left:8px;right:8px;z-index:5;background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 10px 26px rgba(15,26,32,.25);display:flex;gap:10px;transform:translateY(-150%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
+.push.show{transform:translateY(0)}
+.push .ic{width:34px;height:34px;border-radius:9px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.push .hd{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.push b{display:block;font-size:.9em}
+.push p{margin:1px 0 0;font-size:.84em;color:#334155;line-height:1.35}
+/* wait card */
+.wait{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:14px;background:#fff;text-align:center}
+.wait.up{border-left-color:var(--amber)}.wait.down{border-left-color:var(--green)}.wait.now{border-left-color:var(--blue)}
+.lbl2{font-size:.74em;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.big{font-size:2.9em;font-weight:800;line-height:1;margin:6px 0 2px;color:var(--teal-d);font-variant-numeric:tabular-nums}
+.big small{font-size:.34em;font-weight:700;color:var(--muted);margin-left:4px}
+.big.bump{animation:pulse .5s ease}
+.chg{margin-top:6px}
+.range{margin:12px 2px 2px;text-align:left}
+.track{position:relative;height:8px;border-radius:999px;background:#E8EEF1}
+.track i{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),#5EEAD4);transition:left .5s,width .5s}
+.rl{display:flex;justify-content:space-between;font-size:.78em;color:var(--muted);margin-top:4px}
+.rl b{color:var(--ink)}
+.qdots{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.qdots span{width:28px;height:28px;border-radius:50%;background:#EEF2F4;color:var(--muted);font-size:.68em;font-weight:700;display:flex;align-items:center;justify-content:center}
+.qdots span.u{background:var(--red-l);color:var(--red)}
+.qdots span.me{background:var(--teal);color:#fff;width:34px}
+.qdots span.in{background:var(--green-l);color:var(--green)}
+.bub{max-width:88%;padding:10px 12px;border-radius:14px;font-size:.92em;background:#EEF2F4;align-self:flex-start;border-bottom-left-radius:4px}
+.bub .tm{font-size:.75em;color:var(--muted);float:right;margin-left:8px}
+.bub.new{background:var(--teal-l)}
+.sh{font-size:.74em;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin-top:4px}
+.card{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:12px;background:#fff}
+.card h4{margin:0 0 6px;font-size:.98em}
+.muted{color:var(--muted);font-size:.87em}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.76em;font-weight:600}
+.pill.g{background:var(--green-l);color:var(--green)}.pill.a{background:var(--amber-l);color:var(--amber)}.pill.r{background:var(--red-l);color:var(--red)}.pill.t{background:var(--teal-l);color:var(--teal-d)}.pill.b{background:var(--blue-l);color:var(--blue)}
+.btn{border:0;background:var(--teal);color:#fff;border-radius:10px;padding:10px 16px;font-size:.95em;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s,transform .05s}
+.btn:hover{background:var(--teal-d)}.btn:active{transform:scale(.97)}
+.btn[disabled]{background:#B8C4CB;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+.btn.ghost[disabled]{color:#94A3B8;border-color:#CBD5E1;background:#fff}
+.side{display:flex;flex-direction:column;gap:14px}
+.agent{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--purple);border-radius:14px;padding:16px}
+.agent .who{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--purple)}.dot.d{background:var(--blue)}
+.agent ul{margin:6px 0 0;padding-left:20px}.agent li{margin:3px 0}
+.lbl{font-size:.74em;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:10px;font-weight:600}
+.log{font-family:Consolas,monospace;font-size:12px;background:#0f1a20;color:#B7F2E6;border-radius:10px;padding:10px;line-height:1.55;overflow-x:auto}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 24px 24px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.ctrl .btn{min-width:130px}
+.ctrl .mid{color:var(--muted);font-size:.88em;text-align:center;flex:1}
+footer{padding:0 24px 28px;max-width:1240px;margin:0 auto;color:var(--muted);font-size:13px}
+button:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.bub,.card,.agent,.wait{animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>CareFlow</h1>
+  <span class="tag">AI-Led Experience Design &amp; Predictive Analytics for Hospital OPDs (2026 Blueprint)</span>
+  <span class="spacer"></span>
+  <button class="btn ghost" id="auto" style="padding:5px 12px;font-size:13px">Auto-play demo</button>
+  <label><input type="checkbox" id="lg"> Large text</label>
+</header>
+<nav class="steps" id="steps"></nav>
+<div class="prog"><i></i></div>
+<main>
+  <section class="stage">
+    <div class="phone"><div class="screen">
+      <div class="push" id="push" role="status" aria-live="polite"></div>
+      <div class="top">Live wait · Cardiology OPD<small>Queue tracker · Priya's phone</small></div>
+      <div class="body" id="pb"></div>
+    </div></div>
+  </section>
+  <aside class="side" id="side"></aside>
+</main>
+<div class="ctrl">
+  <button class="btn ghost" id="back">&larr; Back</button>
+  <span class="mid" id="mid"></span>
+  <button class="btn" id="next">Next update &rarr;</button>
+</div>
+<footer>All patients and numbers are made up for this demo. Wait times are predictions, shown as typical and worst case. Not medical advice.</footer>
+<script>
+const $ = s => document.querySelector(s);
+// Queue events. p50 = typical wait, p80 = worst case. q = queue ahead (u = urgent).
+const EV = [
+  { t:'10:05', name:'Checked in', p50:12, p80:17, q:['C-09','C-12','C-13'], inr:'C-11', dir:'',
+    title:'Mrs. Lakshmi is checked in', body:'Expected wait about 12 min (at most 17). 3 patients ahead.',
+    why:'QR pass scanned at reception.', log:'[mcp:checkin] scan=VALID token=C-14' },
+  { t:'10:09', name:'Doctor running slower', p50:18, p80:24, q:['C-09','C-12','C-13'], inr:'C-11', dir:'up',
+    title:'Wait updated: about 18 min', body:'The current consultation is taking longer than usual. At most 24 min.',
+    why:'Consult in room is running long, so the doctor’s pace slowed.', log:'[ml:wait] doc_pace=slower consult_now=14m' },
+  { t:'10:12', name:'Reception moves urgent patient up', p50:24, p80:30, q:['U-01','C-09','C-12','C-13'], inr:'C-11', urgent:true, dir:'up',
+    title:'Wait updated: about 24 min', body:'Staff moved an urgent patient ahead. Thank you for your patience. At most 30 min.',
+    why:'Human check: reception prioritised an urgent case.', log:'[reception] priority_override U-01 by=front_desk' },
+  { t:'10:21', name:'Two quick consultations', p50:6, p80:9, q:['C-13'], inr:'C-12', dir:'down',
+    title:'Good news: about 6 min now', body:'Queue moved faster. 1 patient ahead. At most 9 min.',
+    why:'Two consultations finished early.', log:'[ml:wait] q=1 consults_done=3 pace=faster' },
+  { t:'10:27', name:'Your turn', p50:0, p80:0, q:[], inr:'C-14', dir:'now',
+    title:'It’s Mrs. Lakshmi’s turn', body:'Please go to Dr. Meera Iyer’s room now. A staff member will help with the chair.',
+    why:'Previous patient finished.', log:'[queue] call_next=C-14 notify=family' }
+];
+const S = { i:0, shown:[0], timer:null, auto:null };
+
+function waitCard(e,prev){
+  const now = e.dir==='now';
+  const diff = prev ? e.p50-prev.p50 : 0;
+  const chg = !prev ? '<span class="pill t chg">Just now</span>'
+    : now ? '<span class="pill b chg">Go in now</span>'
+    : diff>0 ? `<span class="pill a chg">▲ ${diff} min longer</span>` : `<span class="pill g chg">▼ ${-diff} min shorter</span>`;
+  const max=35, l=e.p50/max*100, w=Math.max((e.p80-e.p50)/max*100,2);
+  const dots = e.q.map(x=>`<span class="${x.startsWith('U')?'u':''}" title="${x}">${x.startsWith('U')?'!':x.slice(2)}</span>`).join('')
+    + `<span class="me" title="You">You</span>`;
+  return `<div class="wait ${e.dir}">
+    <div class="lbl2">${now?'Status':'Expected wait'}</div>
+    ${now ? '<div class="big" style="font-size:2.2em;color:var(--blue)">Your turn</div>'
+          : `<div class="big" id="big">${e.p50}<small>min</small></div><div class="muted">At most <b>${e.p80} min</b></div>`}
+    ${chg}
+    ${now?'':`<div class="range"><div class="track"><i style="left:${l}%;width:${w}%"></i></div>
+      <div class="rl"><span>Typical <b>${e.p50}m</b></span><span>Worst case <b>${e.p80}m</b></span></div></div>`}
+    <div class="qdots" aria-label="Queue">${now?'':'<span class="in" title="In room">In</span>'}${now?'<span class="me">You</span>':dots}</div>
+    <div class="muted" style="margin-top:6px">${now?'Dr. Meera Iyer is ready':`${e.q.length} ahead · in room: ${e.inr}`}</div>
+  </div>`;
+}
+
+const STEPN=['0 Story','1 Book','2 Doctor & Slot','3 Visit Pass','4 Arrive','5 Consult','6 Lab & Area Watch','7 Prescription','8 Pharmacy','9 Follow-up','10 Results','11 Tech'];
+$('#steps').innerHTML=STEPN.map((n,i)=>`<button class="${i===4?'on':i<4?'done':''}" ${i===4?'aria-current="step"':''}>${n}</button>`).join('');
+
+function renderPhone(){
+  const e=EV[S.i], prev=S.i?EV[S.i-1]:null;
+  const msgs=S.shown.slice().reverse().map((k,j)=>`<div class="bub ${j===0?'new':''}"><span class="tm">${EV[k].t}</span><b>${EV[k].title}</b><br>${EV[k].body}</div>`).join('');
+  $('#pb').innerHTML = waitCard(e,prev) + `
+    <div class="card"><h4>Lakshmi, 72 · Token C-14 <span class="pill t">Checked in</span></h4>
+      <div class="muted">Dr. Meera Iyer · Slot 10:20 · Chair assist</div></div>
+    <div class="sh">Messages sent to Priya</div>${msgs}`;
+  const b=$('#big'); if(b) b.classList.add('bump');
+}
+function notify(){
+  const e=EV[S.i], p=$('#push');
+  p.innerHTML=`<div class="ic">CF</div><div style="flex:1;min-width:0"><div class="hd"><span>CareFlow · WhatsApp</span><span>${e.t}</span></div><b>${e.title}</b><p>${e.body}</p></div>`;
+  p.classList.remove('show'); void p.offsetWidth; p.classList.add('show');
+  clearTimeout(S.timer); S.timer=setTimeout(()=>p.classList.remove('show'),4200);
+}
+function renderSide(){
+  const e=EV[S.i];
+  $('#side').innerHTML = `
+  <div class="agent"><div class="who"><span class="dot"></span>Check-in and queue tracker</div>
+    <div class="lbl" style="color:var(--purple)">What it does</div>
+    <ul><li>Checks the QR pass and permission in under 2 seconds</li><li>Predicts the waiting time from the live queue and the doctor’s pace</li><li>Pushes real-time wait updates to family WhatsApp</li></ul>
+    <div class="lbl" style="color:var(--green)">Who checks it</div><div>Reception can move urgent patients to the front.</div>
+    <div class="lbl" style="color:var(--blue)">Information used</div><div class="muted">Live queue length, rolling consult duration, time-of-day features.</div>
+  </div>
+  <div class="log">${EV.slice(0,S.i+1).map(x=>x.log).join('<br>')}<br>[ml:wait_lgbm] p50=${e.p50}m p80=${e.p80}m features=[q=${e.q.length},hr=10,doc=M.Iyer]<br>[notify] whatsapp → Priya · ${e.t}</div>
+  <div class="agent" style="background:#F8FAFC"><div class="who"><span class="dot d"></span>Under the hood <span class="pill b">how it works</span></div>
+    <div>A prediction model uses the queue length, doctor speed and time of day to estimate your wait (typical and worst case).</div>
+    <div class="muted" style="margin-top:6px">More accurate than a fixed average, and it updates the family by message.</div>
+    <div class="muted">Human check: reception can move urgent patients up</div></div>`;
+}
+function renderCtrl(){
+  const e=EV[S.i];
+  $('#back').disabled=S.i===0;
+  $('#next').disabled=S.i>=EV.length-1;
+  $('#mid').innerHTML=`Update ${S.i+1} of ${EV.length} · <b>${e.t} ${e.name}</b> — ${e.why}`;
+}
+function go(k){
+  if(k<0||k>=EV.length) return;
+  S.i=k; S.shown=[...Array(k+1).keys()];
+  renderPhone(); renderSide(); renderCtrl(); notify();
+}
+function stopAuto(){ if(S.auto){clearInterval(S.auto);S.auto=null;$('#auto').textContent='Auto-play demo';} }
+$('#next').onclick=()=>go(S.i+1);
+$('#back').onclick=()=>go(S.i-1);
+$('#auto').onclick=()=>{
+  if(S.auto) return stopAuto();
+  go(0); $('#auto').textContent='Stop auto-play';
+  S.auto=setInterval(()=>{ if(S.i>=EV.length-1) return stopAuto(); go(S.i+1); },5000);
+};
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') go(S.i+1); if(e.key==='ArrowLeft') go(S.i-1); });
+$('#push').onclick=()=>$('#push').classList.remove('show');
+$('#lg').onchange=e=>document.body.classList.toggle('large',e.target.checked);
+go(0);
+</script>
+</body>
+</html>

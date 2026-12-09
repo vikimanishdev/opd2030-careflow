@@ -1,3 +1,48 @@
+
+const WAIT_EVTS = [
+  { t: '10:08', name: 'Checked in', p50: 6, p80: 9, badge: 'Just now', cls: 't',
+    title: 'Raghavan is checked in (#A-14)', body: 'Typical wait about 6 min (at most 9 min). Senior Priority lane active.',
+    why: 'QR pass scanned at Gate 1 • Wheelchair dispatched.' },
+  { t: '10:11', name: 'Doctor running slower', p50: 11, p80: 15, badge: '▲ 5 min longer', cls: 'a',
+    title: 'Wait updated: about 11 min', body: 'The current visit is taking a bit longer. At most 15 min.',
+    why: 'Live pace model noticed consultation in Cabin 04 running long.' },
+  { t: '10:13', name: 'Urgent patient moved up', p50: 15, p80: 20, badge: '▲ 4 min longer', cls: 'a',
+    title: 'Wait updated: about 15 min', body: 'Staff moved an urgent patient ahead. Thank you for your patience. At most 20 min.',
+    why: 'Human override: front desk prioritized an urgent emergency case.' },
+  { t: '10:19', name: 'Two quick visits finished', p50: 3, p80: 5, badge: '▼ 12 min shorter', cls: 'g',
+    title: 'Good news: about 3 min now', body: 'Queue moved faster — only 1 patient ahead. At most 5 min.',
+    why: 'Two quick follow-ups finished ahead of schedule.' },
+  { t: '10:22', name: 'Your turn!', p50: 0, p80: 0, badge: 'Go in now', cls: 'b',
+    title: "It's Raghavan's turn — Cabin 04", body: 'Please head to Dr. Arvind Menon. Staff will assist with the wheelchair.',
+    why: 'Previous patient finished — Cabin 04 ready.' }
+];
+
+function vitalFlag(k) {
+  const v = S.vitals;
+  if (k === 'bp') {
+    if (v.sys >= 180 || v.dia >= 120) return ['bad', 'r', 'Very high – tell doctor now'];
+    if (v.sys >= 140 || v.dia >= 90) return ['warn', 'a', 'High'];
+    if (v.sys < 90 || v.dia < 60) return ['warn', 'a', 'Low'];
+    return ['', 'g', 'Normal'];
+  }
+  if (k === 'pulse') {
+    if (v.pulse > 120 || v.pulse < 50) return ['bad', 'r', 'Out of range'];
+    if (v.pulse > 100 || v.pulse < 60) return ['warn', 'a', 'Check again'];
+    return ['', 'g', 'Normal'];
+  }
+  if (k === 'temp') {
+    if (v.temp >= 101.5) return ['bad', 'r', 'High fever – alert'];
+    if (v.temp >= 99.5) return ['warn', 'a', 'Mild fever'];
+    return ['', 'g', 'Normal'];
+  }
+  if (k === 'spo2') {
+    if (v.spo2 < 92) return ['bad', 'r', 'Low – tell doctor now'];
+    if (v.spo2 < 95) return ['warn', 'a', 'Slightly low'];
+    return ['', 'g', 'Normal'];
+  }
+  return ['', 't', 'Recorded'];
+}
+
 /* ============================================================================
    MULTI-PERSONA DEMO VIEWS (same live state S, switchable per stage)
    ============================================================================ */
@@ -190,18 +235,37 @@ function renderPersonaDemo() {
   // STEP 4: 3 Personas (Patient at Gate | Gate & Queue Admin | Triage Nurse)
   if (S.step === 4) {
     if (p === 'patient') {
-      phone('CareFlow • Live Visit Status', 'Raghavan S. • Token #A-14', `
-        <div class="card ${S.qrScanned ? 'green' : 'amber'}" style="text-align:center">
-          <div style="font-size:.82em;font-weight:800;text-transform:uppercase;color:var(--muted)">Gate Status</div>
-          <div style="font-size:1.25em;font-weight:800;margin:4px 0">${S.triageLogged ? '✓ Triage Complete — Head to Cabin 04' : S.qrScanned ? '✓ Checked In! Skip Registration Desk' : 'Show QR #A-14 at Gate 1'}</div>
-          ${!S.qrScanned ? `<div class="qr-box" style="margin:10px auto">${qrSvg(88412)}</div>` : ''}
-          <p class="muted" style="margin:6px 0 0">${S.triageLogged ? 'Dr. Arvind already has Dad\'s vitals and daily BP pill.' : S.qrScanned ? (S.wheelchair ? '♿ Wheelchair concierge is coming to meet you. Est. wait: 2 min.' : 'Please walk straight to Triage Bay 2. Est. wait: 2 min.') : 'Zero paper forms. Scan takes 1 second.'}</p>
+      const ev = WAIT_EVTS[S.waitEvt || 0];
+      const maxW = 25;
+      const waitWidget = S.qrScanned ? `
+        <div class="wbox">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <b style="font-size:.86em">${ev.t} · ${ev.title}</b>
+            <span class="pill ${ev.cls}">${ev.badge}</span>
+          </div>
+          <div style="font-size:.83em;color:var(--ink)">${ev.body}</div>
+          <div class="wbar"><b style="left:0;width:${Math.min(100, ev.p80 / maxW * 100)}%"></b><i style="left:0;width:${Math.min(100, ev.p50 / maxW * 100)}%"></i></div>
+          <div class="muted" style="font-size:.77em"><b>Why:</b> ${ev.why}</div>
+          <div style="display:flex;justify-content:space-between;gap:6px;margin-top:2px">
+            <button class="btn ghost sm" id="waitPrev" ${(S.waitEvt || 0) === 0 ? 'disabled' : ''}>← Prev</button>
+            <span class="muted" style="font-size:.76em;align-self:center">Update ${(S.waitEvt || 0) + 1} / ${WAIT_EVTS.length}</span>
+            <button class="btn sm" id="waitNext" ${(S.waitEvt || 0) >= WAIT_EVTS.length - 1 ? 'disabled' : ''}>Next update →</button>
+          </div>
+        </div>` : '';
+      phone('CareFlow • Live Visit & Wait Tracker', 'Raghavan S. • Token #A-14', `
+        <div class="card ${S.qrScanned ? 'green' : 'amber'}" style="text-align:center;padding:10px 12px">
+          <div style="font-size:.78em;font-weight:800;text-transform:uppercase;color:var(--muted)">Gate Status</div>
+          <div style="font-size:1.12em;font-weight:800;margin:3px 0">${S.triageLogged ? '✓ Triage Done — Head to Cabin 04' : S.qrScanned ? '✓ Checked In! Skip Registration' : 'Show QR #A-14 at Gate 1'}</div>
+          ${!S.qrScanned ? `<div class="qr-box" style="margin:8px auto">${qrSvg(88412)}</div><p class="muted" style="margin:4px 0 0">Zero paper forms. Scan takes 1 second.</p>` : ''}
         </div>
+        ${waitWidget}
         ${hospitalMapSVG(true)}
         ${!S.qrScanned ? `<button class="btn" id="patSelfScan" style="width:100%">Scan QR at Gate 1</button>` : ''}
         <button class="btn ghost sm" data-persona="admin" style="width:100%">See Behind the Scenes: Gate Admin →</button>
       `, `<span class="pill ${S.qrScanned ? 'g' : 'a'}">${S.qrScanned ? 'Checked In' : 'At Gate'}</span>`);
       if ($('#patSelfScan')) $('#patSelfScan').onclick = () => { S.qrScanned = true; render(); };
+      if ($('#waitPrev')) $('#waitPrev').onclick = () => { S.waitEvt = Math.max(0, (S.waitEvt || 0) - 1); render(); };
+      if ($('#waitNext')) $('#waitNext').onclick = () => { S.waitEvt = Math.min(WAIT_EVTS.length - 1, (S.waitEvt || 0) + 1); render(); };
       return;
     }
     if (p === 'kiosk') {
@@ -262,34 +326,64 @@ function renderPersonaDemo() {
       return;
     }
     if (p === 'nurse') {
-      desk('Triage Nurse Station • Senior Safety Prep', '10:11 AM • Triage Station', `
-        <div class="grid2">
-          <div class="card indigo">
-            <h4>Pre-Loaded From Home <span class="pill i">Zero Repeat Questions</span></h4>
-            <p style="margin:6px 0 0"><b>Symptoms:</b> ${S.symptoms.join(', ')}</p>
-            <p style="margin:4px 0 0"><b>Daily Medicine:</b> Amlodipine 5mg (BP)</p>
-            <p class="muted" style="margin:4px 0 0"><b>Preferred Language:</b> ${langLabel} • <b>Gate Status:</b> ${S.qrScanned ? 'Checked In ✓' : 'On the way'}</p>
+      const v = S.vitals;
+      const fBp = vitalFlag('bp'), fPu = vitalFlag('pulse'), fTm = vitalFlag('temp'), fSp = vitalFlag('spo2'), fWt = vitalFlag('wt');
+      const anyRed = [fBp, fPu, fTm, fSp].some(x => x[0] === 'bad');
+      const dis = S.triageLogged ? 'disabled' : '';
+      const cell = (k, lbl, val, unit, step, fl) => `
+        <div class="vcell ${fl[0]}">
+          <div class="vcell-top"><span>${lbl}</span><span class="pill ${fl[1]}">${fl[2]}</span></div>
+          <div class="vstep">
+            <button data-vk="${k}" data-vd="-${step}" ${dis} aria-label="Decrease ${lbl}">−</button>
+            <b>${val}<small style="font-weight:600;color:var(--muted)"> ${unit}</small></b>
+            <button data-vk="${k}" data-vd="${step}" ${dis} aria-label="Increase ${lbl}">+</button>
           </div>
-          <div class="card ${S.triageLogged ? 'green' : 'amber'}">
-            <h4>1-Tap Vitals &amp; Safety Flag ${S.triageLogged ? '<span class="pill g">Synced to Cabin 04 ✓</span>' : '<span class="pill a">Pending</span>'}</h4>
+        </div>`;
+      desk('Triage Nurse Tablet • Interactive Vitals & Safety Rules', '10:11 AM • Token #A-14 (Raghavan S., 72M)', `
+        <div class="card indigo" style="padding:10px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <div><b>Pre-Loaded From Home:</b> ${S.symptoms.join(', ')} • Daily Pill: <b>Amlodipine 5mg (BP)</b> • Language: <b>${langLabel}</b></div>
+            <span class="pill i">Zero Repeat Questions</span>
+          </div>
+        </div>
+        <div class="card ${anyRed ? 'red' : S.triageLogged ? 'green' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <h4 style="margin:0">Vitals Entry <span class="muted" style="font-weight:500">(Plain range rules, no AI — flags for Dr. Arvind, not a diagnosis)</span></h4>
+            <span class="pill ${anyRed ? 'r' : S.triageLogged ? 'g' : 'a'}">${anyRed ? '⚠ Red Flag — Alert Doctor Now' : S.triageLogged ? 'Synced to Cabin 04 ✓' : 'Ready to Record'}</span>
+          </div>
+          <div class="vgrid">
+            ${cell('sys', 'BP Systolic', v.sys, 'mmHg', 4, fBp)}
+            ${cell('dia', 'BP Diastolic', v.dia, 'mmHg', 2, fBp)}
+            ${cell('pulse', 'Pulse', v.pulse, 'bpm', 2, fPu)}
+            ${cell('temp', 'Temperature', v.temp, '°F', 0.2, fTm)}
+            ${cell('spo2', 'SpO2', v.spo2, '%', 1, fSp)}
+            ${cell('wt', 'Weight', v.wt, 'kg', 1, fWt)}
+          </div>
+          ${anyRed ? `<div class="danger" style="margin-top:10px"><b>Immediate Doctor Alert:</b> Out-of-range reading detected (BP ${v.sys}/${v.dia}, SpO2 ${v.spo2}%). Cabin 04 notified with urgent priority.</div>` : ''}
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px">
+            <label style="font-size:.86em;display:flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" id="vitConfChk" ${S.vitalsConfirmed ? 'checked' : ''} ${dis} style="width:16px;height:16px;accent-color:var(--teal)">
+              I confirmed these readings &amp; Amlodipine 5mg with Raghavan / Divya
+            </label>
             ${S.triageLogged
-              ? `<div class="grid5" style="margin-top:6px">
-                   <div class="vt warn"><small>BP</small><b>148/92</b></div>
-                   <div class="vt"><small>Pulse</small><b>78</b></div>
-                   <div class="vt"><small>Temp</small><b>99.6°F</b></div>
-                   <div class="vt"><small>SpO2</small><b>98%</b></div>
-                   <div class="vt"><small>Wt</small><b>68 kg</b></div>
-                 </div>
-                 <div class="ok" style="margin-top:8px">High-risk combo (BP + Fever + Age 72) flagged straight to Dr. Arvind's desk.</div>`
-              : `<p class="muted" style="margin:6px 0 10px">Tap once to record vitals, confirm Amlodipine 5mg, and send the 15-sec brief to Cabin 04.</p>
-                 <button class="btn sm" id="logTriageBtn">Log Vitals &amp; Sync to Cabin 04</button>`}
+              ? `<button class="btn ghost sm" id="editVitalsBtn">✎ Edit Vitals</button>`
+              : `<button class="btn sm" id="logTriageBtn" ${S.vitalsConfirmed ? '' : 'disabled'}>Save Vitals &amp; Sync to Cabin 04</button>`}
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <button class="btn ghost sm" data-persona="admin">← View Gate Admin</button>
-          <button class="btn" id="toStep5" ${S.triageLogged ? '' : 'disabled'}>${S.triageLogged ? 'Enter Doctor Cabin →' : 'Log Vitals to Continue'}</button>
+          <button class="btn" id="toStep5" ${S.triageLogged ? '' : 'disabled'}>${S.triageLogged ? 'Enter Doctor Cabin →' : 'Save Vitals to Continue'}</button>
         </div>`);
+      document.querySelectorAll('[data-vk]').forEach(b => b.onclick = () => {
+        const k = b.dataset.vk, d = parseFloat(b.dataset.vd);
+        const next = +(S.vitals[k] + d).toFixed(1);
+        const lim = { sys: [70, 220], dia: [40, 140], pulse: [35, 160], temp: [95, 105], spo2: [80, 100], wt: [25, 160] }[k];
+        S.vitals[k] = Math.max(lim[0], Math.min(lim[1], next));
+        render();
+      });
+      if ($('#vitConfChk')) $('#vitConfChk').onchange = e => { S.vitalsConfirmed = e.target.checked; render(); };
       if ($('#logTriageBtn')) $('#logTriageBtn').onclick = () => { S.qrScanned = true; S.triageLogged = true; render(); };
+      if ($('#editVitalsBtn')) $('#editVitalsBtn').onclick = () => { S.triageLogged = false; render(); };
       if ($('#toStep5')) $('#toStep5').onclick = () => { S.step = 5; render(); };
       return;
     }

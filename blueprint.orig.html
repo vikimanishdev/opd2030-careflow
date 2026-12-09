@@ -589,9 +589,12 @@ function createInitialState() {
     slot: '10:15 AM',
     rosterFull: false,
     fullChoice: null,
-    // Step 4: Arrive
+    // Step 4: Arrive & Triage
     qrScanned: false,
     triageLogged: false,
+    waitEvt: 0,
+    vitalsConfirmed: true,
+    vitals: { sys: 148, dia: 92, pulse: 78, temp: 99.6, spo2: 98, wt: 68 },
     // Step 6: Pad Snap & Sign-Off
     optionalLab: true,
     scanning: false,
@@ -981,11 +984,11 @@ function step5ConsultBrief() {
       <div class="card">
         <h4>Triage Vitals <span class="pill t">Nursing Station</span></h4>
         <div class="grid5" style="margin-top:6px">
-          <div class="vt warn"><small>BP</small><b>148/92</b></div>
-          <div class="vt"><small>Pulse</small><b>78</b></div>
-          <div class="vt"><small>Temp</small><b>99.6°F</b></div>
-          <div class="vt"><small>SpO2</small><b>98%</b></div>
-          <div class="vt"><small>Wt</small><b>68 kg</b></div>
+          <div class="vt ${S.vitals.sys >= 180 || S.vitals.dia >= 120 ? 'bad' : S.vitals.sys >= 140 || S.vitals.dia >= 90 ? 'warn' : ''}"><small>BP</small><b>${S.vitals.sys}/${S.vitals.dia}</b></div>
+          <div class="vt ${S.vitals.pulse > 120 || S.vitals.pulse < 50 ? 'bad' : S.vitals.pulse > 100 || S.vitals.pulse < 60 ? 'warn' : ''}"><small>Pulse</small><b>${S.vitals.pulse}</b></div>
+          <div class="vt ${S.vitals.temp >= 101.5 ? 'bad' : S.vitals.temp >= 99.5 ? 'warn' : ''}"><small>Temp</small><b>${S.vitals.temp}°F</b></div>
+          <div class="vt ${S.vitals.spo2 < 92 ? 'bad' : S.vitals.spo2 < 95 ? 'warn' : ''}"><small>SpO2</small><b>${S.vitals.spo2}%</b></div>
+          <div class="vt"><small>Wt</small><b>${S.vitals.wt} kg</b></div>
         </div>
       </div>
     </div>

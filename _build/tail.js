@@ -238,7 +238,7 @@ function getGraph() {
       nd('n2', 'decision', '✅', 'Pass valid?', 'Right day, time, patient', 1, 1, st(q, false)),
       nd('n3', 'rule', '⏱️', 'Wait Estimator', q ? '~2 min priority vs 38 min walk-in' : 'Waiting for scan', 2, 0, st(q, false)),
       nd('n4', 'human', '🙋', 'Front-desk help', 'Only if the pass fails', 2, 2, 'dim'),
-      nd('n5', 'human', '🩺', 'Triage Nurse', t ? 'BP 148/92, Temp 99.6°F saved' : 'Takes vitals in a few taps', 3, 1, st(t, false, q && !t)),
+      nd('n5', 'human', '🩺', 'Triage Nurse', t ? `BP ${S.vitals.sys}/${S.vitals.dia}, Temp ${S.vitals.temp}°F, SpO2 ${S.vitals.spo2}%` : 'Interactive vitals + range rules', 3, 1, st(t, false, q && !t)),
       nd('n6', 'decision', '⚠️', 'High risk?', 'BP up + fever + age 72', 4, 1, st(t, false)),
       nd('n7', 'agent', '🚩', 'Priority flag', 'Sent to Cabin 04 screen', 5, 0, t ? 'done' : 'idle'),
       nd('n8', 'rule', '🚶', 'Normal queue', 'Not needed', 5, 2, 'dim')
