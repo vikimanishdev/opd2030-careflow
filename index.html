@@ -793,6 +793,11 @@ body[data-view=demo]:has(.phone) .way-global{display:none}
 .way-dialog-head small{display:block;font-size:11px;opacity:.85}
 .way-dialog-head button{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:8px;font-size:18px;width:36px;height:36px;cursor:pointer}
 #wayContent{padding:12px}
+
+/* Polish from full E2E validation */
+.steps{gap:4px;padding:8px 14px;justify-content:center}
+.steps button{padding:5px 9px;font-size:11.8px}
+.way-global{bottom:70px;right:18px}
 </style>
 </head>
 <body>
@@ -1623,12 +1628,12 @@ function step9FollowUp() {
    ============================================================================ */
 function step10Results() {
   const v = S.opdVol;
-  const hrsSaved = Math.round((v * 43.5) / 60);
+  const hrsSaved = Math.round((v * 47.2) / 60);
   const netGain = (78.75 * (v / 500)).toFixed(1);
   desk('OPD 2030 • Clinical & Financial Impact', 'Based on 1,000 hospital visits', `
     <div class="kpi four">
-      <div><strong>50.5m</strong>down from 94 min</div>
-      <div><strong>2.3m</strong>down from 6.0 min paperwork</div>
+      <div><strong>50.5m</strong>down from 97.7 min</div>
+      <div><strong>2.2m</strong>down from 5.9 min paperwork</div>
       <div><strong>₹78.75L/yr</strong>annual net gain</div>
       <div><strong>4.5 mo</strong>payback time</div>
     </div>
@@ -2820,7 +2825,8 @@ const SLIDES = [
       <div class="hbars">
         ${BASE_SEG.filter(s => s[0] !== 'Doctor exam').map((s, i) => {
           const to = { 'Check-in': 2.3, 'Lobby queue': 35.4, 'Triage': 3.3, 'Paperwork': 2.2, 'Pharmacy': 3.4 }[s[0]];
-          return bar(s[0], `${s[1]} → ${to} min`, s[1] / 47.7 * 100, `−${(s[1] - to).toFixed(1)} min`, CT, .2 + i * .1);
+          const saved = +(s[1] - to).toFixed(1);
+          return bar(s[0], `${s[1]} → ${to} min`, Math.max(12, saved / 17.3 * 100), `−${saved} min`, CT, .2 + i * .1);
         }).join('')}
       </div>
       <div class="nums rv" ${rv(.8)}><div class="num"><b class="t">97.7 → 50.5 min</b><span>start to finish (−48% faster, 3.9m doctor exam untouched)</span></div></div>

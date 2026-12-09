@@ -268,7 +268,8 @@ const SLIDES = [
       <div class="hbars">
         ${BASE_SEG.filter(s => s[0] !== 'Doctor exam').map((s, i) => {
           const to = { 'Check-in': 2.3, 'Lobby queue': 35.4, 'Triage': 3.3, 'Paperwork': 2.2, 'Pharmacy': 3.4 }[s[0]];
-          return bar(s[0], `${s[1]} → ${to} min`, s[1] / 47.7 * 100, `−${(s[1] - to).toFixed(1)} min`, CT, .2 + i * .1);
+          const saved = +(s[1] - to).toFixed(1);
+          return bar(s[0], `${s[1]} → ${to} min`, Math.max(12, saved / 17.3 * 100), `−${saved} min`, CT, .2 + i * .1);
         }).join('')}
       </div>
       <div class="nums rv" ${rv(.8)}><div class="num"><b class="t">97.7 → 50.5 min</b><span>start to finish (−48% faster, 3.9m doctor exam untouched)</span></div></div>
