@@ -63,15 +63,11 @@ const SLIDES = [
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>The frustration starts <em class="r">at home.</em></h2>
-          ${dual('Patient View (Divya & Raghavan)', [
-            'Long, confusing English booking forms & phone menus',
-            'Hard to pick the right department or request a wheelchair',
-            'Over 30% give up mid-booking or just walk in'
-          ], 'Hospital View (Revenue & Operations)', [
-            '<b>21.6% no-show rate</b> (jumps to <b>36.6%</b> when booked 7 days ahead)',
-            '<b>46%</b> of patients pile into 9–11 AM rush hours',
-            '<b>7.9%</b> book the wrong specialty, wasting doctor slots'
-          ], 'prob', .2)}
+          <div class="sflow prob rv" ${rv(.2)}>
+            <div class="sbeat" data-n="1"><b class="st">9 AM at home</b><p>Divya fights long English forms &amp; phone menus while caring for her dizzy father—over <b>30%</b> give up mid-booking.</p></div>
+            <div class="sbeat" data-n="2"><b class="st">Wrong doctor, packed mornings</b><p><b>7.9%</b> book the wrong specialty, and <b>46%</b> of patients pile into the same 9–11 AM rush.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">Empty slots on visit day</b><p><b>21.6%</b> of appointments become no-shows—jumping to <b>36.6%</b> when booked a week ahead.</p></div>
+          </div>
         </div>
         ${photo('booking_home.jpg', 'Divya struggles with long English forms while caring for her father')}
       </div>
@@ -79,19 +75,15 @@ const SLIDES = [
 
   { stage: 0, tag: 'Stage 1 · CareFlow Solution', src: 'Basis: Modelled no-show drop (21.6% → 10.7%) backed by Oikonomidi (JAMIA 2023: SMS RR 0.91, phone RR 0.61); 12-wk supervised pilot targets.', say: 'With CareFlow, Divya speaks in her local language for 30 seconds. The AI books the right doctor, reserves a wheelchair, and sends a 24-hour reminder. For the hospital, no-shows drop in half and booking conversion rises. Let us see both Divya and Front Desk Admin live.',
     html: () => `<div class="sl">
-      ${stageKick(1, 'Booking · CareFlow Solution')}
+      ${stageKick(1, 'Booking · How CareFlow Flows')}
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>Book by voice in local languages.<br><em>The hospital prepares before they leave.</em></h2>
-          ${dual('Patient Experience (Safe & Transparent)', [
-            '30-sec local-language voice booking—no autonomous diagnosis; uncertain cases go to a nurse',
-            'If doctor is <b>10/10 full</b>: transparent 3-option choice (same-day peer, waitlist, or coordinator—never auto-switched)',
-            'Wheelchair pre-booked &amp; 24h reminder with 1-tap reschedule'
-          ], 'Hospital Value, Conversion & Revenue', [
-            'No-shows cut <b>21.6% → 10.7%</b> <i>(Oikonomidi, JAMIA 2023)</i>; wrong routing <b>7.9% → &lt;2%</b>',
-            'Autonomous admin: auto-releases cancelled slots &amp; tracks <b>Booking → Visit conversion</b> (12-wk pilot: −30% drop-off, 100% mobility handoff)',
-            '<b>Optional Express Assistance:</b> opt-in paid human concierge (fee disclosed upfront, no clinical priority)'
-          ], 'sol', .2)}
+          <div class="sflow sol rv" ${rv(.2)}>
+            <div class="sbeat" data-n="1"><b class="st">30-sec local-language voice booking</b><p>Divya speaks naturally—no autonomous diagnosis (uncertain cases go to a nurse) and a wheelchair is pre-booked.</p></div>
+            <div class="sbeat" data-n="2"><b class="st">Honest choices if 10/10 full</b><p>Never auto-switches doctors: offers a same-day peer, waitlist, or coordinator—plus optional paid <b>Express Assistance</b>.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">Higher conversion, fewer no-shows</b><p>24h reminders &amp; auto-released cancellations cut no-shows <b>21.6% → 10.7%</b> and wrong routing <b>7.9% → &lt;2%</b>.</p></div>
+          </div>
           ${demoBtn('Live Demo: Booking')}
         </div>
         ${photo('booking_calm.jpg', 'Calm 30-second voice booking at home—zero forms')}
@@ -105,15 +97,11 @@ const SLIDES = [
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>Crowded lobby. <em class="r">Lost on arrival.</em></h2>
-          ${dual('Patient View (Feeling Unsure)', [
-            '<b>~15 min</b> standing in registration lines with paper forms',
-            'No clear guidance to restrooms, canteen, lounge, or doctor room',
-            'Dizzy seniors wait in the same queue as quick 5-minute refills'
-          ], 'Hospital View (Queue Bottleneck)', [
-            '<b>5.8% walk out unseen</b> (lost revenue & trust)',
-            '<b>1 in 4 visits</b> are complex seniors averaging <b>148 min</b>',
-            'Front desk staff overwhelmed by repetitive entry & directions'
-          ], 'prob', .2)}
+          <div class="sflow prob rv" ${rv(.2)}>
+            <div class="sbeat" data-n="1"><b class="st">Stuck at registration</b><p>Tired seniors wait <b>~15 min</b> in paper registration lines while front-desk staff repeat basic entry.</p></div>
+            <div class="sbeat" data-n="2"><b class="st">Lost in the corridors</b><p>No clear guidance to accessible washrooms, senior lounge, canteen, or the right doctor room.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">Mixed queues, long waits</b><p><b>1 in 4</b> complex senior visits drag to <b>~148 min</b>, and <b>5.8%</b> walk out before seeing a doctor.</p></div>
+          </div>
         </div>
         ${photo('raghavan_waiting.jpg', 'Seniors in wheelchairs wait in mixed queues with zero orientation')}
       </div>
@@ -121,19 +109,15 @@ const SLIDES = [
 
   { stage: 1, tag: 'Stage 2 · CareFlow Solution', src: 'Basis: K-Means (K = 3) lane simulation on n = 1,000 visits (check-in 14.9 → 2.3m; senior TAT 147.7 → 75.8m; LWBS <1%).', say: 'At Gate 1, Divya scans one QR code. Instantly she feels secure: a wheelchair concierge greets them, and a live hospital map appears on her phone and the lobby kiosk—showing the doctor room, senior lounge, accessible restrooms, canteen, and help desk. Behind the scenes, K-Means routes patients into 3 lanes.',
     html: () => `<div class="sl">
-      ${stageKick(2, 'Check-In · CareFlow Solution')}
+      ${stageKick(2, 'Check-In · How CareFlow Flows')}
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>Scan once. Feel safe.<br><em>Live map + 3 smart lanes.</em></h2>
-          ${dual('Patient Experience (Safe & Guided)', [
-            '1-second QR check-in—zero registration desk',
-            '<b>Live Hospital Map</b> on phone & kiosk: Doctor Room, Lounge, Restroom, Canteen &amp; Help Desk',
-            'Wheelchair dispatched at Gate 1 before they step in'
-          ], 'Hospital Value (K-Means 3 Lanes)', [
-            'Check-in wait slashed: <b>~15 min → ~2 min</b>',
-            'Walk-outs virtually eliminated: <b>5.8% → &lt;1%</b>',
-            'Senior visits cut nearly in half: <b>148m → 76m</b>'
-          ], 'sol', .2)}
+          <div class="sflow sol rv" ${rv(.2)}>
+            <div class="sbeat" data-n="1"><b class="st">1-second QR scan at Gate 1</b><p>Skips registration completely; wheelchair &amp; concierge dispatch automatically (check-in cut <b>~15 min → ~2 min</b>).</p></div>
+            <div class="sbeat" data-n="2"><b class="st">Live hospital map &amp; directions</b><p>Phone &amp; lobby kiosk guide Divya to the doctor room, senior lounge, washrooms, canteen &amp; help desk.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">K-Means 3-lane routing</b><p>Separates quick refills from senior visits—cutting walk-outs <b>5.8% → &lt;1%</b> and senior visits <b>~148m → ~76m</b>.</p></div>
+          </div>
           ${demoBtn('Live Demo: Gate Check-In & Live Map')}
         </div>
         ${photo('gate_checkin.jpg', 'Instant QR check-in, wheelchair welcome & guided navigation')}
@@ -147,15 +131,11 @@ const SLIDES = [
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>Repeating history. <em class="r">Missing daily pills.</em></h2>
-          ${dual('Patient View (Stress & Repetition)', [
-            'Forced to repeat symptoms and carry thick plastic folders',
-            'Easy to forget daily BP or diabetes pills when stressed',
-            '<b>66.1%</b> of caregivers prefer local languages over English'
-          ], 'Hospital View (Clinical Risk)', [
-            '<b>26.7%</b> of senior visits miss medicine history (<b>2.9×</b> higher)',
-            '<b>2 full minutes</b> wasted re-asking history inside the doctor cabin',
-            'High-risk vitals (fever + high BP) spotted late'
-          ], 'prob', .2)}
+          <div class="sflow prob rv" ${rv(.2)}>
+            <div class="sbeat" data-n="1"><b class="st">Repeating the story again</b><p>Divya digs through thick plastic folders in a noisy lobby to re-explain symptoms and daily medications.</p></div>
+            <div class="sbeat" data-n="2"><b class="st">Missing senior medicines</b><p><b>26.7%</b> of seniors arrive with missing medicine history (<b>2.9×</b> higher), while <b>66.1%</b> prefer local languages.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">Wasted cabin time &amp; late flags</b><p>Doctors lose <b>~2 min</b> re-asking history inside the room, and high-risk vitals are spotted late.</p></div>
+          </div>
         </div>
         ${photo('triage_folder.jpg', 'Digging through messy folders to recall daily medications at triage')}
       </div>
@@ -163,19 +143,15 @@ const SLIDES = [
 
   { stage: 2, tag: 'Stage 3 · CareFlow Solution', src: 'Basis: Pre-loaded intake + deterministic clinical range rules (no AI diagnosis); simulated missing meds 26.7% → <5% & cabin rework 2m → 30s.', say: 'With CareFlow, Divya tells us once—never twice. The triage nurse sees home symptoms and Raghavan daily BP pill pre-loaded in their local language, logs vitals in one tap, and pushes a 15-second brief straight to Dr. Arvind desk before the door opens.',
     html: () => `<div class="sl">
-      ${stageKick(3, 'Triage · CareFlow Solution')}
+      ${stageKick(3, 'Triage · How CareFlow Flows')}
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>Tell us once.<br><em>The doctor knows before the door opens.</em></h2>
-          ${dual('Patient Experience', [
-            'Zero repeat questioning—home intake flows right into triage',
-            'Comfortable local-language interaction with the nurse',
-            'High-risk fever + BP combo flagged immediately for safety'
-          ], 'Hospital Value & Safety', [
-            'Missing senior medicine history drops: <b>26.7% → &lt;5%</b>',
-            'Medication accuracy rises: <b>75% → 95%+</b>',
-            'Cabin history re-check cut: <b>2 min → 30 sec</b>'
-          ], 'sol', .2)}
+          <div class="sflow sol rv" ${rv(.2)}>
+            <div class="sbeat" data-n="1"><b class="st">Tell us once, never twice</b><p>Home symptoms, daily BP pill &amp; local-language preference are already waiting on the nurse's tablet.</p></div>
+            <div class="sbeat" data-n="2"><b class="st">Plain clinical range rules</b><p>1-tap vitals flag high-risk readings immediately for the doctor—lifting accuracy <b>75% → 95%+</b> and cutting missing meds <b>&lt;5%</b>.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">Calm queue updates from Nurse Station</b><p>If a delay hits, families get clear mobile options &amp; a lobby kiosk notice; cabin history re-check drops <b>2m → 30s</b>.</p></div>
+          </div>
           ${demoBtn('Live Demo: Triage')}
         </div>
         ${photo('triage_calm.jpg', '1-tap vitals & pre-loaded history—no paper folders needed')}
@@ -223,15 +199,11 @@ const SLIDES = [
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>The consultation is over.<br><em class="r">The waiting isn't.</em></h2>
-          ${dual('Patient View', [
-            'Divya still has to queue for medicines after a long visit',
-            'If an item is unavailable, the family may need another stop',
-            'Tired caregivers easily miss instructions after leaving'
-          ], 'Hospital View', [
-            'Average pharmacy wait today: <b>~21 min</b>',
-            'When brands are out of stock, families walk outside',
-            'The hospital misses a chance to fill the prescription in-house'
-          ], 'prob', .2)}
+          <div class="sflow prob rv" ${rv(.2)}>
+            <div class="sbeat" data-n="1"><b class="st">Another queue after the doctor</b><p>Even after a long visit, Divya still queues an average of <b>~21 min</b> at the pharmacy counter.</p></div>
+            <div class="sbeat" data-n="2"><b class="st">Out-of-stock surprises</b><p>If a brand is unavailable, families make another stop outside—and the hospital misses filling the Rx in-house.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">Unclear next steps at home</b><p>Tired caregivers easily forget verbal dosage and warning-sign instructions after leaving.</p></div>
+          </div>
         </div>
         ${photo('pharmacy_queue.jpg', 'Even after seeing the doctor, families face another queue for medicines')}
       </div>
@@ -239,19 +211,15 @@ const SLIDES = [
 
   { stage: 4, tag: 'Stage 5 · Two Choices', src: 'Basis: Patient-choice pharmacy flow — buying outside never changes the prescription, care plan, or access to follow-up.', say: 'One prescription, two ways to get medicines. Pick up here: the pharmacist checks stock and prepares the bag, and Divya collects it while Raghavan stays seated. Buy outside: Divya keeps the signed prescription, care plan, and follow-up. Let us open the pharmacy demo.',
     html: () => `<div class="sl">
-      ${stageKick(5, 'Pharmacy · One Prescription, Two Ways')}
+      ${stageKick(5, 'Pharmacy · How CareFlow Flows')}
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>One prescription.<br><em>Two ways to get medicines.</em></h2>
-          ${dual('Pick Up Here (Counter P-14)', [
-            'Pharmacist checks live stock and prepares the bag',
-            'Divya collects it while Raghavan stays comfortably seated',
-            'Simple unified bill with simulated UPI checkout'
-          ], 'Buy Outside (Patient Choice)', [
-            'Divya keeps the exact same signed prescription',
-            'Zero hospital pharmacy charge or lock-in',
-            'Full home care plan &amp; Day-3 follow-up stay available'
-          ], 'sol', .2)}
+          <div class="sflow sol rv" ${rv(.2)}>
+            <div class="sbeat" data-n="1"><b class="st">Pick up here (Counter P-14)</b><p>Pharmacist checks stock and prepares the bag so Divya collects it while Raghavan stays seated.</p></div>
+            <div class="sbeat" data-n="2"><b class="st">Or buy outside (Patient choice)</b><p>Zero hospital pharmacy charge or lock-in—Divya keeps the exact same signed prescription.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">Same care plan &amp; follow-up either way</b><p>Local-language App &amp; WhatsApp home plan + Day-3 check-in that routes <i>“Worse”</i> to a nurse for review.</p></div>
+          </div>
           ${demoBtn('Open pharmacy demo')}
         </div>
         ${photo('pharmacy_pickup.jpg', 'Prepared bag ready at Counter P-14 while Raghavan stays seated')}
