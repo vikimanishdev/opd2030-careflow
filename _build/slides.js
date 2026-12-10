@@ -183,41 +183,33 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 4: DOCTOR CABIN & LAB ---------------- */
-  { stage: 3, tag: 'Stage 4 · Problem Today', src: 'Source: Indian OPD EHR benchmarks (~24% typing); OPD 2030 Dataset (n = 1,000: 3.9m exam vs 5.9m/9.8m paperwork; 3.7% Rx error; 25.8% Pincode 600045).', say: 'Inside the doctor cabin, Dr. Arvind has to flip through old folders and vitals before even examining Raghavan. Only 24% of Indian doctors type—so nurses scan paper pads into plain PDFs, paperwork takes longer than the exam, stock-outs surprise families downstairs, and positive lab results force seniors back into a second waiting line.',
+  { stage: 3, tag: 'Stage 4 · Problem Today', src: 'Source: Indian OPD EHR benchmarks (~24% typing); OPD 2030 Dataset (n = 1,000: 3.9m exam vs 5.9m/9.8m paperwork; 3.7% Rx error; 25.8% Pincode 600045).', say: 'Step inside Cabin 04 today. First, Dr. Arvind has to flip through old paper folders and vitals before even looking up. Next, because most doctors prefer paper over keyboards, paperwork eats nearly ten minutes for seniors—and nurses scan pads into plain PDFs with no stock check. Then two hours later, when a lab test turns positive, a tired senior is pulled right back into a second waiting line.',
     html: () => `<div class="sl">
-      ${stageKick(4, 'Doctor & Lab · The Problem Today')}
+      ${stageKick(4, 'Doctor & Lab · Today Inside Cabin 04')}
       <div class="story-grid">
         <div class="story-copy">
-          <h2 class="hh rv" ${rv(.1)}>Paperwork steals the visit.<br><em class="r">Everything breaks after the cabin.</em></h2>
-          ${dual('Patient View (Rushed & Unclear)', [
-            'Doctor flips through old folders &amp; vitals before looking up',
-            'Paper Rx not checked against stock—surprises hit downstairs',
-            'Positive lab results force a <b>second queue</b> with no next-step directions'
-          ], 'Hospital View (Manual & Disconnected)', [
-            'Only <b>24%</b> type; nurses scan pads into plain PDFs—paperwork eats <b>5.9m</b> (<b>9.8m</b> seniors) vs 3.9m exam',
-            '<b>3.7%</b> manual Rx error rate &amp; missed dose checks for older patients',
-            'Local outbreaks (<b>25.8%</b> visits from Pincode 600045) go unnoticed'
-          ], 'prob', .2)}
+          <h2 class="hh rv" ${rv(.1)}>Inside Cabin 04,<br><em class="r">paper comes before the patient.</em></h2>
+          <div class="sflow prob rv" ${rv(.2)}>
+            <div class="sbeat" data-n="1"><b class="st">When Raghavan walks in</b><p>Dr. Arvind flips through old folders and vitals before looking up—only <b>24%</b> of Indian doctors type during busy clinics.</p></div>
+            <div class="sbeat" data-n="2"><b class="st">Writing the prescription</b><p>Paperwork eats <b>5.9m</b> (<b>9.8m</b> for seniors) vs a <b>3.9m</b> exam, gets scanned into plain PDFs with <b>3.7%</b> error risk, and never checks pharmacy stock.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">Two hours later, lab results arrive</b><p>A positive test pulls a tired senior right back into a <b>second queue</b>—while local Dengue clusters (<b>25.8%</b> from Pincode 600045) go unseen.</p></div>
+          </div>
         </div>
         ${photo('doctor_paperpad.jpg', 'Doctors want eye contact & paper pads—not slow keyboards')}
       </div>
     </div>` },
 
-  { stage: 3, tag: 'Stage 4 · CareFlow Solution', src: 'Basis: 15-sec pre-consult brief, Vision pad OCR, on-prem MedGemma & async lab loop simulation (−62% paperwork, <0.5% Rx error, +35 visits/day at 500 OPD/day).', say: 'Before examining, Dr. Arvind sees history, Raghavan own-word symptoms, live vitals, an AI summary, and a local Dengue alert—so he keeps 100% eye contact and his paper pad. Nurse Meera snaps one photo: handwriting turns digital, live pharmacy stock is checked inside the room, private on-site AI flags safer doses, and Divya app guides them to Lab or Pharmacy. When lab results turn positive, it alerts the government anonymously, updates medicines remotely, and feeds future outbreak alerts.',
+  { stage: 3, tag: 'Stage 4 · CareFlow Solution', src: 'Basis: 15-sec pre-consult brief, Vision pad OCR, on-prem MedGemma & async lab loop simulation (−62% paperwork, <0.5% Rx error, +35 visits/day at 500 OPD/day).', say: 'Now watch the exact same visit with CareFlow. Before the door opens, a 15-second brief shows Raghavan history, allergies, live vitals, and a neighborhood Dengue alert—so Dr. Arvind keeps full eye contact. After examining, Nurse Meera snaps one photo of his usual paper pad: handwriting turns digital, stock swaps inside the room, private AI checks senior doses, and Divya app guides them to Lab or Pharmacy. Two hours later, a positive lab result updates medicines remotely and alerts the government anonymously—zero second queue.',
     html: () => `<div class="sl">
-      ${stageKick(4, 'Doctor & Lab · CareFlow Solution')}
+      ${stageKick(4, 'Doctor & Lab · How CareFlow Flows')}
       <div class="story-grid">
         <div class="story-copy">
-          <h2 class="hh rv" ${rv(.1)}>15-sec brief. Same paper pad.<br><em>Closed lab &amp; outbreak loop.</em></h2>
-          ${dual('Patient Experience (Safe & Guided)', [
-            '<b>Before exam:</b> History, own-word symptoms, live vitals &amp; AI brief ready—<b>3.9m exam 100% protected</b>',
-            '<b>After exam:</b> Private AI checks senior doses; app guides straight to <b>Lab</b> or <b>Pharmacy</b>',
-            '<b>Remote lab loop:</b> Positive test updates medicines remotely—<b>zero second queue</b>'
-          ], 'Hospital Value (Smart Clinical Loop)', [
-            '<b>1-tap pad photo</b> digitizes Rx &amp; checks <b>live pharmacy stock</b> inside the cabin',
-            '<b>Pincode cluster loop:</b> Early doctor alert, auto-drafted <b>anonymous Govt report</b> &amp; future patient alerts',
-            'Paperwork cut <b>62%</b> (<b>5.9m → 2.2m</b>), Rx errors <b>3.7% → &lt;0.5%</b>, <b>+35 visits/day (+₹63L/yr)</b>'
-          ], 'sol', .2)}
+          <h2 class="hh rv" ${rv(.1)}>One glance. One photo.<br><em>Zero repeat lines.</em></h2>
+          <div class="sflow sol rv" ${rv(.2)}>
+            <div class="sbeat" data-n="1"><b class="st">Before the door opens</b><p>A <b>15-sec brief</b> shows history, allergies, own-word symptoms, live vitals &amp; a local Dengue alert—protecting <b>100%</b> of the <b>3.9m exam</b>.</p></div>
+            <div class="sbeat" data-n="2"><b class="st">One photo of Dr. Arvind's paper pad</b><p>Nurse Meera snaps the pad—handwriting digitizes, <b>pharmacy stock</b> swaps in-room, private AI checks senior doses, and Divya's app guides to <b>Lab or Pharmacy</b>.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">Two hours later, if lab turns positive</b><p>Dr. Arvind updates medicines remotely in 1 tap &amp; alerts the <b>Govt anonymously</b>—cutting paperwork <b>62%</b> (<b>5.9m → 2.2m</b>), errors <b>&lt;0.5%</b>, and unlocking <b>+35 visits/day</b>.</p></div>
+          </div>
           ${demoBtn('Live Demo: Doctor & Lab')}
         </div>
         ${photo('pad_snap_tablet.jpg', '1-tap pad capture while Dr. Arvind keeps full eye contact')}
