@@ -2045,32 +2045,61 @@ function renderPersonaDemo() {
             <button class="btn sm" id="waitNext" ${(S.waitEvt || 0) >= WAIT_EVTS.length - 1 ? 'disabled' : ''}>Next update →</button>
           </div>
         </div>` : '';
-      phone('CareFlow • Live Visit & Wait Tracker', 'Raghavan S. • Token #A-14', `
+      const showDelayPanel = S.doctorDelay > 0 && !S.delayDismissed;
+      const delayOnlyBody = `
+        <div class="card amber" style="padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+            <h4 style="margin:0;font-size:1em">⏰ Appointment Delay Notice</h4>
+            <button class="chip" id="closeDelayBtn" style="padding:3px 9px;font-size:.78em" aria-label="Close delay panel">✕ Close</button>
+          </div>
+          <p style="margin:0 0 12px;font-size:.9em">
+            ${S.queueAlert === 'emergency'
+              ? `An urgent emergency case was prioritized ahead (~<b>${S.doctorDelay} min</b> delay).`
+              : `Dr. Arvind Menon is delayed by <b>~${S.doctorDelay} min</b> (new est. <b>${doctorTimes().original}</b>).`}
+            <br>How would you like to proceed?
+          </p>
+          <div class="chips" style="flex-direction:column;gap:8px">
+            <button class="chip ${S.doctorChoice === 'cover' ? 'sel' : ''}" data-dc="cover" style="text-align:left;padding:10px 12px">
+              <b>👩‍⚕️ Choose another doctor</b><br><span style="font-size:.86em;opacity:.85">Dr. Kavitha Rao (Same specialty) · ${doctorTimes().alternative}</span>
+            </button>
+            <button class="chip ${S.doctorChoice === 'reschedule' ? 'sel' : ''}" data-dc="reschedule" style="text-align:left;padding:10px 12px">
+              <b>📅 Schedule another time</b><br><span style="font-size:.86em;opacity:.85">Free next-day priority slot · zero re-registration</span>
+            </button>
+            <button class="chip ${S.doctorChoice === 'wait' ? 'sel' : ''}" data-dc="wait" style="text-align:left;padding:10px 12px">
+              <b>⏳ I can wait</b><br><span style="font-size:.86em;opacity:.85">Rest in Senior Lounge · alert me when it's Dad's turn</span>
+            </button>
+          </div>
+          ${S.doctorChoice ? `
+            <div class="ok" style="margin-top:12px;font-size:.86em">
+              ${S.doctorChoice === 'cover' ? '✓ Switched to Dr. Kavitha Rao (' + doctorTimes().alternative + '). Nurse Station updated.' : S.doctorChoice === 'reschedule' ? '✓ Priority reschedule confirmed. Nurse Station updated.' : '✓ Confirmed — we will notify you in the Senior Lounge.'}
+            </div>
+            <button class="btn sm" id="doneDelayBtn" style="width:100%;margin-top:10px">Back to Live Map &amp; Status →</button>` : ''}
+        </div>
+        <button class="btn ghost sm" data-persona="queue" style="width:100%">← View Nurse Station</button>`;
+
+      const normalBody = `
+        ${S.doctorDelay > 0 ? `<button class="chip sel" id="reopenDelayBtn" style="width:100%;text-align:center">⏰ Delay notice (+${S.doctorDelay}m) · Tap to change option</button>` : ''}
         <div class="card ${S.qrScanned ? 'green' : 'amber'}" style="text-align:center;padding:10px 12px">
           <div style="font-size:.78em;font-weight:800;text-transform:uppercase;color:var(--muted)">Gate Status</div>
           <div style="font-size:1.12em;font-weight:800;margin:3px 0">${S.triageLogged ? '✓ Triage Done — Head to Cabin 04' : S.qrScanned ? '✓ Checked In! Skip Registration' : 'Show QR #A-14 at ' + (S.wheelchair ? 'Gate 1' : 'Gate 2')}</div>
           ${!S.qrScanned ? `<div class="qr-box" style="margin:8px auto">${qrSvg(88412)}</div><p class="muted" style="margin:4px 0 0">Zero paper forms. Scan takes 1 second.</p>` : ''}
         </div>
-        ${S.doctorDelay ? `
-          <div class="card amber" style="padding:10px 12px">
-            <h4 style="font-size:.9em;margin:0 0 4px">⏰ Doctor Delay Alert <span class="pill r">+${S.doctorDelay} min</span></h4>
-            <p style="margin:0 0 8px;font-size:.84em">Dr. Arvind Menon is delayed (est. <b>${doctorTimes().original}</b>). Choose what works best for you:</p>
-            <div class="chips" style="flex-direction:column;gap:5px">
-              <button class="chip ${S.doctorChoice === 'wait' ? 'sel' : ''}" data-dc="wait" style="text-align:left"><b>Keep Dr. Arvind</b> · Wait in Senior Lounge (est. ${doctorTimes().original})</button>
-              <button class="chip ${S.doctorChoice === 'cover' ? 'sel' : ''}" data-dc="cover" style="text-align:left"><b>See Covering Doctor</b> · Dr. Kavitha Rao at ${doctorTimes().alternative} (saves ~${doctorTimes().saved}m)</button>
-              <button class="chip ${S.doctorChoice === 'reschedule' ? 'sel' : ''}" data-dc="reschedule" style="text-align:left"><b>Modify / Reschedule</b> · Free next-day priority slot</button>
-            </div>
-            ${S.doctorChoice ? `<div class="ok" style="margin-top:8px;font-size:.82em">${S.doctorChoice === 'cover' ? '✓ Switched to Dr. Kavitha Rao (' + doctorTimes().alternative + '). Cabin updated.' : S.doctorChoice === 'reschedule' ? '✓ Free priority reschedule confirmed. Nurse Station notified.' : '✓ Keeping Dr. Arvind Menon. We will alert you in the Senior Lounge.'}</div>` : ''}
-          </div>` : ''}
         ${waitWidget}
         ${hospitalMapSVG(true)}
         ${!S.qrScanned ? `<button class="btn" id="patSelfScan" style="width:100%">Scan QR at Gate 1</button>` : ''}
-        <button class="btn ghost sm" data-persona="admin" style="width:100%">See Behind the Scenes: Gate Admin →</button>
-      `, `<span class="pill ${S.qrScanned ? 'g' : 'a'}">${S.qrScanned ? 'Checked In' : 'At Gate'}</span>`);
+        <button class="btn ghost sm" data-persona="admin" style="width:100%">See Behind the Scenes: Gate Admin →</button>`;
+
+      phone(showDelayPanel ? 'CareFlow • Delay & Options' : 'CareFlow • Live Visit & Wait Tracker', 'Raghavan S. • Token #A-14',
+        showDelayPanel ? delayOnlyBody : normalBody,
+        `<span class="pill ${showDelayPanel ? 'r' : S.qrScanned ? 'g' : 'a'}">${showDelayPanel ? '+' + S.doctorDelay + 'm Delay' : S.qrScanned ? 'Checked In' : 'At Gate'}</span>`);
+
       if ($('#patSelfScan')) $('#patSelfScan').onclick = () => { S.qrScanned = true; render(); };
       if ($('#waitPrev')) $('#waitPrev').onclick = () => { S.waitEvt = Math.max(0, (S.waitEvt || 0) - 1); render(); };
       if ($('#waitNext')) $('#waitNext').onclick = () => { S.waitEvt = Math.min(WAIT_EVTS.length - 1, (S.waitEvt || 0) + 1); render(); };
       document.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => { S.doctorChoice = b.dataset.dc; render(); });
+      if ($('#closeDelayBtn')) $('#closeDelayBtn').onclick = () => { S.delayDismissed = true; render(); };
+      if ($('#doneDelayBtn')) $('#doneDelayBtn').onclick = () => { S.delayDismissed = true; render(); };
+      if ($('#reopenDelayBtn')) $('#reopenDelayBtn').onclick = () => { S.delayDismissed = false; render(); };
       return;
     }
     if (p === 'kiosk') {
@@ -2167,42 +2196,20 @@ function renderPersonaDemo() {
         { tok: '#A-13', name: 'Mr. Prakash (53M)', lane: 'Walk-in' },
         { tok: '#A-14', name: 'Raghavan S. (72M)', lane: 'Senior Priority', star: true }
       ];
+      const choiceText = S.doctorChoice === 'cover' ? 'Choose another doctor (Dr. Kavitha Rao)' : S.doctorChoice === 'reschedule' ? 'Schedule another time' : S.doctorChoice === 'wait' ? 'I can wait' : null;
       const alertBanner = {
-        normal: ['ok', 'On Schedule', 'Cabin 04 is running normally. Patients see live wait ranges on their phones.'],
-        doc_late: ['danger', 'Doctor Delayed (+15m)', 'Broadcast sent to all waiting patients: Dr. Arvind is finishing an urgent ward round (+15 min).'],
-        emergency: ['note', 'Emergency Priority (+10m)', 'Urgent case inserted ahead. Waiting families notified transparently so nobody feels ignored.'],
-        fast: ['ok', 'Running Fast (−5m)', 'Consultations finishing ahead of schedule — updated shorter wait times pushed to Divya\'s phone.']
+        normal: ['ok', 'On Schedule', 'Cabin 04 is running normally. Patients see live wait times on their phones.'],
+        doc_late: ['danger', 'Doctor Delayed (+30m)', `Broadcast active: Dr. Arvind Menon delayed (~30m). <b>Divya's Phone:</b> ${choiceText ? 'Chose “' + choiceText + '” ✓' : 'Delay options sent (awaiting reply)'} • <b>Lobby Kiosk:</b> Public delay notice live.`],
+        emergency: ['note', 'Emergency Case (+15m)', `Urgent emergency prioritized (+15m). <b>Divya's Phone:</b> ${choiceText ? 'Chose “' + choiceText + '” ✓' : 'Delay options sent (awaiting reply)'} • <b>Lobby Kiosk:</b> Public delay notice live.`],
+        fast: ['ok', 'Running Fast (−5m)', 'Consultations finishing ahead of schedule — shorter wait pushed to Divya\'s phone.']
       }[qAl];
       desk('Nurse Station • Live Delay, Emergency & Consult Control', 'Cabin 04 (Dr. Arvind Menon) • Syncs live to Patient Phones & Lobby Kiosk', `
-        <div class="card ${S.doctorDelay ? 'amber' : ''}">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-            <h4 style="margin:0">Doctor Availability (Dr. Arvind Menon)</h4>
-            <span class="pill ${S.doctorDelay ? 'r' : 'g'}">${S.doctorDelay ? '+' + S.doctorDelay + ' min delay active' : 'On schedule'}</span>
-          </div>
-          <div style="margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <label style="font-size:.88em;font-weight:600">Select doctor status:
-              <select id="nsDocDelay" style="margin-left:6px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);font:600 13px Inter">
-                <option value="0" ${!S.doctorDelay ? 'selected' : ''}>On schedule</option>
-                <option value="30" ${S.doctorDelay === 30 ? 'selected' : ''}>Procedure overrun · 30 min delay</option>
-                <option value="45" ${S.doctorDelay === 45 ? 'selected' : ''}>Urgent ward round · 45 min delay</option>
-                <option value="60" ${S.doctorDelay === 60 ? 'selected' : ''}>Emergency surgery · 60 min delay</option>
-              </select>
-            </label>
-          </div>
-          ${S.doctorDelay ? `
-            <div class="note" style="margin-top:10px;font-size:.86em">
-              <b>Live Broadcast Active:</b><br>
-              • <b>Patient Phone (Divya):</b> Delay alert + 3 alternative options sent ${S.doctorChoice ? `(<b>Divya chose: ${S.doctorChoice === 'cover' ? 'Covering Doctor' : S.doctorChoice === 'reschedule' ? 'Reschedule' : 'Keep Dr. Arvind'}</b>)` : '(awaiting her choice)'}.<br>
-              • <b>Lobby Kiosk Display:</b> Generic notice live — <i>“Sorry for the ~${S.doctorDelay}-min delay. Use your mobile to modify your appointment.”</i>
-            </div>` : `<p class="muted" style="margin:6px 0 0;font-size:.85em">If the doctor is delayed, selecting an option here immediately notifies patients with alternatives and updates the public Lobby Kiosk display.</p>`}
-        </div>
-
         <div class="card">
-          <h4>1. Broadcast Queue Status to Waiting Patients <span class="pill ${qAl === 'doc_late' ? 'r' : qAl === 'emergency' ? 'a' : 'g'}">${alertBanner[1]}</span></h4>
+          <h4>1. Broadcast Doctor &amp; Queue Status <span class="pill ${qAl === 'doc_late' ? 'r' : qAl === 'emergency' ? 'a' : 'g'}">${alertBanner[1]}</span></h4>
           <div class="chips" style="margin-top:8px">
             <button class="chip ${qAl === 'normal' ? 'sel' : ''}" data-qal="normal">✅ On Schedule</button>
-            <button class="chip ${qAl === 'doc_late' ? 'sel' : ''}" data-qal="doc_late">🕐 Doctor Delayed (+15m)</button>
-            <button class="chip ${qAl === 'emergency' ? 'sel' : ''}" data-qal="emergency">🚑 Emergency Case (+10m)</button>
+            <button class="chip ${qAl === 'doc_late' ? 'sel' : ''}" data-qal="doc_late">🕐 Doctor Delayed (+30m)</button>
+            <button class="chip ${qAl === 'emergency' ? 'sel' : ''}" data-qal="emergency">🚑 Emergency Case (+15m)</button>
             <button class="chip ${qAl === 'fast' ? 'sel' : ''}" data-qal="fast">⚡ Running Fast (−5m)</button>
           </div>
           <div class="${alertBanner[0]}" style="margin-top:10px">${alertBanner[2]}</div>
@@ -2226,22 +2233,26 @@ function renderPersonaDemo() {
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-persona="patient">View on Divya's Phone →</button><button class="btn ghost sm" data-persona="kiosk">View Lobby Kiosk Display →</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn ghost sm" data-persona="patient">View on Divya's Phone →</button>
+            <button class="btn ghost sm" data-persona="kiosk">View Lobby Kiosk Display →</button>
+          </div>
           <button class="btn sm" id="qToStep5">Enter Doctor Cabin (Step 5) →</button>
         </div>`);
-      if ($('#nsDocDelay')) $('#nsDocDelay').onchange = e => {
-        S.doctorDelay = +e.target.value;
+      document.querySelectorAll('[data-qal]').forEach(b => b.onclick = () => {
+        const mode = b.dataset.qal;
+        S.qrScanned = true;
+        S.queueAlert = mode;
+        S.doctorDelay = mode === 'doc_late' ? 30 : mode === 'emergency' ? 15 : 0;
+        S.delayDismissed = false;
         if (!S.doctorDelay) S.doctorChoice = null;
-        else S.qrScanned = true;
         render();
-      };
-            document.querySelectorAll('[data-qal]').forEach(b => b.onclick = () => { S.qrScanned = true; S.queueAlert = b.dataset.qal; render(); });
+      });
       if ($('#qNextBtn')) $('#qNextBtn').onclick = () => { S.qrScanned = true; S.queueDoneCount = Math.min(3, (S.queueDoneCount || 0) + 1); render(); };
-      if ($('#qResetBtn')) $('#qResetBtn').onclick = () => { S.queueDoneCount = 0; S.queueAlert = 'normal'; render(); };
+      if ($('#qResetBtn')) $('#qResetBtn').onclick = () => { S.queueDoneCount = 0; S.queueAlert = 'normal'; S.doctorDelay = 0; S.doctorChoice = null; S.delayDismissed = false; render(); };
       if ($('#qToStep5')) $('#qToStep5').onclick = () => { S.step = 5; render(); };
       return;
     }
-
   }
 
   // STEP 5: Patient view inside cabin
