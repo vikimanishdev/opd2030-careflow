@@ -237,18 +237,45 @@ const SLIDES = [
       <div class="ins rv" ${rv(.65)}><p style="margin:0">📊 <b>Baseline vs. simulation, based on the merged 1,000-visit dataset.</b> Modeled operational impact—not yet measured in a live hospital.</p></div>
     </div>` },
 
-  { stage: 4, tag: 'End-to-End Impact & Rollout', src: 'Source: All-five-stage simulation on n = 1,000 OPD visits (97.7 → 50.5m full visit; 3.9m exam untouched); validated via progressive A/B pilot.', say: 'Across all five stages—not pharmacy alone—patients save about 47 minutes per visit on average, bringing the full visit from 97.7 to 50.5 minutes while keeping average doctor exam time at 3.9 minutes. And we validate this safely through a progressive A/B rollout before scaling hospital-wide.',
+  { stage: 4, tag: 'End-to-End Impact & Rollout', src: 'Source: All-five-stage simulation on n = 1,000 OPD visits (97.7 → 50.5m full visit; 3.9m exam untouched); 500-OPD/day financial model to be validated in A/B pilot.', say: 'Across all five stages—not pharmacy alone—patients save about 47 minutes per visit on average, bringing the full visit from ~98 to ~50 minutes while keeping the doctor exam untouched. On the right, for a 500-OPD-a-day hospital, this models to roughly 78.75 lakh in annual net contribution with a 4.5-month payback—and we validate it safely through a three-phase progressive A/B rollout before scaling hospital-wide.',
     html: () => `<div class="sl">
       ${stageKick(5, 'All Five Stages · Modeled Impact & Rollout')}
-      <h2 class="hh rv" ${rv(.1)}>About 47 minutes saved<br><em>per visit on average.</em></h2>
-      <div class="hbars">
-        ${BASE_SEG.filter(s => s[0] !== 'Doctor exam').map((s, i) => {
-          const to = { 'Check-in': 2.3, 'Lobby queue': 35.4, 'Triage': 3.3, 'Paperwork': 2.2, 'Pharmacy': 3.4 }[s[0]];
-          const saved = +(s[1] - to).toFixed(1);
-          return bar(s[0], `~${Math.round(s[1])} → ~${Math.round(to)} min`, Math.max(12, saved / 17.3 * 100), `−${Math.round(saved)} min`, CT, .15 + i * .08);
-        }).join('')}
+      <h2 class="hh rv" ${rv(.1)}>About 47 minutes saved <em>per visit on average.</em></h2>
+      <div class="imp-split">
+        <div class="imp-col imp-bars rv" ${rv(.2)}>
+          <div class="hbars" style="gap:1.2vh">
+            ${BASE_SEG.filter(s => s[0] !== 'Doctor exam').map((s, i) => {
+              const to = { 'Check-in': 2.3, 'Lobby queue': 35.4, 'Triage': 3.3, 'Paperwork': 2.2, 'Pharmacy': 3.4 }[s[0]];
+              const saved = +(s[1] - to).toFixed(1);
+              return bar(s[0], `~${Math.round(s[1])} → ~${Math.round(to)} min`, Math.max(18, saved / 17.3 * 100), `−${Math.round(saved)} min`, CT, .15 + i * .07);
+            }).join('')}
+          </div>
+          <div class="imp-pill">
+            <div><strong>~98 → ~50 min</strong><div style="font-size:12px;color:#0B4F4A">Full visit (all 5 stages)</div></div>
+            <span style="text-align:right"><b>~4 min</b> doctor exam<br>100% protected</span>
+          </div>
+        </div>
+
+        <div class="imp-col rv" ${rv(.35)}>
+          <div class="vc-card">
+            <div class="vc-head"><span>💰 Illustrative 500-OPD/day Model</span><small>Not yet realised</small></div>
+            <div class="roi3">
+              <div><strong>~₹26L</strong><span>Setup Capex<br>(+₹9L/yr Opex)</span></div>
+              <div><strong>~₹78.75L</strong><span>Projected annual<br>net contribution</span></div>
+              <div><strong>~4.5 mo</strong><span>Estimated<br>payback</span></div>
+            </div>
+          </div>
+
+          <div class="vc-card">
+            <div class="vc-head"><span>🚀 Progressive A/B Rollout</span><small>Pilot-first</small></div>
+            <div class="road3">
+              <div><b>Weeks 1–4</b><strong>A/B Pilot</strong><span>1 OPD wing in shadow mode</span></div>
+              <div><b>Weeks 5–12</b><strong>Stage Rollout</strong><span>Safety gates &amp; instant rollback</span></div>
+              <div><b>Month 4+</b><strong>Scale</strong><span>Hospital-wide guardrail dashboard</span></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="ins rv" ${rv(.65)}><p style="margin:0">⏱️ <b>Full visit: ~98 → ~50 min</b> (average doctor exam stays at <b>~4 min</b>; modelled impact of all five stages, not pharmacy alone).<br>💰 <b>Illustrative 500-OPD/day model (not yet realised):</b> ~₹26L setup + ~₹9L/yr Opex → ~₹78.75L/yr projected net contribution (~4.5-month payback), to be validated in the pilot.<br>🚀 <b>Progressive A/B Rollout:</b> Wk 1–4 A/B pilot (1 wing, shadow mode) → Wk 5–12 stage rollout (safety gates &amp; instant rollback) → Mo 4+ hospital-wide guardrail dashboard.</p></div>
     </div>` },
 
   /* ---------------- 16. CLOSE ---------------- */
