@@ -113,7 +113,7 @@ const STEP_PERSONAS = {
   4: [{ id: 'patient', label: '📱 Divya (Phone & Map)' }, { id: 'kiosk', label: '🗺️ Lobby Kiosk & Map' }, { id: 'admin', label: '🖥️ Gate & Queue Admin' }, { id: 'nurse', label: '🩺 Triage Nurse' }, { id: 'queue', label: '👩‍⚕️ Nurse Station' }],
   5: [{ id: 'doctor', label: '👨‍⚕️ Dr. Arvind (Doctor)' }, { id: 'patient', label: '📱 Divya (In Cabin)' }],
   6: [{ id: 'doctor', label: '👩‍⚕️ Nurse & Dr. Arvind' }, { id: 'pharmacy', label: '💊 Pharmacy & Lab Desk' }],
-  7: [{ id: 'lab', label: '🧪 Lab Tech & Doctor' }, { id: 'patient', label: '📱 Divya (At Home)' }],
+  7: [{ id: 'lab', label: '🧪 Lab Tech (Karthik)' }, { id: 'doctor', label: '👨‍⚕️ Dr. Arvind (Doctor)' }, { id: 'patient', label: '📱 Divya (At Home)' }],
   8: [{ id: 'pharmacy', label: '💊 Pharmacist (#P-14)' }, { id: 'patient', label: '📱 Divya (Waiting Area)' }],
   9: [{ id: 'patient', label: '📱 Divya (App & WhatsApp)' }, { id: 'nurse', label: '👩‍⚕️ Follow-Up Nurse Desk' }]
 };
@@ -492,20 +492,90 @@ function renderPersonaDemo() {
     return;
   }
 
+  // STEP 7: Dr. Arvind separate clinical decision view (Updated Rx & Follow-up OR Admit Patient)
+  if (S.step === 7 && p === 'doctor') {
+    const isPos = S.optionalLab && S.labResult === 'positive';
+    const isAdmit = S.doctorLabAction === 'admit';
+    const strength = S.medGemma8mg ? '8mg' : '16mg';
+    desk('Dr. Arvind Menon • Post-Lab Clinical Action', '12:35 PM • Remote Review (Zero Repeat Queue)', `
+      <div class="card ${isPos ? 'amber' : ''}">
+        <h4>Incoming Lab Alert (#LAB-409) <span class="pill ${isPos ? 'r' : S.labResult === 'negative' ? 'g' : 'a'}">${!S.optionalLab ? 'No Lab Ordered' : S.labResult === 'pending' ? 'Pending' : isPos ? 'Dengue NS1 POSITIVE' : 'Negative'}</span></h4>
+        <p style="margin:6px 0 0;font-size:.9em"><b>Raghavan S. (72M)</b> • Platelets: <b>1,45,000 /µL</b> • Hb: <b>13.4 g/dL</b> • Allergies: <b style="color:var(--red)">Sulfa drugs</b>, NSAID sensitivity.</p>
+      </div>
+
+      ${isPos ? `
+        <div class="card indigo">
+          <h4>Choose Clinical Care Path <span class="pill i">Doctor's Decision</span></h4>
+          <div class="chips" style="margin-top:8px">
+            <button class="chip ${!isAdmit ? 'sel' : ''}" data-dlact="rx">💊 Send Updated Medicines &amp; Home Follow-Up</button>
+            <button class="chip ${isAdmit ? 'sel' : ''}" data-dlact="admit" style="${isAdmit ? 'background:var(--red);border-color:var(--red)' : 'border-color:var(--red);color:var(--red)'}">🏥 Recommend Admission (IPD Bed)</button>
+          </div>
+
+          ${!isAdmit ? `
+            <div class="grid2" style="margin:10px 0">
+              <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:.88em">
+                <b>Initial Rx (10:22 AM)</b>
+                <ul style="margin:6px 0 0;padding-left:18px">
+                  <li>Amlodipine 5mg — 1-0-0</li>
+                  <li>${S.genericSwap ? 'Betahistine' : 'Vertin'} ${strength} — 1-0-1</li>
+                </ul>
+              </div>
+              <div style="background:var(--teal-l);border:1.5px solid var(--teal);border-radius:10px;padding:11px;font-size:.88em">
+                <b style="color:var(--teal-d)">Updated Dengue Protocol (12:35 PM)</b>
+                <ul style="margin:6px 0 0;padding-left:18px">
+                  <li><b>Amlodipine 5mg</b> (Continued)</li>
+                  <li><b>Paracetamol 650mg</b> (Replaces Vertin)</li>
+                  <li><b>WHO ORS Sachet</b> (Hydration)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="note" style="margin-bottom:10px"><b>🔒 Safety Guardrail:</b> Painkillers like ibuprofen and aspirin are blocked automatically because dengue is positive and platelets are borderline.</div>
+            <button class="btn ok-btn" id="docApproveRx" ${S.postLabApproved ? 'disabled' : ''}>
+              ${S.postLabApproved ? '✓ Updated Medicines & Follow-Up Sent to Divya' : '✓ Approve Updated Medicines & Notify Divya'}
+            </button>
+          ` : `
+            <div class="danger" style="margin:10px 0">
+              <b>Inpatient Observation Order:</b> Age 72 + Dengue Positive + borderline platelets (1,45,000 /µL). Reserve a Senior Observation / IPD Bed and alert Admissions &amp; Nursing directly.
+            </div>
+            <button class="btn red-btn" id="docApproveAdmit" ${S.postLabApproved ? 'disabled' : ''}>
+              ${S.postLabApproved ? '✓ IPD Bed Reserved & Urgent Alert Sent to Divya' : '🏥 Confirm Admission & Alert Admissions + Divya'}
+            </button>
+          `}
+        </div>
+      ` : `<div class="info">Mark Dengue NS1 as <b>POSITIVE (Confirmed)</b> on Lab Tech Karthik's screen to unlock Dr. Arvind's remote clinical actions.</div>`}
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost sm" data-persona="lab">← Lab Tech Karthik</button>
+          <button class="btn ghost sm" data-persona="patient">View Divya's Phone →</button>
+        </div>
+        <button class="btn sm" id="docToStep8">Next: Priority Pharmacy →</button>
+      </div>`);
+    document.querySelectorAll('[data-dlact]').forEach(b => b.onclick = () => { S.doctorLabAction = b.dataset.dlact; S.postLabApproved = false; render(); });
+    if ($('#docApproveRx')) $('#docApproveRx').onclick = () => { S.doctorLabAction = 'rx'; S.postLabApproved = true; render(); };
+    if ($('#docApproveAdmit')) $('#docApproveAdmit').onclick = () => { S.doctorLabAction = 'admit'; S.postLabApproved = true; render(); };
+    if ($('#docToStep8')) $('#docToStep8').onclick = () => { S.step = 8; render(); };
+    return;
+  }
+
   // STEP 7: Divya at Home waiting for Lab
   if (S.step === 7 && p === 'patient') {
     const isPos = S.optionalLab && S.labResult === 'positive';
-    phone('CareFlow • Lab & Medicine Update', 'Divya (At Home)', `
-      <div class="card ${S.postLabApproved ? 'green' : isPos ? 'amber' : ''}">
-        <h4>Lab Status <span class="pill ${S.postLabApproved ? 'g' : isPos ? 'a' : 's'}">${!S.optionalLab ? 'No Lab Ordered' : S.labResult === 'pending' ? 'Test in Progress' : S.labResult.toUpperCase()}</span></h4>
-        <p style="margin:6px 0 0">${S.postLabApproved
+    const isAdmit = S.doctorLabAction === 'admit';
+    phone('CareFlow • Lab & Doctor Update', 'Divya (At Home)', `
+      <div class="card ${S.postLabApproved ? (isAdmit ? 'red' : 'green') : isPos ? 'amber' : ''}">
+        <h4>Lab &amp; Doctor Status <span class="pill ${S.postLabApproved ? (isAdmit ? 'r' : 'g') : isPos ? 'a' : 's'}">${!S.optionalLab ? 'No Lab Ordered' : S.labResult === 'pending' ? 'Test in Progress' : S.postLabApproved ? (isAdmit ? 'Admission Advised' : 'Rx Updated ✓') : S.labResult.toUpperCase()}</span></h4>
+        <p style="margin:6px 0 0">${S.postLabApproved && isAdmit
+          ? '<b>🚨 Urgent Notice from Dr. Arvind Menon:</b> Dengue NS1 is Positive with borderline platelets. Dr. Arvind recommends inpatient observation. <b>Senior Ward bed reserved</b> — please come straight to the Admissions Desk (zero OPD queue).'
+          : S.postLabApproved
           ? 'Dr. Arvind reviewed the Dengue Positive result and updated Dad\'s medicines remotely. <b>No need to come back to the hospital!</b>'
-          : isPos ? 'Dengue NS1 is Positive. Dr. Arvind has been alerted to review and update medicines remotely.'
-          : 'Sample collected. You will get an alert on WhatsApp as soon as Dr. Arvind reviews it.'}</p>
+          : isPos ? 'Dengue NS1 is Positive. Dr. Arvind has been alerted to review and decide next steps.'
+          : 'Sample collected. You will get an alert on your phone as soon as Dr. Arvind reviews it.'}</p>
       </div>
-      ${S.postLabApproved ? `<div class="ok"><b>Updated Medicines Sent:</b> ${getActiveMeds().map(m => m.name).join(', ')}</div>` : ''}
-      <button class="btn ghost sm" data-persona="lab" style="width:100%">← Switch to Lab &amp; Doctor Desk</button>
-    `, `<span class="pill ${S.postLabApproved ? 'g' : 'a'}">${S.postLabApproved ? 'Updated ✓' : 'Live'}</span>`);
+      ${S.postLabApproved && !isAdmit ? `<div class="ok"><b>Updated Medicines Sent:</b> ${getActiveMeds().map(m => m.name).join(', ')}</div>` : ''}
+      ${S.postLabApproved && isAdmit ? `<div class="danger"><b>Direct Admission Pass:</b> Priority Senior Observation Bed • Gate 1 Wheelchair Ready • Show Token #A-14 at Admissions.</div>` : ''}
+      <button class="btn ghost sm" data-persona="doctor" style="width:100%">← Switch to Dr. Arvind's Screen</button>
+    `, `<span class="pill ${S.postLabApproved ? (isAdmit ? 'r' : 'g') : 'a'}">${S.postLabApproved ? (isAdmit ? 'Urgent' : 'Updated ✓') : 'Live'}</span>`);
     return;
   }
 

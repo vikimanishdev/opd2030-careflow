@@ -274,9 +274,9 @@ function getGraph() {
       nd('n2', 'human', '🧪', 'Lab marks result', lab ? (res === 'pending' ? 'Waiting for the lab' : `Result: ${res}`) : 'No lab ordered', 1, 1, res === 'pending' ? 'hitl' : 'done'),
       nd('n3', 'decision', '❓', 'Positive?', res === 'pending' ? 'Waiting' : `NS1 is ${res}`, 2, 1, res === 'pending' ? 'idle' : 'done'),
       nd('n4', 'rule', '🏛️', 'Draft govt health report', 'Area count only, no names', 3, 0, !pos ? (res === 'negative' ? 'dim' : 'idle') : S.idspSubmitted ? 'done' : 'hitl'),
-      nd('n5', 'human', '🔄', 'Doctor 1-tap update', 'Medicines changed remotely', 3, 1, !pos ? (res === 'negative' ? 'dim' : 'idle') : S.postLabApproved ? 'done' : 'hitl'),
+      nd('n5', 'human', '👨‍⚕️', 'Doctor decides', !pos ? 'Waiting for positive' : S.doctorLabAction === 'admit' ? 'Recommend IPD admission' : 'Update Rx & follow-up remotely', 3, 1, !pos ? (res === 'negative' ? 'dim' : 'idle') : S.postLabApproved ? 'done' : 'hitl'),
       nd('n6', 'end', '✅', 'No change needed', 'Keep the same medicines', 3, 2, res === 'negative' ? 'done' : 'dim'),
-      nd('n7', 'agent', '💬', 'Sync pharmacy + WhatsApp', 'New medicines, new plan', 4, 1, S.postLabApproved ? 'done' : 'idle')
+      nd('n7', 'agent', '💬', S.doctorLabAction === 'admit' ? 'Reserve bed & alert Divya' : 'Sync pharmacy + WhatsApp', S.doctorLabAction === 'admit' ? 'Direct IPD admission pass' : 'New medicines, new plan', 4, 1, S.postLabApproved ? 'done' : 'idle')
     ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4', 'Yes', res === 'negative'), ed('n3', 'n5', 'Yes', res === 'negative'), ed('n3', 'n6', 'No', res !== 'negative'), ed('n5', 'n7'), ed('n6', 'n7', '', res !== 'negative')] };
     if (!lab) g.nodes.forEach(n => n.status = 'dim');
     return g;
