@@ -844,205 +844,116 @@ function step1Book() {
 }
 
 /* ============================================================================
-   STEP 2: DOCTOR & SLOT (CONVERSATIONAL BOOKING · DR. ARVIND ALIGNED)
+   STEP 2: DOCTOR & SLOT (CALM SINGLE-SCREEN · PROGRESSIVE DISCLOSURE)
    ============================================================================ */
 const BOOK_DOCTORS = [
-  { id: 'arvind', name: 'Dr. Arvind Menon', years: 22, fee: 900, note: 'Primary · General Medicine' },
+  { id: 'arvind', name: 'Dr. Arvind Menon', years: 22, fee: 900, note: 'General Medicine' },
   { id: 'priya',  name: 'Dr. Priya Nair',   years: 15, fee: 750, note: 'General Medicine' },
   { id: 'rohan',  name: 'Dr. Rohan Mehta',  years: 11, fee: 700, note: 'General Medicine' }
 ];
-const BOOK_TIMES = ['09:00 AM', '09:30 AM', '10:00 AM', '10:15 AM', '10:35 AM', '11:00 AM', '11:30 AM', '12:00 PM'];
-const BOOK_DAYS = ['Today', 'Saturday', 'Monday'];
 const EXPRESS_FEE = 299;
 const bookDoctor = () => BOOK_DOCTORS.find(d => d.id === S.bookingDoctor) || BOOK_DOCTORS[0];
 const bookMoney = n => '₹' + n.toLocaleString('en-IN');
 
-function bookSlots(id, day) {
-  return BOOK_TIMES.map((time, i) => {
-    if (id === 'arvind' && day === 'Today') {
-      // Auto-released senior cancellation slots keep the live demo aligned on Today · 10:15 AM
-      const open = ['10:15 AM', '10:35 AM', '11:00 AM'].includes(time);
-      return { time, booked: !open, tag: time === '10:15 AM' ? 'Senior 15m' : '' };
-    }
-    const booked = ((i + (id === 'priya' ? 1 : 2) + Math.max(0, BOOK_DAYS.indexOf(day))) % 4 === 0);
-    return { time, booked, tag: time === '10:15 AM' ? 'Senior 15m' : '' };
-  });
-}
-
 function step2Slot() {
-  if (!Array.isArray(S.bookingHistory)) S.bookingHistory = [];
-  const d = bookDoctor();
-  const say = (text, role = 'a') => S.bookingHistory.push({ text, role });
-  const free = (id, day) => bookSlots(id, day).filter(x => !x.booked);
-  const langLabel = S.lang === 'hi' ? 'Hindi' : S.lang === 'ta' ? 'Tamil' : 'English';
+  const doc = bookDoctor();
+  const total = doc.fee + (S.expressAssist ? EXPRESS_FEE : 0);
+  const slots = [
+    { t: '10:15 AM', tag: 'Best · ~2m wait' },
+    { t: '10:35 AM', tag: '~5m wait' },
+    { t: '11:00 AM', tag: '~9m wait' }
+  ];
 
-  const choices = items => `<div class="chips" style="display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:8px 0">${items.map(([label, action, primary]) => `<button type="button" class="chip ${primary ? 'sel' : ''}" data-book="${action}" style="white-space:normal;text-align:left;padding:9px 12px;line-height:1.35">${label}</button>`).join('')}</div>`;
-
-  let controls = '';
-  const phaseStep = S.bookingPhase <= 3 ? 1 : S.bookingPhase === 4 ? 2 : S.bookingPhase === 5 ? 3 : 4;
-
-  if (S.bookingPhase === 0) {
-    if (!S.bookingHistory.length) {
-      say(`Intake saved (${S.symptoms.join(', ')}${S.wheelchair ? ' • Wheelchair at Gate 1' : ''}). No emergency red flags found. Shall I check <b>Dr. Arvind Menon (22 yrs exp)</b> or show other General Medicine doctors?`);
-    }
-    controls = choices([
-      ['✓ Check Dr. Arvind Menon (Recommended · 22 yrs)', 'check', true],
-      ['Browse other General Medicine doctors', 'other', false]
-    ]);
-  } else if (S.bookingPhase === 1) {
-    controls = choices([
-      ['⭐ Keep Dr. Arvind — check waitlist & next open days', 'later', true],
-      ['View alternative General Medicine doctors', 'other', false],
-      ['📞 Request front-desk coordinator callback', 'human', false]
-    ]);
-  } else if (S.bookingPhase === 2) {
-    controls = choices(
-      BOOK_DOCTORS.filter(x => x.id !== 'arvind').map(x => [`<b>${x.name}</b> (${x.years} yrs exp) · ${bookMoney(x.fee)}`, 'doctor:' + x.id, false])
-        .concat([['← Stay with Dr. Arvind Menon', 'later', true]])
-    );
-  } else if (S.bookingPhase === 3) {
-    controls = choices([
-      ['⭐ Today · Auto-released senior slot (Dr. Arvind)', 'day:Today', true],
-      ['Saturday · View Dr. Arvind open slots', 'day:Saturday', false],
-      ['Monday · View Dr. Arvind open slots', 'day:Monday', false]
-    ]);
-  } else if (S.bookingPhase === 4) {
-    const all = bookSlots(S.bookingDoctor, S.bookingDay);
-    const openCount = free(d.id, S.bookingDay).length;
-    controls = `
-      <div class="card" style="padding:10px 12px;margin:4px 0">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-          <b>${d.name}</b>
-          <span class="pill g">${openCount} open</span>
-        </div>
-        <div class="muted" style="font-size:.82em;margin-top:2px">${S.bookingDay} • 15-min Senior Priority slots • ${bookMoney(d.fee)}</div>
-      </div>
-      <div class="chips" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">${all.map(x => `
-        <button type="button" class="chip ${S.slot === x.time && !x.booked ? 'sel' : ''}" data-book="slot:${x.time}" ${x.booked ? 'disabled' : ''} style="white-space:normal;text-align:center;padding:8px 6px;opacity:${x.booked ? '.38' : '1'};line-height:1.25">
-          <b>${x.time}</b><br><span style="font-size:.78em">${x.booked ? 'Booked' : (x.tag || 'Available')}</span>
+  const happyHtml = `
+    <div>
+      <div style="font-size:.82em;font-weight:700;color:var(--ink);margin-bottom:6px">Choose a comfortable time (${S.bookingDay || 'Today'})</div>
+      <div class="chips" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${slots.map(x => `
+        <button type="button" class="chip ${S.slot === x.t ? 'sel' : ''}" data-slot="${x.t}" style="white-space:normal;text-align:center;padding:8px 4px;line-height:1.25">
+          <b>${x.t}</b><br><span style="font-size:.74em;opacity:.85">${x.tag}</span>
         </button>`).join('')}
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
-        <button type="button" class="chip" data-book="later" style="font-size:.78em">Change day</button>
-        <button type="button" class="chip" data-book="other" style="font-size:.78em">Other doctors</button>
-        <button type="button" class="chip" data-book="human" style="font-size:.78em">Coordinator</button>
-      </div>`;
-  } else if (S.bookingPhase === 5) {
-    controls = `
-      <div class="note" style="font-size:.82em;margin:4px 0"><b>Optional Express Assistance (+${bookMoney(EXPRESS_FEE)}):</b> Assisted arrival &amp; front-desk coordination only — never faster clinical triage.</div>
-      ${choices([
-        ['Standard booking · ₹0 extra (Recommended)', 'express:no', true],
-        [`Add Express Assistance · +${bookMoney(EXPRESS_FEE)}`, 'express:yes', false],
-        ['← Change time slot', 'day:' + S.bookingDay, false]
-      ])}`;
-  } else if (S.bookingPhase === 6) {
-    const total = d.fee + (S.expressAssist ? EXPRESS_FEE : 0);
-    controls = `
-      <div class="card green" style="padding:11px 12px;line-height:1.6;font-size:.88em">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <b>Review Appointment</b>
-          <span class="pill a">Senior 15-min</span>
+    </div>
+
+    <label class="card ${S.expressAssist ? 'green' : ''}" style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer;margin:2px 0">
+      <input type="checkbox" id="expChk" ${S.expressAssist ? 'checked' : ''} style="margin-top:3px;accent-color:var(--teal);width:16px;height:16px;flex-shrink:0">
+      <div style="font-size:.84em;line-height:1.35">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <b>Optional Express Assistance</b>
+          <span class="pill ${S.expressAssist ? 'g' : 's'}">+${bookMoney(EXPRESS_FEE)}</span>
         </div>
-        <div><b>Patient:</b> Raghavan S. (72M)</div>
-        <div><b>Doctor:</b> ${d.name} (${d.years} yrs)</div>
-        <div><b>Slot:</b> ${S.bookingDay} · <b>${S.slot}</b></div>
-        <div><b>Consultation:</b> ${bookMoney(d.fee)}${S.expressAssist ? ` + Express ${bookMoney(EXPRESS_FEE)}` : ''}</div>
-        <div style="border-top:1px solid var(--line);margin:6px 0;padding-top:6px;display:flex;justify-content:space-between">
-          <b>Estimated total</b><b>${bookMoney(total)}</b>
-        </div>
-        <div class="muted" style="font-size:.8em">Illustrative charges · pay at hospital • 24h local-language WhatsApp reminder armed.</div>
+        <div class="muted" style="font-size:.86em;margin-top:2px">Assisted arrival &amp; front-desk help only — never faster clinical triage.</div>
       </div>
-      <button type="button" class="btn" data-book="confirm" style="width:100%;margin-top:6px">✓ Confirm &amp; Generate QR Pass →</button>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-        <button type="button" class="chip" data-book="expressback" style="font-size:.78em">Change Express</button>
-        <button type="button" class="chip" data-book="back" style="font-size:.78em">Change Doctor/Slot</button>
-      </div>`;
-  } else if (S.bookingPhase === 7) {
-    controls = `
-      <div class="ok" style="font-size:.84em"><b>✓ Coordinator callback requested</b> (simulated). Intake summary shared with the human booking desk.</div>
-      ${choices([
-        ['Keep Dr. Arvind — check open slots', 'later', true],
-        ['View alternative doctors', 'other', false]
-      ])}`;
-  }
+    </label>
 
-  const history = S.bookingHistory.map(m => `<div class="bub ${m.role}">${m.text}</div>`).join('');
-  phone(
-    'CareFlow • Booking Assistant',
-    `Divya • ${langLabel} • Step ${phaseStep} of 4`,
-    history + controls,
-    `<button type="button" class="chip" id="resetBookBtn" style="padding:2px 8px;font-size:.72em;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)">↺ Reset</button>`
-  );
+    <div class="ok" style="font-size:.8em;padding:8px 10px">
+      <b>Pay at hospital:</b> ${bookMoney(total)} (illustrative) • 24h local-language WhatsApp reminder armed.
+    </div>
+    <button type="button" class="btn" id="confSlot" style="width:100%">✓ Confirm ${S.bookingDay || 'Today'} · ${S.slot} (${bookMoney(total)}) →</button>`;
 
-  const pb = $('#pb');
-  if (pb) { pb.style.overflowY = 'auto'; requestAnimationFrame(() => { pb.scrollTop = pb.scrollHeight; }); }
+  const fullHtml = `
+    <div class="danger" style="font-size:.84em;padding:9px 11px;line-height:1.4">
+      <b>Dr. Arvind Menon is 10/10 full today.</b><br>
+      We never auto-switch doctors. Choose what works best:
+    </div>
+    <div class="chips" style="display:flex;flex-direction:column;align-items:stretch;gap:6px">
+      <button type="button" class="chip ${S.fullChoice === 'wait' ? 'sel' : ''}" data-fc="wait" style="white-space:normal;text-align:left;padding:9px 11px;line-height:1.3">
+        <b>⭐ Keep Dr. Arvind Menon</b><br><span style="font-size:.84em;opacity:.88">Today's auto-released waitlist (10:15 AM) or Saturday / Monday</span>
+      </button>
+      <button type="button" class="chip ${S.fullChoice === 'alt' ? 'sel' : ''}" data-fc="alt" style="white-space:normal;text-align:left;padding:9px 11px;line-height:1.3">
+        <b>View other General Medicine doctors</b><br><span style="font-size:.84em;opacity:.88">Dr. Priya Nair (15 yrs · ₹750) or Dr. Rohan Mehta (11 yrs · ₹700)</span>
+      </button>
+      <button type="button" class="chip ${S.fullChoice === 'call' ? 'sel' : ''}" data-fc="call" style="white-space:normal;text-align:left;padding:9px 11px;line-height:1.3">
+        <b>📞 Request front-desk callback</b><br><span style="font-size:.84em;opacity:.88">Human coordinator calls Divya with intake summary</span>
+      </button>
+    </div>
+    ${S.fullChoice === 'wait' ? `
+      <div class="ok" style="font-size:.82em;padding:8px 10px">
+        <b>Dr. Arvind Menon · Pick day:</b>
+        <div class="chips" style="margin-top:6px;gap:5px">${['Today', 'Saturday', 'Monday'].map(day => `
+          <button type="button" class="chip ${S.bookingDay === day ? 'sel' : ''}" data-day="${day}" style="padding:4px 9px;font-size:.85em">${day === 'Today' ? 'Today (Waitlist 10:15 AM)' : day}</button>`).join('')}
+        </div>
+      </div>` : ''}
+    ${S.fullChoice === 'alt' ? `
+      <div class="ok" style="font-size:.82em;padding:8px 10px">
+        <b>Verified doctors available today:</b>
+        <div class="chips" style="margin-top:6px;gap:5px">${BOOK_DOCTORS.filter(x => x.id !== 'arvind').map(x => `
+          <button type="button" class="chip ${S.bookingDoctor === x.id ? 'sel' : ''}" data-doc="${x.id}" style="padding:4px 9px;font-size:.85em">${x.name} (${bookMoney(x.fee)})</button>`).join('')}
+        </div>
+      </div>` : ''}
+    ${S.fullChoice === 'call' ? `<div class="ok" style="font-size:.82em;padding:8px 10px">✓ Simulated coordinator callback requested. Intake summary shared with the booking desk.</div>` : ''}
+    <button type="button" class="btn" id="confSlot" style="width:100%">Continue with Choice →</button>`;
 
-  const resetBtn = $('#resetBookBtn');
-  if (resetBtn) resetBtn.onclick = () => {
-    S.bookingPhase = 0; S.bookingDoctor = 'arvind'; S.bookingDay = 'Today'; S.slot = '10:15 AM';
-    S.bookingConfirmed = false; S.expressAssist = false; S.rosterFull = false; S.fullChoice = null;
-    S.bookingHistory = []; notifyWorkflowChanged(); render();
+  phone('Doctor & Priority Slot', 'Calm 1-Screen Booking • No Auto-Switch', `
+    <div class="card" style="padding:11px 12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <b style="font-size:1.02em">${doc.name}</b>
+        <span class="pill ${S.rosterFull ? 'r' : 'g'}">${S.rosterFull ? '10/10 Full' : 'Best Match'}</span>
+      </div>
+      <div class="muted" style="font-size:.82em;margin-top:2px">${doc.note} • ${doc.years} yrs exp • ${bookMoney(doc.fee)}</div>
+      <div class="muted" style="font-size:.8em;margin-top:4px">Matched from: ${S.symptoms.join(', ')} • No red flags</div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <span class="pill a">Senior 15-min slot</span>
+        <button type="button" class="chip ${S.rosterFull ? 'sel' : ''}" id="toggleFullBtn" style="padding:3px 9px;font-size:.75em">${S.rosterFull ? '↺ Back to Open Slots' : 'Test: 10/10 Roster Full'}</button>
+      </div>
+    </div>
+    ${S.rosterFull ? fullHtml : happyHtml}
+  `, `<span class="pill t">${S.lang.toUpperCase()}</span>`);
+
+  $('#toggleFullBtn').onclick = () => {
+    S.rosterFull = !S.rosterFull;
+    if (!S.rosterFull) { S.fullChoice = null; S.bookingDoctor = 'arvind'; S.bookingDay = 'Today'; }
+    notifyWorkflowChanged(); render();
   };
-
-  document.querySelectorAll('[data-book]').forEach(b => b.onclick = () => {
-    const a = b.dataset.book;
-    if (a === 'check') {
-      S.rosterFull = true; S.fullChoice = null;
-      say('Please check Dr. Arvind Menon.', 'u');
-      say('Dr. Arvind Menon\'s regular roster is <b>10/10 full</b>. We never auto-switch doctors — would you like his auto-released waitlist / next open day, another doctor, or a coordinator callback?');
-      S.bookingPhase = 1;
-    } else if (a === 'other') {
-      S.rosterFull = true; S.fullChoice = 'alt';
-      say('Show other General Medicine doctors.', 'u');
-      say('Here are two verified General Medicine doctors. You can also stay with Dr. Arvind Menon anytime.');
-      S.bookingPhase = 2;
-    } else if (a === 'later') {
-      S.rosterFull = true; S.fullChoice = 'wait'; S.bookingDoctor = 'arvind';
-      say('I want to stay with Dr. Arvind Menon.', 'u');
-      say('Good news — <b>3 senior priority slots</b> just opened from auto-released cancellations today, plus slots on Saturday &amp; Monday. Which day works?');
-      S.bookingPhase = 3;
-    } else if (a === 'human') {
-      S.rosterFull = true; S.fullChoice = 'call';
-      say('Please arrange a front-desk coordinator callback.', 'u');
-      say('A simulated booking-desk callback has been requested with Raghavan\'s intake summary.');
-      S.bookingPhase = 7;
-    } else if (a.startsWith('doctor:')) {
-      S.bookingDoctor = a.slice(7); S.bookingDay = 'Today';
-      const x = bookDoctor();
-      say('Check ' + x.name + '.', 'u');
-      say(`${x.name} has <b>${free(x.id, S.bookingDay).length} open slots</b> today. Please pick a time.`);
-      S.bookingPhase = 4;
-    } else if (a.startsWith('day:')) {
-      S.bookingDoctor = 'arvind'; S.bookingDay = a.slice(4);
-      say(`Check Dr. Arvind Menon for ${S.bookingDay}.`, 'u');
-      say(`Found <b>${free('arvind', S.bookingDay).length} open slots</b> with Dr. Arvind Menon (${S.bookingDay}). Pick a comfortable time:`);
-      S.bookingPhase = 4;
-    } else if (a.startsWith('slot:')) {
-      const time = a.slice(5);
-      if (!free(S.bookingDoctor, S.bookingDay).some(x => x.time === time)) return;
-      S.slot = time;
-      say(`${S.bookingDay} at ${time} works for Dad.`, 'u');
-      say(`Consultation fee: <b>${bookMoney(bookDoctor().fee)}</b>. Choose standard booking or add optional Express Assistance (+${bookMoney(EXPRESS_FEE)}).`);
-      S.bookingPhase = 5;
-    } else if (a.startsWith('express:')) {
-      S.expressAssist = a === 'express:yes';
-      say(S.expressAssist ? 'Add Express Assistance (+₹299).' : 'Standard booking is fine.', 'u');
-      say('Please review the summary below and confirm to generate your QR visit pass.');
-      S.bookingPhase = 6;
-    } else if (a === 'expressback') {
-      say('Let me change the Express option.', 'u');
-      S.bookingPhase = 5;
-    } else if (a === 'back') {
-      say('I want to change the doctor or slot.', 'u');
-      S.bookingPhase = 1;
-    } else if (a === 'confirm') {
-      S.bookingConfirmed = true;
-      say('Confirm appointment &amp; generate QR.', 'u');
-      say('Booking confirmed! Opening your Digital Visit Pass.');
-      S.step = 3;
-    }
+  document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { S.slot = b.dataset.slot; notifyWorkflowChanged(); render(); });
+  if ($('#expChk')) $('#expChk').onchange = e => { S.expressAssist = e.target.checked; notifyWorkflowChanged(); render(); };
+  document.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => {
+    S.fullChoice = b.dataset.fc;
+    if (S.fullChoice === 'wait') S.bookingDoctor = 'arvind';
     notifyWorkflowChanged(); render();
   });
+  document.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { S.bookingDoctor = 'arvind'; S.bookingDay = b.dataset.day; notifyWorkflowChanged(); render(); });
+  document.querySelectorAll('[data-doc]').forEach(b => b.onclick = () => { S.bookingDoctor = b.dataset.doc; S.bookingDay = 'Today'; notifyWorkflowChanged(); render(); });
+  $('#confSlot').onclick = () => { S.bookingConfirmed = true; S.step = 3; notifyWorkflowChanged(); render(); };
 }
 
 /* ============================================================================
