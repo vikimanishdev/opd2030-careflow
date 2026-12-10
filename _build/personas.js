@@ -180,24 +180,32 @@ function renderPersonaDemo() {
 
   // STEP 2: Scheduling Admin
   if (S.step === 2 && p === 'admin') {
-    desk('Scheduling Admin • Doctor Slot Board', 'Dr. Arvind Menon (General Medicine) • Morning OPD', `
+    const doc = typeof bookDoctor === 'function' ? bookDoctor() : { name: 'Dr. Arvind Menon', fee: 900 };
+    const statusPill = S.bookingConfirmed
+      ? '<span class="pill g">Confirmed ✓</span>'
+      : (S.fullChoice === 'call' ? '<span class="pill r">Callback Req</span>' : '<span class="pill a">In Chat</span>');
+    desk('Scheduling Admin • Doctor Slot Board', `${doc.name} (General Medicine) • Morning OPD`, `
       <div class="grid2">
         <div class="card green">
           <h4>Smart Slot Assignment <span class="pill g">15-Min Senior Slot</span></h4>
-          <p style="margin:6px 0 0">${S.rosterFull ? '<b>Dr. Arvind 10/10 Full:</b> Patient shown 3 transparent choices (never auto-switched).' : `<b>Raghavan S. (72M)</b> placed in <b>${S.slot}</b> with Dr. Arvind Menon so he is not rushed.`}</p>
+          <p style="margin:6px 0 0">${S.bookingConfirmed
+            ? `<b>Raghavan S. (72M)</b> confirmed for <b>${S.bookingDay} · ${S.slot}</b> with <b>${doc.name}</b>${S.expressAssist ? ' (+Express Assistance)' : ''}.`
+            : (S.rosterFull
+              ? '<b>Dr. Arvind 10/10 Full:</b> Divya shown transparent waitlist / doctor / callback choices (never auto-switched).'
+              : `<b>Raghavan S. (72M)</b> in booking chat — 15-min Senior Priority slot held for <b>${S.slot}</b>.`)}</p>
           <p class="muted" style="margin:4px 0 0">Emergency red flags: None • Auto-reminder armed (24h before, local language).</p>
         </div>
         <div class="card">
           <h4>Morning Rush &amp; Auto-Release</h4>
           <p style="margin:6px 0 0"><b>9–10 AM:</b> Full (walk-ins buffered)</p>
-          <p style="margin:4px 0 0"><b>Auto-Release:</b> Cancelled slots return to waitlist • <b>Booking → Visit Conversion</b> tracked live.</p>
+          <p style="margin:4px 0 0"><b>Auto-Release:</b> Cancelled slots return to waitlist • <b>Optional Express (+₹299):</b> Non-clinical arrival aid only.</p>
         </div>
       </div>
       <table>
-        <tr><th>Slot</th><th>Patient</th><th>Lane</th><th>Reminder</th></tr>
-        <tr><td>10:00 AM</td><td>Priya R. (38F)</td><td><span class="pill t">Quick (8 min)</span></td><td>WhatsApp (EN) ✓</td></tr>
-        <tr style="background:var(--teal-l)"><td><b>${S.slot}</b></td><td><b>Raghavan S. (72M)</b></td><td><span class="pill a">Senior (15 min)</span></td><td>WhatsApp (Local language) ✓</td></tr>
-        <tr><td>10:30 AM</td><td>Suresh K. (45M)</td><td><span class="pill b">Standard (10 min)</span></td><td>WhatsApp (HI) ✓</td></tr>
+        <tr><th>Slot</th><th>Patient</th><th>Doctor &amp; Lane</th><th>Status</th></tr>
+        <tr><td>10:00 AM</td><td>Priya R. (38F)</td><td>Dr. Arvind Menon • <span class="pill t">Quick (8m)</span></td><td><span class="pill g">Confirmed ✓</span></td></tr>
+        <tr style="background:var(--teal-l)"><td><b>${S.bookingDay || 'Today'} · ${S.slot}</b></td><td><b>Raghavan S. (72M)</b></td><td><b>${doc.name}</b> • <span class="pill a">Senior (15m)</span>${S.expressAssist ? ' <span class="pill b">Express</span>' : ''}</td><td>${statusPill}</td></tr>
+        <tr><td>10:30 AM</td><td>Suresh K. (45M)</td><td>Dr. Arvind Menon • <span class="pill b">Standard (10m)</span></td><td><span class="pill g">Confirmed ✓</span></td></tr>
       </table>
       <div style="display:flex;justify-content:space-between;align-items:center">
         <button class="btn ghost sm" data-persona="patient">← Switch to Divya's Phone</button>
