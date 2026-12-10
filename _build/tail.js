@@ -782,6 +782,7 @@ $('#nextBtn').onclick = () => {
 $('#wayClose').onclick = () => $('#wayDialog').close();
 $('#wayDialog').addEventListener('click', e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); } });
 document.addEventListener('click', e => {
+  const wr = e.target.closest('[data-open-way-route]'); if (wr) { lastWayRoute = wr.dataset.openWayRoute; openWayfinding(); return; }
   if (e.target.closest('[data-open-way]')) { openWayfinding(); return; }
   const m = e.target.closest('[data-mode]'); if (m) { setView(m.dataset.mode); return; }
   const g = e.target.closest('[data-stage]'); if (g) { goSlide(firstSlideOf(+g.dataset.stage)); return; }

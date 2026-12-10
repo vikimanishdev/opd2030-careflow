@@ -2416,20 +2416,27 @@ function renderPersonaDemo() {
     }
   }
 
-  // STEP 5: Patient view inside cabin
+  // STEP 5: Patient view — caring, clutter-free next-step guide (Exam done -> Lab -> Pharmacy)
   if (S.step === 5 && p === 'patient') {
-    phone('CareFlow • Inside Cabin 04', 'Raghavan S. • With Dr. Arvind Menon', `
-      <div class="card green">
-        <h4>Now Consulting <span class="pill g">Live</span></h4>
-        <p style="margin:6px 0 0">Dr. Arvind already has Dad's home symptoms, vitals (BP 148/92, Temp 99.6°F), and daily BP pill on his screen.</p>
-        <p class="muted" style="margin:6px 0 0">No thick folder to hand over. Full eye contact during the exam.</p>
+    phone('CareFlow • Your Next Steps', 'Raghavan S. • Cabin 04', `
+      <div class="card green" style="padding:11px 13px">
+        <h4 style="margin:0 0 4px">✅ Examination Done <span class="pill g">All Synced</span></h4>
+        <p style="margin:0;font-size:.87em">Dr. Arvind reviewed Dad's vitals (${S.vitals.sys}/${S.vitals.dia}) &amp; history with full attention—no paper slips to carry.</p>
       </div>
-      <div class="card">
-        <h4>What Happens Next</h4>
-        <p class="muted" style="margin:4px 0 0">Once Dr. Arvind finishes, your medicines will be pre-packed at Senior Counter #P-14 and sent to your WhatsApp in ${langLabel}.</p>
+      <div class="card" style="padding:11px 13px;display:flex;flex-direction:column;gap:8px">
+        <h4 style="margin:0">Your Simple 2-Step Path</h4>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#F8FAFC;border-radius:10px;border:1px solid var(--line)">
+          <div style="font-size:.86em"><b>1. 🧪 Blood Test (#LAB-409)</b><div class="muted">Dengue NS1 &amp; CBC • First Floor</div></div>
+          <button class="chip sel" data-open-way-route="blood" style="padding:5px 10px;font-size:.78em;white-space:nowrap">🧭 Lab Map</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#F8FAFC;border-radius:10px;border:1px solid var(--line)">
+          <div style="font-size:.86em"><b>2. 💊 Pharmacy Counter #P-14</b><div class="muted">Bag pre-packed while Dad rests</div></div>
+          <button class="chip" data-open-way-route="pharmacy" style="padding:5px 10px;font-size:.78em;white-space:nowrap">🧭 Pharmacy</button>
+        </div>
+        <div class="muted" style="font-size:.8em">💚 Take your time—your concierge can assist with the wheelchair between stops.</div>
       </div>
       <button class="btn ghost sm" data-persona="doctor" style="width:100%">← Switch to Dr. Arvind's Monitor</button>
-    `, `<span class="pill g">In Cabin</span>`);
+    `, `<span class="pill g">Guided ✓</span>`);
     return;
   }
 
@@ -2523,24 +2530,41 @@ function renderPersonaDemo() {
     return;
   }
 
-  // STEP 7: Divya at Home waiting for Lab
+  // STEP 7: Divya at Home — warm reassurance, govt action note & clear action items
   if (S.step === 7 && p === 'patient') {
     const isPos = S.optionalLab && S.labResult === 'positive';
     const isAdmit = S.doctorLabAction === 'admit';
-    phone('CareFlow • Lab & Doctor Update', 'Divya (At Home)', `
-      <div class="card ${S.postLabApproved ? (isAdmit ? 'red' : 'green') : isPos ? 'amber' : ''}">
-        <h4>Lab &amp; Doctor Status <span class="pill ${S.postLabApproved ? (isAdmit ? 'r' : 'g') : isPos ? 'a' : 's'}">${!S.optionalLab ? 'No Lab Ordered' : S.labResult === 'pending' ? 'Test in Progress' : S.postLabApproved ? (isAdmit ? 'Admission Advised' : 'Rx Updated ✓') : S.labResult.toUpperCase()}</span></h4>
-        <p style="margin:6px 0 0">${S.postLabApproved && isAdmit
-          ? '<b>🚨 Urgent Notice from Dr. Arvind Menon:</b> Dengue NS1 is Positive with borderline platelets. Dr. Arvind recommends inpatient observation. <b>Senior Ward bed reserved</b> — please come straight to the Admissions Desk (zero OPD queue).'
-          : S.postLabApproved
-          ? 'Dr. Arvind reviewed the Dengue Positive result and updated Dad\'s medicines remotely. <b>No need to come back to the hospital!</b>'
-          : isPos ? 'Dengue NS1 is Positive. Dr. Arvind has been alerted to review and decide next steps.'
-          : 'Sample collected. You will get an alert on your phone as soon as Dr. Arvind reviews it.'}</p>
-      </div>
-      ${S.postLabApproved && !isAdmit ? `<div class="ok"><b>Updated Medicines Sent:</b> ${getActiveMeds().map(m => m.name).join(', ')}</div>` : ''}
-      ${S.postLabApproved && isAdmit ? `<div class="danger"><b>Direct Admission Pass:</b> Priority Senior Observation Bed • Gate 1 Wheelchair Ready • Show Token #A-14 at Admissions.</div>` : ''}
+    phone('CareFlow • Care Update', 'Divya (At Home)', `
+      ${S.postLabApproved && isAdmit ? `
+        <div class="card red" style="padding:12px">
+          <h4 style="margin:0 0 5px">🏥 We Are Ready for Dad <span class="pill r">Priority Bed</span></h4>
+          <p style="margin:0;font-size:.87em">Please don't panic—Dr. Arvind reviewed Dad's positive Dengue test and recommends observation to keep him completely safe.</p>
+        </div>
+        <div class="card" style="padding:11px 13px;font-size:.86em;display:flex;flex-direction:column;gap:6px">
+          <div><b>1. 🛏️ Bed Reserved:</b> Senior Observation Ward (zero OPD queue).</div>
+          <div><b>2. ♿ Gate 1 Wheelchair:</b> Concierge alerted for your arrival.</div>
+          <div><b>3. 🏛️ Area Alert Sent:</b> Local health team notified anonymously.</div>
+        </div>
+      ` : S.postLabApproved ? `
+        <div class="card green" style="padding:12px">
+          <h4 style="margin:0 0 5px">💚 Please Don't Worry, Divya <span class="pill g">Home Care ✓</span></h4>
+          <p style="margin:0;font-size:.86em;line-height:1.45">Dad's Dengue test is positive, and Dr. Arvind has already updated his medicines remotely—<b>no need to come back to the hospital</b>.</p>
+          <p class="muted" style="margin:6px 0 0;font-size:.81em">Most similar mild cases in Tambaram (600045) recover comfortably at home. We have also alerted local health authorities anonymously to take preventive action in your area.</p>
+        </div>
+        <div class="card" style="padding:11px 13px;font-size:.85em;display:flex;flex-direction:column;gap:6px">
+          <h4 style="margin:0">Your Clear Next Steps</h4>
+          <div><b>💊 Take Updated Meds:</b> ${getActiveMeds().map(m => m.name).join(' • ')}</div>
+          <div><b>💧 Rest &amp; Fluids:</b> Oral hydration daily; avoid ibuprofen or aspirin.</div>
+          <div><b>📞 Reach Out Anytime:</b> If symptoms worsen (vomiting, weakness, bleeding), message us or visit ER right away.</div>
+        </div>
+      ` : `
+        <div class="card ${isPos ? 'amber' : ''}" style="padding:12px">
+          <h4 style="margin:0 0 5px">🧪 Lab Update <span class="pill ${isPos ? 'a' : 's'}">${!S.optionalLab ? 'No Lab' : isPos ? 'Dr. Reviewing' : 'In Progress'}</span></h4>
+          <p style="margin:0;font-size:.87em">${isPos ? 'Result is in and Dr. Arvind is reviewing it right now. Stay comfortable at home—we will send clear next steps shortly.' : 'Sample collected safely. Rest comfortably at home—we will alert you the moment Dr. Arvind reviews the result.'}</p>
+        </div>
+      `}
       <button class="btn ghost sm" data-persona="doctor" style="width:100%">← Switch to Dr. Arvind's Screen</button>
-    `, `<span class="pill ${S.postLabApproved ? (isAdmit ? 'r' : 'g') : 'a'}">${S.postLabApproved ? (isAdmit ? 'Urgent' : 'Updated ✓') : 'Live'}</span>`);
+    `, `<span class="pill ${S.postLabApproved ? (isAdmit ? 'r' : 'g') : 'a'}">${S.postLabApproved ? (isAdmit ? 'Priority Bed' : 'Cared For ✓') : 'Live'}</span>`);
     return;
   }
 
@@ -3390,6 +3414,7 @@ $('#nextBtn').onclick = () => {
 $('#wayClose').onclick = () => $('#wayDialog').close();
 $('#wayDialog').addEventListener('click', e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); } });
 document.addEventListener('click', e => {
+  const wr = e.target.closest('[data-open-way-route]'); if (wr) { lastWayRoute = wr.dataset.openWayRoute; openWayfinding(); return; }
   if (e.target.closest('[data-open-way]')) { openWayfinding(); return; }
   const m = e.target.closest('[data-mode]'); if (m) { setView(m.dataset.mode); return; }
   const g = e.target.closest('[data-stage]'); if (g) { goSlide(firstSlideOf(+g.dataset.stage)); return; }
