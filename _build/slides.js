@@ -159,12 +159,13 @@ const SLIDES = [
     </div>` },
 
   /* ---------------- STAGE 4: DOCTOR CABIN & LAB ---------------- */
-  { stage: 3, tag: 'Stage 4 · Problem Today', src: 'Source: Indian OPD EHR benchmarks (~24% typing); OPD 2030 Dataset (n = 1,000: 3.9m exam vs 5.9m/9.8m paperwork; 3.7% Rx error; 25.8% Pincode 600045).', say: 'Step inside Cabin 04 today. First, Dr. Arvind has to flip through old paper folders and vitals before even looking up. Next, because most doctors prefer paper over keyboards, paperwork eats nearly ten minutes for seniors—and nurses scan pads into plain PDFs with no stock check. Then two hours later, when a lab test turns positive, a tired senior is pulled right back into a second waiting line.',
+  { stage: 3, tag: 'Stage 4 · Problem Today', src: 'Source: Grover et al. (Indian J Psychiatry: 67% doctor stress); FAIMA/IMA (~74% clerical burden); OPD 2030 Dataset (n = 1,000: 3.9m exam vs 5.9m/9.8m paperwork; 3.7% Rx error).', say: 'Step inside Cabin 04 today. First, Dr. Arvind has to flip through old paper folders and vitals before even looking up. Next, because most doctors prefer paper over keyboards, paperwork eats nearly ten minutes for seniors—and nurses scan pads into plain PDFs with no stock check. Then two hours later, when a lab test turns positive, a tired senior is pulled right back into a second waiting line.',
     html: () => `<div class="sl">
       ${stageKick(4, 'Doctor & Lab · Today Inside Cabin 04')}
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>Inside Cabin 04,<br><em class="r">paper comes before the patient.</em></h2>
+          <div class="ins r rv" style="--d:.15s;padding:8px 14px;font-size:clamp(12px,1.1vw,15px)"><p style="margin:0">🩺 <b>~74%</b> of Indian doctors report burnout from clerical paperwork, and <b>67%</b> face high clinical stress.</p></div>
           <div class="sflow prob rv" ${rv(.2)}>
             <div class="sbeat" data-n="1"><b class="st">When Raghavan walks in</b><p>Dr. Arvind flips through old folders and vitals before looking up—only <b>24%</b> of Indian doctors type during busy clinics.</p></div>
             <div class="sbeat" data-n="2"><b class="st">Writing the prescription</b><p>Paperwork eats <b>~6 min</b> (<b>~10 min</b> for seniors) vs a <b>~4 min</b> exam, gets scanned into plain PDFs with <b>3.7%</b> error risk, and never checks pharmacy stock.</p></div>
