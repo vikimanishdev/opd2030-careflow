@@ -326,3 +326,15 @@ body[data-view=demo]:has(.phone) .way-global{display:none}
 .sbeat b.st{display:block;font-size:clamp(12px,1.15vw,15.5px);color:var(--fc,#0D9488);margin-bottom:2px}
 .sbeat p{margin:0;font-size:clamp(12px,1.1vw,15.5px);line-height:1.4;color:#334155}
 .sbeat p b{color:#14232B}
+
+/* Expandable clinical history timeline inside Step 5 Consult Brief */
+.exp-card{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.exp-card summary{cursor:pointer;font-weight:800;font-size:.93em;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.exp-card summary::-webkit-details-marker{display:none}
+.exp-card summary .exp-tog{font-size:.82em;font-weight:700;color:var(--teal)}
+.exp-card[open] summary{padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.tl-mini{display:flex;flex-direction:column;gap:9px;position:relative;padding-left:20px;margin:4px 0}
+.tl-mini::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#CBD5E1}
+.tl-item{position:relative;font-size:.87em;line-height:1.4}
+.tl-item::before{content:'';position:absolute;left:-19px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--teal)}
+.tl-item b{color:var(--ink)}

@@ -839,6 +839,18 @@ body[data-view=demo]:has(.phone) .way-global{display:none}
 .sbeat b.st{display:block;font-size:clamp(12px,1.15vw,15.5px);color:var(--fc,#0D9488);margin-bottom:2px}
 .sbeat p{margin:0;font-size:clamp(12px,1.1vw,15.5px);line-height:1.4;color:#334155}
 .sbeat p b{color:#14232B}
+
+/* Expandable clinical history timeline inside Step 5 Consult Brief */
+.exp-card{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.exp-card summary{cursor:pointer;font-weight:800;font-size:.93em;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.exp-card summary::-webkit-details-marker{display:none}
+.exp-card summary .exp-tog{font-size:.82em;font-weight:700;color:var(--teal)}
+.exp-card[open] summary{padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.tl-mini{display:flex;flex-direction:column;gap:9px;position:relative;padding-left:20px;margin:4px 0}
+.tl-mini::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#CBD5E1}
+.tl-item{position:relative;font-size:.87em;line-height:1.4}
+.tl-item::before{content:'';position:absolute;left:-19px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--teal)}
+.tl-item b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1323,23 +1335,31 @@ function step5ConsultBrief() {
       </div>
     </div>
 
+    <div class="card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.89em">
+      <div><b>⚠️ Allergies:</b> <span style="color:var(--red);font-weight:700">Sulfa drugs (skin rash)</span> • Gastric sensitivity to NSAIDs</div>
+      <div><b>💊 Active Meds:</b> Amlodipine 5mg (daily) • Vitamin D3 (weekly)</div>
+    </div>
+
     <div class="grid2">
-      <div class="card">
-        <h4>Earlier Diagnoses &amp; Allergies <span class="pill r">Allergy Alert</span></h4>
-        <div style="font-size:.89em;display:flex;flex-direction:column;gap:5px;margin-top:4px">
-          <div><b>⚠️ Allergies:</b> <span style="color:var(--red);font-weight:700">Sulfa drugs (skin rash)</span> • Gastric sensitivity to NSAIDs</div>
-          <div><b>Diagnoses:</b> Essential Hypertension (2018) • Mild Osteoarthritis (2022)</div>
-          <div class="muted"><b>Past Surgery:</b> Right eye cataract surgery (2023) • No diabetes</div>
+      <details class="exp-card">
+        <summary><span>🕒 Earlier Diagnoses Timeline (2018 – 2025)</span><span class="exp-tog">Expand ▾</span></summary>
+        <div class="tl-mini">
+          <div class="tl-item"><b>2018 · Essential Hypertension</b><div class="muted">Started Amlodipine 5mg (1-0-0); well controlled on follow-up.</div></div>
+          <div class="tl-item"><b>2022 · Mild Knee Osteoarthritis</b><div class="muted">Managed conservatively; gastric sensitivity to NSAIDs documented.</div></div>
+          <div class="tl-item"><b>2023 · Right Eye Cataract Surgery</b><div class="muted">Uncomplicated surgery with full visual recovery.</div></div>
+          <div class="tl-item"><b>2025 · Senior Preventive Panel</b><div class="muted">HbA1c 5.9% (no diabetes) • Creatinine 0.9 mg/dL (normal).</div></div>
         </div>
-      </div>
-      <div class="card">
-        <h4>Active Medicines &amp; Last Visit <span class="pill s">EHR Summary</span></h4>
-        <div style="font-size:.89em;display:flex;flex-direction:column;gap:5px;margin-top:4px">
-          <div><b>Active Meds:</b> Amlodipine 5mg (1-0-0 daily) • Vitamin D3 (weekly)</div>
-          <div><b>Last OPD (14 Aug 2026):</b> Routine BP review with Dr. Arvind Menon</div>
-          <div class="muted"><b>Prior Baseline:</b> BP 134/84 • HbA1c 5.9% (Normal) • Creatinine 0.9</div>
+      </details>
+
+      <details class="exp-card">
+        <summary><span>📋 Last OPD Visit (14 Aug 2026)</span><span class="exp-tog">Expand ▾</span></summary>
+        <div style="font-size:.87em;display:flex;flex-direction:column;gap:5px">
+          <div><b>Doctor:</b> Dr. Arvind Menon (General Medicine)</div>
+          <div><b>Reason:</b> Routine hypertension follow-up</div>
+          <div><b>Prior Vitals:</b> BP <b>134/84</b> (today: <b>${S.vitals.sys}/${S.vitals.dia}</b>) • Wt 68 kg</div>
+          <div class="muted"><b>Plan:</b> Continued Amlodipine 5mg + Vitamin D3; routine review in 4 months.</div>
         </div>
-      </div>
+      </details>
     </div>
 
     <div class="note">
