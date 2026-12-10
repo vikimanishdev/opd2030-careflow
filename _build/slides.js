@@ -248,7 +248,7 @@ const SLIDES = [
           return bar(s[0], `~${Math.round(s[1])} → ~${Math.round(to)} min`, Math.max(12, saved / 17.3 * 100), `−${Math.round(saved)} min`, CT, .15 + i * .08);
         }).join('')}
       </div>
-      <div class="ins rv" ${rv(.65)}><p style="margin:0">⏱️ <b>Full visit: ~98 → ~50 min</b> (average doctor exam stays at <b>~4 min</b>; modelled impact of all five stages, not pharmacy alone).<br>🚀 <b>Progressive A/B Rollout:</b> Wk 1–4 A/B pilot (1 wing, shadow mode) → Wk 5–12 stage rollout (safety gates &amp; instant rollback) → Mo 4+ hospital-wide guardrail dashboard.</p></div>
+      <div class="ins rv" ${rv(.65)}><p style="margin:0">⏱️ <b>Full visit: ~98 → ~50 min</b> (average doctor exam stays at <b>~4 min</b>; modelled impact of all five stages, not pharmacy alone).<br>💰 <b>Illustrative 500-OPD/day model (not yet realised):</b> ~₹26L setup + ~₹9L/yr Opex → ~₹78.75L/yr projected net contribution (~4.5-month payback), to be validated in the pilot.<br>🚀 <b>Progressive A/B Rollout:</b> Wk 1–4 A/B pilot (1 wing, shadow mode) → Wk 5–12 stage rollout (safety gates &amp; instant rollback) → Mo 4+ hospital-wide guardrail dashboard.</p></div>
     </div>` },
 
   /* ---------------- 16. CLOSE ---------------- */
