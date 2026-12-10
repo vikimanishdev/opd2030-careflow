@@ -653,10 +653,10 @@ const SLIDES = [
       <div class="story-grid">
         <div class="story-copy">
           <div class="kick rv">OPD 2030 · CareFlow</div>
-          <h1 class="mega rv" ${rv(.1)} style="font-size:clamp(22px,2.55vw,40px);line-height:1.12;white-space:nowrap">4 minutes of care.<br><em>Home in under an hour.</em></h1>
+          <h1 class="mega rv" style="--d:.1s;font-size:clamp(26px,3.1vw,46px);line-height:1.1;white-space:nowrap">4 minutes of care.<br><em>Home in under an hour.</em></h1>
           <p class="sub rv" ${rv(.25)}>Raghavan is resting comfortably. Divya has his medicines, a clear plan in her language, and a nurse one tap away.</p>
           <p class="sub rv" ${rv(.4)}><b>Same doctors. Same paper pad. Time given back to every family.</b></p>
-          <p class="sub rv" ${rv(.55)} style="margin-top:1vh;color:var(--tl);font-weight:700">Thank you. Questions?</p>
+          <p class="sub rv" style="--d:.55s;margin-top:1vh;color:var(--tl);font-weight:700">Thank you. Questions?</p>
         </div>
         ${photo('home_calm.jpg', 'Same doctors. Same paper pad. Time given back to every family.')}
       </div>
