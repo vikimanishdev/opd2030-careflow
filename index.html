@@ -2612,8 +2612,8 @@ const EDGE_COLOR = { on: '#22C55E', live: '#4338CA', off: '#94A3B8', dim: '#CBD5
 
 const TECH_DEFAULT = { agent: 'LLM agent · LangGraph · Pydantic', rule: 'Python rules · FastAPI', decision: 'Rule check + model score', human: 'React tablet UI · audit log', trigger: 'WhatsApp Cloud API · FastAPI', end: 'FastAPI · PostgreSQL' };
 const TECH = {
-  'Booking Agent': 'Gemini 2.5 Flash · LangGraph · Whisper ASR',
-  'Voice Intake': 'Whisper / Sarvam ASR · Gemini 2.5 Flash · LangGraph',
+  'Booking Agent': 'Gemini 4 Flash · LangGraph · Whisper ASR',
+  'Voice Intake': 'Whisper / Sarvam ASR · Gemini 4 Flash · LangGraph',
   'Divya starts a chat': 'WhatsApp Cloud API · Twilio Voice',
   'Symptoms and History': 'FHIR API · fhir.resources · Gemini tool calling',
   'Emergency signs?': 'Rule engine + Gemini safety classifier',
@@ -2643,7 +2643,7 @@ const TECH = {
   'Priority flag': 'WebSocket push to cabin screen',
   'Home Symptoms': 'From booking chat (JSON state)',
   'Triage Vitals': 'Nurse UI → FHIR Observation',
-  '15-sec Brief': 'Gemini 2.5 Pro summary · LangGraph',
+  '15-sec Brief': 'Gemini 4 Pro summary · LangGraph',
   'Dengue cluster nearby?': 'pandas pincode count · 7-day window',
   'Add dengue alert': 'Rule + pre-filled NS1 order set',
   'Doctor examines': 'No software. Paper pad.',
@@ -2664,11 +2664,11 @@ const TECH = {
   'Sync pharmacy + WhatsApp': 'FastAPI · WhatsApp Cloud API',
   'Order at Counter #P-14': 'Pharmacy API · message queue (Redis Streams)',
   'Buying here?': 'Patient choice flag',
-  'WhatsApp care plan': 'Gemini 2.5 Flash · WhatsApp API · Jinja',
+  'WhatsApp care plan': 'Gemini 4 Flash · WhatsApp API · Jinja',
   'Pre-pack the bag': 'Pharmacy dashboard',
   'One unified bill': 'Billing API · Razorpay UPI',
   'Divya pays by UPI': 'Razorpay / UPI intent',
-  'Build care plan': 'Gemini 2.5 Flash · Jinja templates · Local languages & EN',
+  'Build care plan': 'Gemini 4 Flash · Jinja templates · Local languages & EN',
   'Recovery insight': 'pandas cohort query · SQL',
   'WhatsApp + App': 'WhatsApp Cloud API · React Native',
   'Day-3 check-in': 'Celery scheduler · WhatsApp API',
@@ -2677,13 +2677,13 @@ const TECH = {
   'Measure every visit': 'pandas · Metabase dashboard',
   'Impact Calculator': 'Python · NumPy model',
   'Payback under 6 months?': 'Simple ROI formula',
-  'Language and Vision AI': 'Gemini 2.5 (text + vision) · Whisper',
+  'Language and Vision AI': 'Gemini 4 (text + vision) · Whisper',
   'K-Means and Rules': 'scikit-learn · Python rules',
   'On-site MedGemma': 'MedGemma · vLLM · air-gapped GPU server',
   'Doctor approval gate': 'OAuth2 · HPR ID · audit log',
-  'Existing hospital software': 'FHIR / HL7 adapters · REST'
+  'Existing hospital software': 'FHIR R4 / HL7 adapters · REST'
 };
-const STACK_LINE = 'Python 3.12 · LangGraph · FastAPI · scikit-learn · pandas · Gemini 2.5 (cloud, no patient identifiers) · MedGemma on-prem (vLLM) · PostgreSQL + Redis · WhatsApp Cloud API · FHIR';
+const STACK_LINE = 'Python 3.13+ · LangGraph · FastAPI · scikit-learn · pandas · Gemini 4 (cloud, no patient identifiers) · MedGemma on-prem (vLLM) · PostgreSQL + Redis · WhatsApp Cloud API · FHIR';
 
 const nd = (id, type, icon, title, desc, col, row, status = 'done') => ({ id, type, icon, title, desc, col, row, status });
 const ed = (a, b, label = '', dim = false) => ({ a, b, label, dim });
@@ -3243,7 +3243,7 @@ const SLIDES = [
       <div class="story-grid">
         <div class="story-copy">
           <div class="kick rv">OPD 2030 · CareFlow</div>
-          <h1 class="mega rv" ${rv(.1)} style="font-size:clamp(26px,3.2vw,48px);line-height:1.1">4 minutes of care.<br><em>Home in under an hour.</em></h1>
+          <h1 class="mega rv" ${rv(.1)} style="font-size:clamp(22px,2.55vw,40px);line-height:1.12;white-space:nowrap">4 minutes of care.<br><em>Home in under an hour.</em></h1>
           <p class="sub rv" ${rv(.25)}>Raghavan is resting comfortably. Divya has his medicines, a clear plan in her language, and a nurse one tap away.</p>
           <p class="sub rv" ${rv(.4)}><b>Same doctors. Same paper pad. Time given back to every family.</b></p>
           <p class="sub rv" ${rv(.55)} style="margin-top:1vh;color:var(--tl);font-weight:700">Thank you. Questions?</p>
