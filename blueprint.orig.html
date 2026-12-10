@@ -1278,7 +1278,7 @@ function step7LabPostRx() {
 /* ============================================================================
    STEP 8: PHARMACY
    ============================================================================ */
-const STAGE5 = { pharmacy: '20.7 → 3.4 min', capture: '83.1% → 94.5%', visit: '97.7 → 50.5 min', exam: '3.9 min', saved: 47.1956 };
+const STAGE5 = { pharmacy: '~21 → ~3 min', capture: '83.1% → 94.5%', visit: '~98 → ~50 min', exam: '~4 min', saved: 47.1956 };
 
 function pharmacyChoiceChips() {
   return `<div class="chips" role="group" aria-label="Where to get medicines">
@@ -1313,7 +1313,7 @@ function step8Pharmacy() {
     ${here ? `
       <div class="card green">
         <h4>Collect at Counter P-14 <span class="pill g">Demo example: 2-min pickup</span></h4>
-        <p class="muted" style="margin:4px 0 0">The pharmacist prepares the bag while Raghavan stays seated. <i>(2-minute pickup is this demo's example; the 1,000-visit dataset average is 20.7 → 3.4 min.)</i></p>
+        <p class="muted" style="margin:4px 0 0">The pharmacist prepares the bag while Raghavan stays seated. <i>(2-minute pickup is this demo's example; the 1,000-visit dataset average is ~21 → ~3 min.)</i></p>
       </div>
       <table>
         <tr><th>Active Medication</th><th>Schedule</th><th>Status</th><th>Price</th></tr>

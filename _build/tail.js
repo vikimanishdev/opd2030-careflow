@@ -398,13 +398,13 @@ const SLIDES = [
       ${kick('Introduction', 'The Problem & Study We Made (n = 1,000 Visits)')}
       <h2 class="hh rv" ${rv(.1)}>Every desk runs fast.<br><em class="r">Patients lose 94 minutes between them.</em></h2>
       <div class="tl-bar">${BASE_SEG.map((s, i) => `<div class="${s[0] === 'Doctor exam' ? 'ex' : ''}" style="flex:${s[1]};--d:${.2 + i * .1}s" title="${s[0]}"></div>`).join('')}</div>
-      <div class="tl-leg rv" ${rv(.75)}>${BASE_SEG.map(s => `<span class="${s[0] === 'Doctor exam' ? 'ex' : ''}">${s[0]} <b>${s[1]}m</b></span>`).join('')}</div>
+      <div class="tl-leg rv" ${rv(.75)}>${BASE_SEG.map(s => `<span class="${s[0] === 'Doctor exam' ? 'ex' : ''}">${s[0]} <b>~${Math.round(s[1])}m</b></span>`).join('')}</div>
       <div class="nums rv" ${rv(.9)}>
-        <div class="num"><b class="r">97.7<small style="font-size:.35em"> min</small></b><span>average visit for a 3.9m doctor exam</span></div>
+        <div class="num"><b class="r">~98<small style="font-size:.35em"> min</small></b><span>average visit for a ~4 min doctor exam</span></div>
         <div class="num"><b class="a">1 in 4</b><span>visits are long senior cases (148m avg)</span></div>
         <div class="num"><b class="r">21.6%</b><span>no-shows &amp; 15–20% pharmacy leakage</span></div>
       </div>
-      <p class="dnote rv" ${rv(1)}>Published Indian OPD evidence: <b>Datta (IJCM 2024, Kolkata, n=432)</b> observed a <b>98.6-min</b> mean wait—closely matching our 1,000-visit study.</p>
+      <p class="dnote rv" ${rv(1)}>Published Indian OPD evidence: <b>Datta (IJCM 2024, Kolkata, n=432)</b> observed a <b>~99 min</b> mean wait—closely matching our 1,000-visit study.</p>
     </div>` },
 
   { stage: -1, tag: 'Our Vision', src: 'Basis: Human-in-the-loop Agentic AI combining K-Means (K = 3), clinical range rules & on-premise safety checks.', say: 'What if the hospital worked around the patient instead of the patient chasing the hospital? By combining AI, Agentic AI, and analytical models—while keeping doctors and nurses firmly in charge—we can transform this entire journey. Let us walk Raghavan, 72, and his daughter Divya through all five stages live and see both the patient experience and the hospital impact.',
@@ -413,7 +413,7 @@ const SLIDES = [
       <div class="story-grid">
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>What if the hospital worked<br><em>around the patient?</em></h2>
-          <p class="sub rv" ${rv(.2)}>With <b>AI</b>, <b>Agentic AI</b>, and <b>Analytical Models</b> working quietly behind the scenes—and humans in charge—we turn a 97-minute maze into a calm, connected journey.</p>
+          <p class="sub rv" ${rv(.2)}>With <b>AI</b>, <b>Agentic AI</b>, and <b>Analytical Models</b> working quietly behind the scenes—and humans in charge—we turn a ~98-minute maze into a calm, connected journey.</p>
           <div class="cards" style="--n:3;margin-top:.5vh">
             ${cd('🤖', 'Agentic AI', 'Thinks and acts ahead of every handoff.', .3)}
             ${cd('📊', 'Analytics', 'Spots delays and risks before they hit.', .4)}
@@ -475,7 +475,7 @@ const SLIDES = [
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>Crowded lobby. <em class="r">Lost on arrival.</em></h2>
           ${dual('Patient View (Feeling Unsure)', [
-            '<b>14.9 min</b> standing in registration lines with paper forms',
+            '<b>~15 min</b> standing in registration lines with paper forms',
             'No clear guidance to restrooms, canteen, lounge, or doctor room',
             'Dizzy seniors wait in the same queue as quick 5-minute refills'
           ], 'Hospital View (Queue Bottleneck)', [
@@ -499,7 +499,7 @@ const SLIDES = [
             '<b>Live Hospital Map</b> on phone & kiosk: Doctor Room, Lounge, Restroom, Canteen &amp; Help Desk',
             'Wheelchair dispatched at Gate 1 before they step in'
           ], 'Hospital Value (K-Means 3 Lanes)', [
-            'Check-in wait slashed: <b>14.9m → 2.3m</b>',
+            'Check-in wait slashed: <b>~15 min → ~2 min</b>',
             'Walk-outs virtually eliminated: <b>5.8% → &lt;1%</b>',
             'Senior visits cut nearly in half: <b>148m → 76m</b>'
           ], 'sol', .2)}
@@ -560,7 +560,7 @@ const SLIDES = [
           <h2 class="hh rv" ${rv(.1)}>Inside Cabin 04,<br><em class="r">paper comes before the patient.</em></h2>
           <div class="sflow prob rv" ${rv(.2)}>
             <div class="sbeat" data-n="1"><b class="st">When Raghavan walks in</b><p>Dr. Arvind flips through old folders and vitals before looking up—only <b>24%</b> of Indian doctors type during busy clinics.</p></div>
-            <div class="sbeat" data-n="2"><b class="st">Writing the prescription</b><p>Paperwork eats <b>5.9m</b> (<b>9.8m</b> for seniors) vs a <b>3.9m</b> exam, gets scanned into plain PDFs with <b>3.7%</b> error risk, and never checks pharmacy stock.</p></div>
+            <div class="sbeat" data-n="2"><b class="st">Writing the prescription</b><p>Paperwork eats <b>~6 min</b> (<b>~10 min</b> for seniors) vs a <b>~4 min</b> exam, gets scanned into plain PDFs with <b>3.7%</b> error risk, and never checks pharmacy stock.</p></div>
             <div class="sbeat" data-n="3"><b class="st">Two hours later, lab results arrive</b><p>A positive test pulls a tired senior right back into a <b>second queue</b>—while local Dengue clusters (<b>25.8%</b> from Pincode 600045) go unseen.</p></div>
           </div>
         </div>
@@ -575,9 +575,9 @@ const SLIDES = [
         <div class="story-copy">
           <h2 class="hh rv" ${rv(.1)}>One glance. One photo.<br><em>Zero repeat lines.</em></h2>
           <div class="sflow sol rv" ${rv(.2)}>
-            <div class="sbeat" data-n="1"><b class="st">Before the door opens</b><p>A <b>15-sec brief</b> shows history, allergies, own-word symptoms, live vitals &amp; a local Dengue alert—protecting <b>100%</b> of the <b>3.9m exam</b>.</p></div>
+            <div class="sbeat" data-n="1"><b class="st">Before the door opens</b><p>A <b>15-sec brief</b> shows history, allergies, own-word symptoms, live vitals &amp; a local Dengue alert—protecting <b>100%</b> of the <b>~4 min exam</b>.</p></div>
             <div class="sbeat" data-n="2"><b class="st">One photo of Dr. Arvind's paper pad</b><p>Nurse Meera snaps the pad—handwriting digitizes, <b>pharmacy stock</b> swaps in-room, private AI checks senior doses, and Divya's app guides to <b>Lab or Pharmacy</b>.</p></div>
-            <div class="sbeat" data-n="3"><b class="st">Two hours later, if lab turns positive</b><p>Dr. Arvind updates medicines remotely in 1 tap &amp; alerts the <b>Govt anonymously</b>—cutting paperwork <b>62%</b> (<b>5.9m → 2.2m</b>), errors <b>&lt;0.5%</b>, and unlocking <b>+35 visits/day</b>.</p></div>
+            <div class="sbeat" data-n="3"><b class="st">Two hours later, if lab turns positive</b><p>Dr. Arvind updates medicines remotely in 1 tap &amp; alerts the <b>Govt anonymously</b>—cutting paperwork <b>62%</b> (<b>~6 min → ~2 min</b>), errors <b>&lt;0.5%</b>, and unlocking <b>+35 visits/day</b>.</p></div>
           </div>
           ${demoBtn('Live Demo: Doctor & Lab')}
         </div>
@@ -597,7 +597,7 @@ const SLIDES = [
             'If an item is unavailable, the family may need another stop',
             'Tired caregivers easily miss instructions after leaving'
           ], 'Hospital View', [
-            'Average pharmacy wait today: <b>20.7 minutes</b>',
+            'Average pharmacy wait today: <b>~21 min</b>',
             'When brands are out of stock, families walk outside',
             'The hospital misses a chance to fill the prescription in-house'
           ], 'prob', .2)}
@@ -632,7 +632,7 @@ const SLIDES = [
       ${stageKick(5, 'Pharmacy Impact · Merged 1,000-Visit Dataset')}
       <h2 class="hh rv" ${rv(.1)}>Less time in the queue.<br><em>More prescriptions filled here.</em></h2>
       <div class="mts" style="--n:2">
-        ${mt('Average pharmacy wait', '20.7 min', '3.4', .25, ' min')}
+        ${mt('Average pharmacy wait', '~21 min', '~3', .25, ' min')}
         ${mt('Visits using hospital pharmacy', '83.1%', '94.5%', .45)}
       </div>
       <div class="ins rv" ${rv(.65)}><p style="margin:0">📊 <b>Baseline vs. simulation, based on the merged 1,000-visit dataset.</b> Modeled operational impact—not yet measured in a live hospital.</p></div>
@@ -646,10 +646,10 @@ const SLIDES = [
         ${BASE_SEG.filter(s => s[0] !== 'Doctor exam').map((s, i) => {
           const to = { 'Check-in': 2.3, 'Lobby queue': 35.4, 'Triage': 3.3, 'Paperwork': 2.2, 'Pharmacy': 3.4 }[s[0]];
           const saved = +(s[1] - to).toFixed(1);
-          return bar(s[0], `${s[1]} → ${to} min`, Math.max(12, saved / 17.3 * 100), `−${saved} min`, CT, .15 + i * .08);
+          return bar(s[0], `~${Math.round(s[1])} → ~${Math.round(to)} min`, Math.max(12, saved / 17.3 * 100), `−${Math.round(saved)} min`, CT, .15 + i * .08);
         }).join('')}
       </div>
-      <div class="ins rv" ${rv(.65)}><p style="margin:0">⏱️ <b>Full visit: 97.7 → 50.5 min</b> (average doctor exam stays at <b>3.9 min</b>; modelled impact of all five stages, not pharmacy alone).<br>🚀 <b>Progressive A/B Rollout:</b> Wk 1–4 A/B pilot (1 wing, shadow mode) → Wk 5–12 stage rollout (safety gates &amp; instant rollback) → Mo 4+ hospital-wide guardrail dashboard.</p></div>
+      <div class="ins rv" ${rv(.65)}><p style="margin:0">⏱️ <b>Full visit: ~98 → ~50 min</b> (average doctor exam stays at <b>~4 min</b>; modelled impact of all five stages, not pharmacy alone).<br>🚀 <b>Progressive A/B Rollout:</b> Wk 1–4 A/B pilot (1 wing, shadow mode) → Wk 5–12 stage rollout (safety gates &amp; instant rollback) → Mo 4+ hospital-wide guardrail dashboard.</p></div>
     </div>` },
 
   /* ---------------- 16. CLOSE ---------------- */

@@ -524,7 +524,7 @@ function renderPersonaDemo() {
       ` : here ? `
         <div class="card green">
           <h4>Collect at Counter P-14 <span class="pill g">Demo: 2-min pickup</span></h4>
-          <p class="muted" style="margin:4px 0 0">Divya collects the prepared bag while Raghavan stays seated. <i>(Demo example; dataset avg is 20.7 → 3.4 min.)</i></p>
+          <p class="muted" style="margin:4px 0 0">Divya collects the prepared bag while Raghavan stays seated. <i>(Demo example; dataset avg is ~21 → ~3 min.)</i></p>
         </div>
         <div class="card">
           <h4>Demo Bill — ₹${total}</h4>
