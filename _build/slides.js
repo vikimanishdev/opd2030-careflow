@@ -285,9 +285,13 @@ const SLIDES = [
         <div class="story-copy">
           <div class="kick rv">OPD 2030 · CareFlow</div>
           <h1 class="mega rv" style="--d:.1s;font-size:clamp(26px,3.1vw,46px);line-height:1.1;white-space:nowrap">4 minutes of care.<br><em>Home in under an hour.</em></h1>
-          <p class="sub rv" ${rv(.25)}>Raghavan is resting comfortably. Divya has his medicines, a clear plan in her language, and a nurse one tap away.</p>
-          <p class="sub rv" ${rv(.4)}><b>Same doctors. Same paper pad. Time given back to every family.</b></p>
-          <p class="sub rv" style="--d:.55s;margin-top:1vh;color:var(--tl);font-weight:700">Thank you. Questions?</p>
+          <ul class="close-list rv" ${rv(.25)}>
+            <li><i>🏡</i><span><b>Raghavan is resting comfortably</b> at home—zero repeat queues.</span></li>
+            <li><i>💊</i><span><b>Medicines &amp; a clear home plan</b> ready in Divya's local language.</span></li>
+            <li><i>🩺</i><span><b>A nurse one tap away</b> if symptoms ever change.</span></li>
+          </ul>
+          <div class="ins rv" ${rv(.4)}><p style="margin:0">✨ <b>Same doctors. Same paper pad.</b> Time given back to every family.</p></div>
+          <p class="sub rv" style="--d:.55s;margin-top:.5vh;color:var(--tl);font-weight:800">Thank you. Questions?</p>
         </div>
         ${photo('home_calm.jpg', 'Same doctors. Same paper pad. Time given back to every family.')}
       </div>

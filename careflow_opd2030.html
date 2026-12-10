@@ -873,6 +873,12 @@ body[data-view=demo]:has(.phone) .way-global{display:none}
 .road3 strong{display:block;font-size:clamp(12px,1.05vw,14.5px);color:#14232B;margin:2px 0}
 .road3 span{display:block;font-size:clamp(10.5px,.9vw,12.5px);color:#52646E;line-height:1.3}
 @media(max-width:960px){.imp-split{grid-template-columns:1fr}}
+
+/* Slide 16 closing icon checklist */
+.close-list{list-style:none;margin:.6vh 0;padding:0;display:flex;flex-direction:column;gap:1vh}
+.close-list li{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #DCE3E8;border-radius:14px;padding:clamp(9px,1.25vh,14px) 16px;font-size:clamp(13px,1.2vw,17px);color:#334155;box-shadow:0 4px 14px rgba(15,26,32,.05)}
+.close-list li i{font-style:normal;width:36px;height:36px;border-radius:10px;background:#E3F4F1;display:grid;place-items:center;font-size:19px;flex:none}
+.close-list li b{color:#14232B}
 </style>
 </head>
 <body>
@@ -3244,9 +3250,13 @@ const SLIDES = [
         <div class="story-copy">
           <div class="kick rv">OPD 2030 · CareFlow</div>
           <h1 class="mega rv" style="--d:.1s;font-size:clamp(26px,3.1vw,46px);line-height:1.1;white-space:nowrap">4 minutes of care.<br><em>Home in under an hour.</em></h1>
-          <p class="sub rv" ${rv(.25)}>Raghavan is resting comfortably. Divya has his medicines, a clear plan in her language, and a nurse one tap away.</p>
-          <p class="sub rv" ${rv(.4)}><b>Same doctors. Same paper pad. Time given back to every family.</b></p>
-          <p class="sub rv" style="--d:.55s;margin-top:1vh;color:var(--tl);font-weight:700">Thank you. Questions?</p>
+          <ul class="close-list rv" ${rv(.25)}>
+            <li><i>🏡</i><span><b>Raghavan is resting comfortably</b> at home—zero repeat queues.</span></li>
+            <li><i>💊</i><span><b>Medicines &amp; a clear home plan</b> ready in Divya's local language.</span></li>
+            <li><i>🩺</i><span><b>A nurse one tap away</b> if symptoms ever change.</span></li>
+          </ul>
+          <div class="ins rv" ${rv(.4)}><p style="margin:0">✨ <b>Same doctors. Same paper pad.</b> Time given back to every family.</p></div>
+          <p class="sub rv" style="--d:.55s;margin-top:.5vh;color:var(--tl);font-weight:800">Thank you. Questions?</p>
         </div>
         ${photo('home_calm.jpg', 'Same doctors. Same paper pad. Time given back to every family.')}
       </div>
