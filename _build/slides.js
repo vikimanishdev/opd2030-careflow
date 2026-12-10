@@ -167,7 +167,7 @@ const SLIDES = [
           <h2 class="hh rv" ${rv(.1)}>Inside Cabin 04,<br><em class="r">paper comes before the patient.</em></h2>
           <div class="ins r rv" style="--d:.15s;padding:8px 14px;font-size:clamp(12px,1.1vw,15px)"><p style="margin:0">🩺 <b>67%</b> of Indian doctors face high clinical stress—with heavy paperwork a leading cause of burnout.</p></div>
           <div class="sflow prob rv" ${rv(.2)}>
-            <div class="sbeat" data-n="1"><b class="st">When Raghavan walks in</b><p>Dr. Arvind flips through old folders and vitals before looking up—only <b>24%</b> of Indian doctors type during busy clinics.</p></div>
+            <div class="sbeat" data-n="1"><b class="st">When Raghavan walks in</b><p>Before a warm welcome or eye contact, Dr. Arvind is stuck flipping through old reports—leaving Raghavan feeling <b>unheard in his own exam</b>.</p></div>
             <div class="sbeat" data-n="2"><b class="st">Writing the prescription</b><p>Paperwork eats <b>~6 min</b> (<b>~10 min</b> for seniors) vs a <b>~4 min</b> exam, gets scanned into plain PDFs with <b>3.7%</b> error risk, and never checks pharmacy stock.</p></div>
             <div class="sbeat" data-n="3"><b class="st">Two hours later, lab results arrive</b><p>A positive test pulls a tired senior right back into a <b>second queue</b>—while local disease clusters (<b>25.8%</b> of cases from one pincode) go unseen.</p></div>
           </div>
