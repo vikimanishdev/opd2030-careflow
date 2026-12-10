@@ -195,7 +195,7 @@ const SLIDES = [
             <div class="sbeat" data-n="3"><b class="st">Two hours later, lab results arrive</b><p>A positive test pulls a tired senior right back into a <b>second queue</b>—while local Dengue clusters (<b>25.8%</b> from Pincode 600045) go unseen.</p></div>
           </div>
         </div>
-        ${photo('doctor_paperpad.jpg', 'Doctors want eye contact & paper pads—not slow keyboards')}
+        ${photo('doctor_paperpad.jpg', 'Comparing loose paper reports & vitals while the family waits')}
       </div>
     </div>` },
 
