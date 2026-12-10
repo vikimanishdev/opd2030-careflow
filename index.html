@@ -2995,12 +2995,12 @@ const SLIDES = [
       <h2 class="hh rv" ${rv(.1)}>Every desk runs fast.<br><em class="r">Patients lose 94 minutes between them.</em></h2>
       <div class="tl-bar">${BASE_SEG.map((s, i) => `<div class="${s[0] === 'Doctor exam' ? 'ex' : ''}" style="flex:${s[1]};--d:${.2 + i * .1}s" title="${s[0]}"></div>`).join('')}</div>
       <div class="tl-leg rv" ${rv(.75)}>${BASE_SEG.map(s => `<span class="${s[0] === 'Doctor exam' ? 'ex' : ''}">${s[0]} <b>~${Math.round(s[1])}m</b></span>`).join('')}</div>
-      <div class="nums rv" ${rv(.9)}>
-        <div class="num"><b class="r">~98<small style="font-size:.35em"> min</small></b><span>average visit for a ~4 min doctor exam</span></div>
-        <div class="num"><b class="a">1 in 4</b><span>visits are long senior cases (148m avg)</span></div>
-        <div class="num"><b class="r">21.6%</b><span>no-shows &amp; 15–20% pharmacy leakage</span></div>
+      <div class="mts" style="--n:3">
+        <div class="mt" ${rv(.75)}><label>Average OPD visit</label><div class="to" style="color:var(--rd)">~98<small> min</small></div><div class="muted" style="font-size:clamp(12px,1.05vw,15px)">For just a <b>~4 min</b> doctor exam</div></div>
+        <div class="mt" ${rv(.85)}><label>Senior complex visits</label><div class="to" style="color:var(--am)">1 in 4</div><div class="muted" style="font-size:clamp(12px,1.05vw,15px)">Average <b>~148 min</b> end-to-end</div></div>
+        <div class="mt" ${rv(.95)}><label>Revenue &amp; slot loss</label><div class="to" style="color:var(--rd)">21.6%</div><div class="muted" style="font-size:clamp(12px,1.05vw,15px)">No-shows + <b>15–20%</b> pharmacy leakage</div></div>
       </div>
-      <p class="dnote rv" ${rv(1)}>Published Indian OPD evidence: <b>Datta (IJCM 2024, Kolkata, n=432)</b> observed a <b>~99 min</b> mean wait—closely matching our 1,000-visit study.</p>
+      <div class="ins rv" ${rv(1.05)}><p style="margin:0">📚 <b>Published Indian OPD evidence:</b> <b>Datta (IJCM 2024, Kolkata, n = 432)</b> observed a <b>~99 min</b> mean wait—closely matching our 1,000-visit study.</p></div>
     </div>` },
 
   { stage: -1, tag: 'Our Vision', src: 'Basis: Human-in-the-loop Agentic AI combining K-Means (K = 3), clinical range rules & on-premise safety checks.', say: 'What if the hospital worked around the patient instead of the patient chasing the hospital? By combining AI, Agentic AI, and analytical models—while keeping doctors and nurses firmly in charge—we can transform this entire journey. Let us walk Raghavan, 72, and his daughter Divya through all five stages live and see both the patient experience and the hospital impact.',
@@ -3195,9 +3195,10 @@ const SLIDES = [
     html: () => `<div class="sl">
       ${stageKick(5, 'Pharmacy Impact · Merged 1,000-Visit Dataset')}
       <h2 class="hh rv" ${rv(.1)}>Less time in the queue.<br><em>More prescriptions filled here.</em></h2>
-      <div class="mts" style="--n:2">
-        ${mt('Average pharmacy wait', '~21 min', '~3', .25, ' min')}
-        ${mt('Visits using hospital pharmacy', '83.1%', '94.5%', .45)}
+      <div class="mts" style="--n:3">
+        ${mt('Average pharmacy wait', '~21 min', '~3', .2, ' min')}
+        ${mt('Visits using hospital pharmacy', '83.1%', '94.5%', .35)}
+        ${mt('Capture when brand is out of stock', '47.5%', '82.5%', .5)}
       </div>
       <div class="ins rv" ${rv(.65)}><p style="margin:0">📊 <b>Baseline vs. simulation, based on the merged 1,000-visit dataset.</b> Modeled operational impact—not yet measured in a live hospital.</p></div>
     </div>` },
