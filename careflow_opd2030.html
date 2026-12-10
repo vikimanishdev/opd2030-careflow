@@ -819,6 +819,15 @@ body[data-view=demo]:has(.phone) .way-global{display:none}
 .dk-bot{gap:16px;border-top:1px solid rgba(20,35,43,.08);background:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
 .dk-src{flex:1;font-size:11.5px;color:#52646E;line-height:1.35;max-width:74ch}
 .dk-pg{font-size:11.5px;font-weight:700;color:#64748B;white-space:nowrap}
+
+/* Sandhya Stage 2 merge: Step 3, Step 4 Arrival Analytics & Focused Agent Tabs */
+.t-model{--tc:#0D9488}
+
+/* Step 3 demo only */
+.vp-details{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.9em}.vp-details>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.vp-details>div span{color:var(--muted)}.vp-details>div b{text-align:right}.vp-details hr,.vp-gate hr{border:0;border-top:1px solid var(--line);margin:3px 0}.vp-details small{color:var(--muted)}.vp-gate{background:var(--teal-l);color:var(--teal-d);padding:12px;border-radius:12px;font-size:.9em;display:flex;flex-direction:column;gap:5px}.vp-gate small{display:block}.gate-token{border:0;background:none;color:var(--teal);font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline}.gate-calendar{display:grid;gap:6px}.gate-slot{display:grid;grid-template-columns:100px 1fr 35px;align-items:center;gap:10px;font-size:.85em}.gate-slot>div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.gate-slot i{display:grid;place-items:center;background:#E2E8F0;color:#64748B;border-radius:5px;height:25px;font-style:normal}.gate-slot i.booked{background:var(--teal);color:white}
+
+/* Focused agent tabs only */
+.fa{max-width:1060px;margin:auto}.fa-tabs{padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}.fa-flow{display:flex;flex-direction:column;gap:5px;max-width:850px;width:100%;margin:auto}.fa-node{background:#fff;border:1px solid var(--line);border-left:5px solid var(--fc);border-radius:12px;padding:13px 16px;display:flex;flex-direction:column;gap:5px}.fa-node small{color:var(--muted);font-size:12px}.fa-node small:first-child{font-weight:800;color:var(--fc);letter-spacing:.06em;font-size:10px}.fa-node b{font-size:15px}.fa-node div{font-size:13px}.fa-output{border-top:1px solid var(--line);padding-top:6px;color:var(--fc);font-weight:700}.fa .trigger{--fc:#64748b}.fa .model{--fc:#0d9488}.fa .agent{--fc:#4338ca}.fa .rule{--fc:#2563eb}.fa .human{--fc:#b45309}.fa-arrow{text-align:center;color:#64748b;font-size:20px;line-height:22px}.fa-key i{background:var(--fc)}.fa-details summary{cursor:pointer;font-weight:800;color:var(--teal-d);padding:6px 0}.fa-details[open] summary{margin-bottom:14px}.fa-details .kpi{margin:12px 0}.fa-trace{background:#10252a;color:#c4eee5;border-radius:12px;padding:14px;font:12px/1.8 monospace}.fa-bar{display:flex;align-items:center;gap:10px;font-size:12px;margin:7px 0}.fa-bar span{width:55px}.fa-bar>div{flex:1;background:#e5e7eb;height:14px;border-radius:4px;overflow:hidden}.fa-bar i{display:block;height:100%}.fa-bar b{width:55px}.fa-chart{height:135px;display:flex;gap:3px;align-items:stretch;padding-bottom:14px}.fa-chart>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.fa-chart i{width:85%;border-radius:3px 3px 0 0}.fa-chart small{font-size:9px}
 </style>
 </head>
 <body>
@@ -881,10 +890,12 @@ function createInitialState() {
     wheelchair: true,
     // Step 2: Doctor & Slot
     slot: '10:15 AM',
+    gateTimeline: 'booking', gateSelected: 'A-14',
     rosterFull: false,
     fullChoice: null,
     // Step 4: Arrive & Triage
     qrScanned: false,
+    cap: {rate:18, staff:4, chairs:8, hold:30, pattern:'cluster', standby:1}, doctorDelay:0, doctorChoice:null, dispatch:null, rejected:[], pickup:false, handover:false,
     triageLogged: false,
     waitEvt: 0,
     queueAlert: 'normal', // 'normal' | 'doc_late' | 'emergency' | 'fast'
@@ -1193,18 +1204,17 @@ function bindWayfinding(initialRoute='gate'){
 }
 
 function step3Pass() {
-  phone('Digital Visit Pass', 'Caregiver Consent & Gate Assist', `
-    <div class="card" style="text-align:center">
-      <div class="muted">Today ${S.slot} • General Medicine • Cabin 04</div>
-      <div style="display:flex;justify-content:center;padding:8px 0">${qrSvg(88412)}</div>
-      <div style="font-size:1.05em"><b>Raghavan S., 72M</b> · Token <b>#A-14</b></div>
-      <div class="muted">UHID: #UH-88412 • Pincode 600045 (Tambaram)</div>
+  phone('Digital Visit Pass', 'Booking confirmed', `
+    <div class="card" style="text-align:center;padding:10px">
+      <div class="muted">Today · General Medicine</div>
+      <div style="display:flex;justify-content:center;padding:6px 0">${qrSvg(88412).replace('width="161" height="161"','width="112" height="112"')}</div>
+      <b>Raghavan S., 72 · Token #A-14</b>
+      <div class="muted">UHID: #UH-88412 · Demo pass</div>
     </div>
+    <div class="vp-details"><div><span>Doctor</span><b>Dr. Arvind Menon</b></div><div><span>Consultation</span><b>${S.slot}</b></div><div><span>Please arrive by</span><b>${arrivalSlot()}</b></div><hr><small>Block A · Second Floor · Cabin 04</small></div>
+    <div class="vp-gate"><b>${S.wheelchair?'♿ Gate 1 — Assisted Care':'▣ Gate 2 — Self Check-in'}</b><small>Lakeview Main Road</small><hr><div>${S.wheelchair?'Wheelchair and concierge assistance reserved. Our team will receive you at the assisted entrance.':'Scan your visit pass at the express check-in kiosk.'}</div></div>
+    <div class="ok" style="font-size:.82em">Caregiver consent active: Divya is authorized to check in, view reports and pay.</div>
     <button class="btn ghost" data-open-way>🧭 Directions · ${visitGate()}</button>
-    <div class="ok"><b>Caregiver Consent Active:</b> Daughter <b>Divya</b> is authorized (local language + English) to check in, view reports &amp; pay.</div>
-    <div class="${S.wheelchair ? 'info' : 'card'}">
-      <b>Gate Mobility Assist:</b> ${S.wheelchair ? '♿ Wheelchair & Concierge pre-alerted for ' + S.slot + ' arrival.' : 'Gate 2 • Standard Express QR Gate Entry.'}
-    </div>
     <button class="btn" id="toStep4">Arrive at Hospital Gate →</button>
   `);
   $('#toStep4').onclick = () => { S.step = 4; render(); };
@@ -1686,6 +1696,113 @@ function step11Tech() {
   `);
 }
 
+/* ============================================================================
+   SANDHYA STAGE 2 MODULE (Step 3 Gate Desk, Step 4 Erlang-C/DES Admin, Focused Agent Views)
+   ============================================================================ */
+function step3GateDesk(){
+  const base=slotMinutes(S.slot)-25, shift=base-590;
+  const rows=[['A-12','Patient A',580,'Orthopaedics','Ortho','C01','W01'],['A-13','Patient B',585,'Cardiology','Cardiology','C02','W02'],['A-14','Raghavan S.',590,'General Medicine','Gen. Med.','C03','W03'],['A-15','Patient D',595,'Neurology','Neurology','C01','W04'],['A-16','Patient E',600,'Orthopaedics','Ortho','C02','W05']].map(([id,name,t,dept,short,c,w])=>({id,name,t:t+shift,dept,short,c,w}));
+  const assisted=rows.filter(r=>S.wheelchair||r.id!=='A-14');
+  const p=rows.find(r=>r.id===S.gateSelected)||rows[2];
+  const statuses={booking:['Reserved','Reserved','Reserved','Reserved','Reserved'],assigned:['Receiving','Preparing','Assigned','Reserved','Reserved'],ready:['Escorting','Receiving','Ready','Assigned','Reserved']};
+  const status=r=>r.id==='A-14'&&!S.wheelchair?'Self check-in':statuses[S.gateTimeline][rows.indexOf(r)];
+  const st=status(p), has=st!=='Reserved'&&st!=='Self check-in', arrived=['Receiving','Escorting'].includes(st);
+  const start=540+shift, counts=[2,3,3,3,3,2,2,2]; if(!S.wheelchair)counts[3]--;
+  const shortTime=n=>fmtTime(n).replace(/ (AM|PM)$/,'');
+  const detail=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
+  desk('Gate Concierge Desk','Gate 1 · Assisted Care · Pre-arrival planning',`
+    <div class="muted">Morning schedule · ${fmtTime(start)}–${fmtTime(start+120)} · Illustrative data</div>
+    <div class="kpi four">${[[100,'OPD bookings'],[S.wheelchair?20:19,'Assisted bookings'],[4,'Concierges'],[8,'Wheelchairs']].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join('')}</div>
+    <div><b>Preview operational timeline</b><div class="chips" style="margin-top:8px">${[['booking','At booking'],['assigned',fmtTime(base-10)],['ready',fmtTime(base-5)]].map(([k,l])=>`<button class="chip ${S.gateTimeline===k?'sel':''}" data-gate-time="${k}">${l}</button>`).join('')}</div></div>
+    <h3 style="margin:0">Upcoming assisted arrivals</h3>
+    <div style="overflow-x:auto"><table><thead><tr><th>Token / Patient</th><th>Arrival</th><th>OPD</th><th>Status</th></tr></thead><tbody>${assisted.map(r=>`<tr style="${p.id===r.id?'background:var(--teal-l)':''}"><td><button class="gate-token" data-gate-patient="${r.id}">${r.id}</button><div class="muted">${r.name}</div></td><td>${shortTime(r.t)}</td><td>${r.short}</td><td><span class="pill ${['Ready','Reserved'].includes(status(r))?'g':'a'}">${status(r)}</span></td></tr>`).join('')}</tbody></table></div>
+    ${!S.wheelchair?'<div class="info">A-14 uses Gate 2 self check-in. <button class="btn ghost sm" data-gate-patient="A-14">View visit details</button></div>':''}
+    <div class="muted">Select a patient token to view their details.</div>
+    <h3 style="margin:0">Assisted arrival slot calendar</h3><div class="muted">Illustrative policy: up to three planned arrivals per 15-minute window, subject to resource overlap checks.</div>
+    <div class="gate-calendar">${counts.map((n,i)=>`<div class="gate-slot"><span>${shortTime(start+i*15)}–${shortTime(start+(i+1)*15)}</span><div>${[0,1,2].map(j=>`<i class="${j<n?'booked':''}">${j<n?'♿':'+'}</i>`).join('')}</div><b>${n}/3</b></div>`).join('')}</div>
+    <div class="muted" style="text-align:center">🟩 Reserved &nbsp; · &nbsp; + Unbooked</div>
+    <h3 style="margin:0">Selected patient — ${p.id}</h3><div class="vp-details"><b>${p.name}${p.id==='A-14'?', 72 years':''}</b>${detail('Expected arrival',fmtTime(p.id==='A-14'&&!S.wheelchair?slotMinutes(S.slot)-15:p.t))}${detail('Doctor appointment',fmtTime(p.t+25))}${detail('Entrance',st==='Self check-in'?'Gate 2':'Gate 1')}${detail('Wheelchair requirement',st==='Self check-in'?'No':'Yes')}${detail('Destination',p.id==='A-14'?'Block A · Second Floor':p.dept+' OPD')}${detail('Caregiver authorization',p.id==='A-14'?'Active':'Not specified')}<hr>${detail('Resource reservation',st==='Self check-in'?'Not required':'Confirmed')}${detail('Assigned concierge',has?p.c:st==='Self check-in'?'Not required':'Pending')}${detail('Assigned wheelchair',has?p.w:st==='Self check-in'?'Not required':'Pending')}${detail('Readiness status',st)}${detail('Patient arrival',arrived?'Checked in':'Expected')}${detail('Concierge dispatch',st==='Self check-in'?'Not required':arrived?'Activated':'Pending QR scan')}</div>
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-persona="patient">← Switch to Divya’s Phone</button><button class="btn sm" id="admGo4">Arrive at Gate →</button></div>`);
+  document.querySelectorAll('[data-gate-time]').forEach(b=>b.onclick=()=>{S.gateTimeline=b.dataset.gateTime;render();});
+  document.querySelectorAll('[data-gate-patient]').forEach(b=>b.onclick=()=>{S.gateSelected=b.dataset.gatePatient;render();});
+  $('#admGo4').onclick=()=>{S.step=4;setPersona(4,'admin');};
+}
+function slotMinutes(t){const m=/^(\d+):(\d+) (AM|PM)$/.exec(t);return m?(+m[1]%12+(m[3]==='PM'?12:0))*60+ +m[2]:615;}
+
+/* Arrival analytics and recovery — local synthetic demo, not live APIs */
+function ecModel(rate,cycle,c){const a=rate*cycle/60;if(c<=a)return 0;let term=1,sum=1;for(let i=1;i<c;i++){term*=a/i;sum+=term;}term*=a/c;const b=term/(1-a/c);return 100*(1-b/(sum+b)*Math.exp(-(c/cycle-rate/60)*1.25));}
+function capacityMetrics(){const x=S.cap;let need=1;while(need<30&&ecModel(x.rate,8,need)<95)need++;const a=x.pattern==='aligned'?Array.from({length:20},(_,i)=>i*6):[0,2,6,15,22,30,30,30,31,32,34,45,45,51,62,67,78,86,96,110];let st=Array(x.staff).fill(0),wc=Array(x.chairs).fill(0);const waits=a.map(t=>{let i=st.indexOf(Math.min(...st)),j=wc.indexOf(Math.min(...wc)),start=Math.max(t,st[i],wc[j]);st[i]=start+8;wc[j]=start+x.hold;return start-t+.75;});return {need,ec:ecModel(x.rate,8,x.staff),sl:waits.filter(w=>w<=2).length*5,avg:waits.reduce((a,b)=>a+b,0)/20,waits,capacity:Math.floor(Math.min(x.staff*120/8,x.chairs*120/x.hold))};}
+function dispatchNow(){if(!S.wheelchair)return;const pool=[{id:'C03',eta:45},{id:'C04',eta:90}];S.dispatch=pool.find(r=>!S.rejected.includes(r.id))||null;}
+function arrivalScan(){if(!S.qrScanned){S.qrScanned=true;dispatchNow();}render();}
+function arrivalPhase(){return S.handover?4:S.escort?3:S.pickup?2:S.qrScanned?1:0;}
+function step4Admin(){
+ const op=arrivalPhase(), base=slotMinutes(S.slot)-25, at=slotMinutes(S.slot)-(S.wheelchair?25:15), selected=S.arrivalSelected||'A-14', backup=S.rejected.includes('C03'), phase=['Awaiting arrival','Checked in','Patient received','Escorting','OPD handover'];
+ const rows=[['A-12','Patient A',base-10,'Ortho','C01','W01','Completed'],['A-13','Patient B',base-5,'Cardiology','C02','W02','Escorting'],['A-14','Raghavan S.',at,'Gen. Med.',S.wheelchair?(S.dispatch?.id||(!S.qrScanned?'C03':'—')):'—',S.wheelchair?'W03':'—',phase[op]],['A-15','Patient D',base+5,'Neurology','C01','W04','Preparing'],['A-16','Patient E',base+10,'Ortho','—','—','Reserved']];
+ const r=rows.find(x=>x[0]===selected)||rows[2], main=r[0]==='A-14', actual=x=>x[0]==='A-14'?(op?fmtTime(at):'—'):['A-12','A-13'].includes(x[0])?fmtTime(x[2]):'—';
+ const detail=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;const t=doctorTimes();
+ const staff=[['C01','Preparing','A-15'],['C02','Escorting','A-13'],['C03',backup?'Unavailable':!S.wheelchair?'Available':op===4?(S.staffReturned?'Available':'Returning'):op>=2?'Assisting':op===1?'Receiving':'Ready at Gate 1',backup?'Allocation withdrawn':S.wheelchair?'A-14':'Gate 1'],['C04',backup?(op===4?(S.staffReturned?'Available':'Returning'):op>=2?'Assisting':'Receiving'):'Standby',backup?'A-14':'Gate 1 · backup']];
+ desk('Gate & Queue Admin','Gate 1 · Assisted Care · Live operations',`
+ <div class="muted">${fmtTime(at+[-1,0,1,2,6][op])} · Morning shift · Simulated</div>
+ <div class="kpi four">${[[8+(S.wheelchair&&op>0?1:0),'Assisted arrivals'],[S.wheelchair&&op===1?1:0,'Awaiting pickup'],[1+(S.wheelchair&&(op===2||op===3)?1:0),'In assistance'],['2 min','Pickup target']].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join('')}</div>
+ <h3 style="margin:0">Live assisted arrival queue</h3><div style="overflow-x:auto"><table><thead><tr><th>Patient / Token</th><th>Scheduled</th><th>Actual</th><th>OPD</th><th>Status</th></tr></thead><tbody>${rows.map(x=>`<tr style="${x[0]===selected?'background:var(--teal-l)':''}"><td><button class="gate-token" data-arrival-patient="${x[0]}">${x[0]}</button><div class="muted">${x[1]}</div></td><td>${fmtTime(x[2])}</td><td>${actual(x)}</td><td>${x[3]}</td><td><span class="pill ${['Completed','OPD handover','Patient received'].includes(x[6])?'g':'s'}">${x[0]==='A-14'&&!S.wheelchair?'Gate 2 · ':''}${x[6]}</span></td></tr>`).join('')}</tbody></table></div>
+ <h3 style="margin:0">Concierge availability</h3><div class="grid2">${staff.map(x=>`<div class="card"><h4>${x[0]} <span class="pill ${x[1]==='Unavailable'?'a':'t'}">${x[1]}</span></h4><div class="muted">${x[2]}</div></div>`).join('')}</div>
+ <h3 style="margin:0">Wheelchair inventory</h3><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${Array.from({length:8},(_,i)=>{let st=i<2?'In use':i===2?(S.chairReturned||!S.wheelchair?'Available':op>=2?'In use':'Ready'):i===3?'Reserved':i>5?'Standby':'Available';return `<div class="vt"><b>♿ W0${i+1}</b><small>${st}</small></div>`}).join('')}</div><div class="muted">Wheelchairs remain allocated until return is confirmed.</div>
+ <h3 style="margin:0">Selected patient — ${r[0]}</h3><div class="vp-details"><b>${r[1]}${main?', 72 years':''}</b>${detail('Scheduled arrival',fmtTime(r[2]))}${detail('Actual arrival',actual(r))}${detail('Assigned concierge',r[4])}${detail('Assigned wheelchair',r[5])}${detail('Destination',main?'Block A · Second Floor':r[3]+' OPD')}${detail('Operational status',r[6])}${main?`<hr>${detail('Estimated pickup',!S.wheelchair?'Not required':op===0?'Ready':op===1?(S.dispatch?S.dispatch.eta+' seconds':'Awaiting assistance'):'Received')}`:''}</div>
+ ${main?`<div class="card"><h4>Arrival progress</h4>${['QR check-in','Patient received & identity verified','Escort to OPD','OPD lounge handover'].map((x,i)=>`<div style="padding:5px 0">${op>i?'✓':op===i?'●':'○'} ${x}</div>`).join('')}${op<4?`<button class="btn" id="arrivalAdvance" ${op===1&&S.wheelchair&&!S.dispatch?'disabled':''}>${!S.wheelchair&&op===1?'Confirm OPD arrival':['Confirm QR check-in','Confirm patient received','Begin escort','Confirm OPD handover'][op]}</button>${S.wheelchair&&op===1&&!backup?'<button class="btn ghost sm" id="arrivalException">Report concierge unavailable</button>':''}`:`<div class="ok">OPD handover completed</div>${S.wheelchair?`<p class="muted">Concierge ${S.staffReturned?'available at Gate 1':'returning to Gate 1'}. Wheelchair ${S.chairReturned?'returned':'remains allocated to patient'}.</p><div class="chips"><button class="btn ghost sm" id="staffReturn" ${S.staffReturned?'disabled':''}>Confirm concierge return</button><button class="btn ghost sm" id="chairReturn" ${S.chairReturned?'disabled':''}>Confirm wheelchair return</button></div>`:''}`}${backup&&op<2?'<div class="note">Backup C04 allocated · revised pickup estimate 90 seconds.</div>':''}</div>`:''}
+ <div class="card"><h4>Doctor Availability</h4><label>Simulated roster event <select id="docDelay"><option value="0" ${!S.doctorDelay?'selected':''}>On schedule</option><option value="30" ${S.doctorDelay===30?'selected':''}>Procedure overrun · 30 min</option><option value="60" ${S.doctorDelay===60?'selected':''}>Procedure overrun · 60 min</option></select></label><table><tr><th>Doctor</th><th>Next appointment</th><th>Status</th></tr><tr><td>Dr. Arvind Menon</td><td>${t.original}${S.doctorDelay?' (est.)':''}</td><td>${S.doctorDelay?S.doctorDelay+'m delay':'On schedule'}</td></tr><tr><td>Dr. Meera Rao</td><td>${t.alternative}</td><td>${S.doctorChoice==='switch'?'Reserved for A-14':'Available (demo)'}</td></tr></table>${S.doctorDelay?`<div class="vp-details">${detail('Affected patient','A-14')}${detail('Potential time saved',t.saved+' min')}${detail('Patient notification',S.qrScanned?'Shown on patient phone':'Pending check-in')}${detail('Patient preference',S.doctorChoice==='switch'?'Switch doctor':S.doctorChoice==='wait'?'Wait for original doctor':'Awaiting patient choice')}</div>`:''}</div>
+ <div class="chips"><button class="btn ghost" data-persona="patient">View patient phone</button><button class="btn ghost" id="arrivalReset">Reset arrival scenario</button></div>`);
+ document.querySelectorAll('[data-arrival-patient]').forEach(b=>b.onclick=()=>{S.arrivalSelected=b.dataset.arrivalPatient;render();});
+ if($('#arrivalAdvance'))$('#arrivalAdvance').onclick=()=>{if(op===0){arrivalScan();return;}if(!S.wheelchair||op===3)S.handover=true;else if(op===1)S.pickup=true;else if(op===2)S.escort=true;render();};
+ if($('#arrivalException'))$('#arrivalException').onclick=()=>{S.rejected.push('C03');dispatchNow();render();};
+ if($('#staffReturn'))$('#staffReturn').onclick=()=>{S.staffReturned=true;render();};if($('#chairReturn'))$('#chairReturn').onclick=()=>{S.chairReturned=true;render();};
+ if($('#docDelay'))$('#docDelay').onchange=e=>{S.doctorDelay=+e.target.value;if(!S.doctorDelay)S.doctorChoice=null;render();};
+ $('#arrivalReset').onclick=()=>{Object.assign(S,{qrScanned:false,dispatch:null,rejected:[],pickup:false,escort:false,handover:false,staffReturned:false,chairReturned:false,doctorDelay:0,doctorChoice:null,arrivalSelected:'A-14'});render();};
+}
+
+function arrivalSlot(){return fmtTime(slotMinutes(S.slot)-(S.wheelchair?25:15));}
+function fmtTime(n){return `${Math.floor(n/60)%12||12}:${String(n%60).padStart(2,'0')} ${n>=720?'PM':'AM'}`;}
+function doctorTimes(){const m=/^(\d+):(\d+) (AM|PM)$/.exec(S.slot);const base=m?(+m[1]%12+(m[3]==='PM'?12:0))*60+ +m[2]:615;return {original:fmtTime(base+S.doctorDelay),alternative:fmtTime(base+10),saved:Math.max(0,S.doctorDelay-10)};}
+function analyticsPanel(){const x=S.cap,m=capacityMetrics();return `<div class="card indigo"><h4>Capacity intelligence <span class="pill i">Calculated demo</span></h4><p class="muted">Synthetic inputs · Erlang-C assumes stationary arrivals and sufficient chairs. DES sample: 20 assisted arrivals, fixed 8-minute cycle, 45s travel. Not a live forecast.</p><div class="grid2">${[['rate','Forecast assisted / hour',5,40],['staff','Active concierges',1,10],['chairs','Wheelchairs',1,20],['hold','Chair occupancy (min)',10,90]].map(([k,l,min,max])=>`<label>${l}: <b>${x[k]}</b><input style="width:100%" type="range" min="${min}" max="${max}" value="${x[k]}" data-cap="${k}"></label>`).join('')}</div><label>DES arrival pattern <select id="capPattern"><option value="cluster" ${x.pattern==='cluster'?'selected':''}>Clustered</option><option value="aligned" ${x.pattern==='aligned'?'selected':''}>Aligned slots</option></select></label><div class="kpi"><div><strong>${m.need}</strong>Required staff</div><div><strong>${m.ec.toFixed(1)}%</strong>Erlang-C ≤2m</div><div><strong>${m.sl}%</strong>DES ≤2m</div></div><p>DES mean pickup: <b>${m.avg.toFixed(2)} min</b> · aggregate throughput estimate: ${m.capacity}/2h (not guaranteed booking slots).</p><div class="muted">${m.need>x.staff?'Capacity gap: '+(m.need-x.staff)+' staff. Evaluate standby / supervisor approval.':'Staff estimate meets target; check equipment and downstream queues separately.'}</div><button class="btn sm ghost" id="capRefresh">Simulate next 15-min forecast</button><p class="muted">Daily DES → approved calendar · booking overlap check → Visit Pass · rolling Erlang-C → readiness · QR → dispatch · feedback → replan. Production services proposed, not connected.</p></div>`;}
+function arrivalComplete(){return S.qrScanned&&S.handover&&(!S.doctorDelay||!!S.doctorChoice);}
+function patientArrivalPanel(){const op=arrivalPhase();return `<div class="vp-gate" style="text-align:center;padding:18px"><div style="font-size:32px">${op===4?'✓':op>=2?'↗':S.wheelchair?'♿':'↗'}</div><b>${op===4?'You have arrived at your OPD':!S.wheelchair?'Proceed to your OPD lounge':op===3?'You are being escorted to your OPD':op===2?'Your attendant has received you':S.dispatch?'Your attendant is on the way':'Assistance is being arranged'}</b>${S.wheelchair&&op===1&&S.dispatch?`<small>Estimated pickup time</small><div style="font-size:24px;font-weight:800">${S.dispatch.eta} seconds</div>`:S.wheelchair&&op===3?'<small>Estimated travel time · 4 minutes</small>':''}<p>${op===4?'Please make yourself comfortable. We will notify you when your doctor is ready.':!S.wheelchair?'Follow the directions to Block A, Second Floor.':op===1?'Please wait at the assisted drop-off point. Our team will receive you shortly.':'Your attendant will guide you to the General Medicine OPD lounge.'}</p>${!S.wheelchair&&!S.handover?'<button class="btn sm" id="selfOPD">I have reached the OPD lounge</button>':''}</div>`;}
+
+function patientRecoveryPanel(){const t=doctorTimes();return S.doctorDelay?`<div class="card amber"><h4>Appointment update</h4><p>Dr. Arvind Menon is attending an urgent procedure. We apologise for the delay.</p><p>Original appointment: ${S.slot}<br>Estimated revised time: <b>${t.original}</b> (+${S.doctorDelay} min)</p><p>Alternatively, Dr. Meera Rao (General Medicine) is expected to be available at <b>${t.alternative}</b>. You could save about ${t.saved} minutes.</p><div class="chips"><button class="btn sm ${S.doctorChoice==='wait'?'':'ghost'}" data-doc-choice="wait">Wait for Dr. Arvind</button><button class="btn sm ${S.doctorChoice==='switch'?'':'ghost'}" data-doc-choice="switch">Choose Dr. Meera</button></div><p class="muted">${S.doctorChoice==='switch'?'Your choice: Dr. Meera Rao · '+t.alternative:S.doctorChoice==='wait'?'Your original doctor is retained.':'Please choose your preference.'} Times are estimates and may change.</p></div>`:'<div class="card green"><h4>Doctor on schedule</h4>Dr. Arvind Menon · '+S.slot+'</div>';}
+function recoveryPanel(){const t=doctorTimes();return `<div class="card indigo"><h4>Service Recovery Agent</h4><label>Simulated roster event <select id="docDelay"><option value="0" ${!S.doctorDelay?'selected':''}>On schedule</option><option value="30" ${S.doctorDelay===30?'selected':''}>Urgent procedure · 30 min delay</option><option value="60" ${S.doctorDelay===60?'selected':''}>Procedure overrun · 60 min delay</option></select></label><p>${S.doctorDelay?'[estimate] Original '+t.original+' · eligible covering doctor '+t.alternative+' · potential saving '+t.saved+' min.':'Roster on schedule.'}</p><p class="muted">${S.doctorChoice?'Patient choice received: '+S.doctorChoice:'Await patient choice in Demo View; no automatic switch.'} Synthetic roster; suitability and reservation require clinical and operational validation in production.</p></div>`;}
+function dispatchPanel(){return `<div class="card indigo"><h4>Concierge Dispatch Agent</h4><p>${!S.wheelchair?'Gate 2 · independent arrival':S.dispatch?`Assigned ${S.dispatch.id} · wheelchair W03 · pickup ETA ${S.dispatch.eta}s`:'No feasible assignment; escalate to welcome desk.'}</p><p class="muted">Goal ≤120s · reserve → dispatch → verify → replan.</p>${S.wheelchair&&S.dispatch&&!S.pickup?'<div class="chips"><button class="btn sm" id="pickupYes">Confirm staff pickup &amp; identity</button><button class="btn ghost sm" id="pickupNo">Staff declines → replan</button></div>':''}${S.pickup&&!S.handover?'<p>Pickup confirmed; escort to OPD lounge.</p>':''}${(!S.wheelchair||S.pickup)&&!S.handover?'<button class="btn sm" id="handoverYes">Confirm OPD lounge handover</button>':''}${S.handover?'<div class="ok">OPD handover confirmed. Release concierge after return; track wheelchair separately.</div>':''}<p class="muted">${S.rejected.length?'Rejected: '+S.rejected.join(', '):''}</p></div>`;}
+function enhanceArrival(){if(V.view==='agent'&&(S.step===3||S.step===4))return;const root=$('#stage');if(!root)return;const agent=V.view==='agent';const target=root.querySelector('.ag')||root.querySelector('.phone .body')||root.querySelector('.desk .pad');if(!target)return;let extra='';if(S.step===3&&agent)extra=analyticsPanel();if(S.step===4&&agent){extra=analyticsPanel()+(!S.qrScanned?'<button class="btn sm" id="agentScan">Simulate QR scan</button>':dispatchPanel()+recoveryPanel());}if(extra){const el=document.createElement('section');el.style.cssText='display:flex;flex-direction:column;gap:10px;flex:none';el.innerHTML=extra;target.prepend(el);}root.querySelectorAll('[data-cap]').forEach(b=>b.onchange=()=>{S.cap[b.dataset.cap]=+b.value;render();});if($('#capPattern'))$('#capPattern').onchange=e=>{S.cap.pattern=e.target.value;render();};if($('#capRefresh'))$('#capRefresh').onclick=()=>{S.cap.rate=Math.min(40,S.cap.rate+3);render();};if($('#agentScan'))$('#agentScan').onclick=()=>{S.qrScanned=true;dispatchNow();render();};if($('#pickupYes'))$('#pickupYes').onclick=()=>{S.pickup=true;S.escort=true;render();};if($('#pickupNo'))$('#pickupNo').onclick=()=>{S.rejected.push(S.dispatch.id);S.dispatch=null;dispatchNow();render();};if($('#handoverYes'))$('#handoverYes').onclick=()=>{S.handover=true;render();};if($('#selfOPD'))$('#selfOPD').onclick=()=>{S.handover=true;render();};if($('#docDelay'))$('#docDelay').onchange=e=>{S.doctorDelay=+e.target.value;S.doctorChoice=null;render();};root.querySelectorAll('[data-doc-choice]').forEach(b=>b.onclick=()=>{S.doctorChoice=b.dataset.docChoice;render();});}
+function syncCoveringDoctor(){if(S.doctorChoice!=='switch'||S.step<5||S.step>9)return;const walker=document.createTreeWalker($('#stage'),NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;n.nodeValue=n.nodeValue.replace(/Dr\. Arvind Menon|Dr\. Arvind/g,'Dr. Meera Rao');}document.querySelectorAll('#personaBar button').forEach(b=>{b.textContent=b.textContent.replace(/Dr\. Arvind/g,'Dr. Meera Rao');});}
+
+function focusedAgentView(){
+ const step=S.step, tabs=step===3?['Capacity planning','Dual booking','Readiness']:['Dispatch','Exception handling','Doctor recovery'];
+ const tab=(S.agentTabs||{})[step]||0, base=slotMinutes(S.slot)-25, op=arrivalPhase(), t=doctorTimes();
+ const node=(kind,title,desc,tech,output)=>`<div class="fa-node ${kind}"><small>${kind==='model'?'ANALYTICAL MODEL':kind==='human'?'HUMAN-IN-THE-LOOP':kind==='agent'?'AI AGENT':kind==='trigger'?'TRIGGER':'DETERMINISTIC RULE'}</small><b>${title}</b><div>${desc}</div><small>${tech}</small>${output?`<div class="fa-output">${output}</div>`:''}</div>`;
+ const flow=(...nodes)=>`<div class="fa-flow">${nodes.join('<div class="fa-arrow">↓</div>')}</div>`;
+ const btn=(label,action,disabled=false)=>`<button class="btn sm" data-fa-action="${action}" ${disabled?'disabled':''}>${label}</button>`;
+ const trace=lines=>`<div class="fa-trace"><b>Execution trace · simulated</b>${lines.map(x=>`<div>${x}</div>`).join('')}</div>`;
+ const x=S.agentModel||(S.agentModel={rate:10,staff:3,cycle:8,target:95,ds:3,chairs:6,hold:30,prep:5,pattern:'aligned'});
+ const range=(k,l,min,max)=>`<label>${l}: <b>${x[k]}</b><input type="range" style="width:100%" min="${min}" max="${max}" value="${x[k]}" data-fa-model="${k}"></label>`;
+ const ec=c=>ecModel(x.rate,x.cycle,c), need=Array.from({length:30},(_,i)=>i+1).find(c=>ec(c)>=x.target), rho=x.rate*x.cycle/60/x.staff;
+ const times=x.pattern==='aligned'?[0,8,15,20,25,30,35,40,45,50,55,60,65,70,75,85,90,98,105,113]:[0,2,6,15,22,30,30,30,31,32,34,45,45,51,62,67,78,86,96,110];
+ const c=Array(x.ds).fill(-x.prep),w=Array(x.chairs).fill(-x.prep);const waits=times.map(a=>{const i=c.indexOf(Math.min(...c)),j=w.indexOf(Math.min(...w));const start=Math.max(a,Math.max(a-x.prep,c[i],w[j])+x.prep);c[i]=start+x.cycle;w[j]=start+x.hold;return start-a+.75;});const sl=waits.filter(v=>v<=2).length*5;
+ const metric=(v,l)=>`<div><strong>${v}</strong>${l}</div>`;
+ const details=(id,title,body)=>`<details class="card fa-details" data-fa-detail="${id}" ${(S.agentOpen||{})[id]?'open':''}><summary>${title}</summary>${body}</details>`;
+ let body='';
+ if(step===3&&tab===0)body=flow(node('trigger','Hospital demand & resources','100 OPD bookings · 20 assisted (baseline) · 4 concierges · 8 wheelchairs','HIS · PostgreSQL','Daily capacity planning'),`<div class="grid2">${node('model','Erlang-C','Staffing benchmark for a 2-minute pickup target','Python · SciPy','Recommended active staff: '+(need||'30+'))}${node('model','Discrete Event Simulation','Test preparation, escort cycles and chair occupancy','Python · SimPy','Scenario service level: '+sl+'%')}</div>`,node('human','Supervisor reviews capacity','Approve only after overlap checks and service-level validation.','Operations dashboard','Baseline: 3 planned + 1 standby staff; 6 planned + 2 standby chairs'),node('rule','Assisted arrival calendar','Illustrative policy: up to three planned arrivals per 15 minutes, subject to resource feasibility.','PostgreSQL','Step 3 Gate Concierge Desk'))+details('ec','Erlang-C · interactive staffing model',`<div class="grid2">${range('rate','Assisted arrivals/hour',5,30)}${range('staff','Active staff',1,10)}${range('cycle','Escort + return (min)',5,20)}${range('target','Target service level (%)',80,99)}</div><div class="kpi four">${metric((rho*100).toFixed(1)+'%','Utilization')}${metric(rho>=1?'Unstable':ec(x.staff).toFixed(1)+'%','Pickup ≤ 2 min')}${metric(need||'30+','Recommended staff')}${metric(x.target+'%','Target')}</div><p class="muted">M/M/c benchmark; 45 seconds physical pickup, 75 seconds queue allowance. Assumes Poisson arrivals, exponential service and sufficient chairs. Pre-positioning is tested separately.</p>${Array.from({length:5},(_,i)=>i+1).map(n=>`<div class="fa-bar"><span>${n} staff</span><div><i style="width:${ec(n)}%;background:${ec(n)>=x.target?'var(--teal)':'#D4A15D'}"></i></div><b>${ec(n).toFixed(1)}%</b></div>`).join('')}`)+details('des','DES · interactive capacity scenario',`<div class="chips">${['aligned','cluster'].map(k=>`<button class="chip ${x.pattern===k?'sel':''}" data-fa-pattern="${k}">${k==='aligned'?'Scheduled arrivals':'Clustered arrivals'}</button>`).join('')}</div><div class="grid2">${range('ds','Planned staff',1,8)}${range('chairs','Planned chairs',2,15)}${range('prep','Preparation buffer (min)',0,10)}${range('hold','Chair occupancy (min)',15,60)}</div><div class="kpi">${metric((waits.reduce((a,b)=>a+b,0)/20).toFixed(2)+'m','Mean pickup')}${metric(Math.max(...waits).toFixed(2)+'m','Longest pickup')}${metric(sl+'%','Within target')}</div><div class="fa-chart">${waits.map((v,i)=>`<div title="Patient ${i+1}: ${v.toFixed(2)} min"><i style="height:${v/Math.max(3,...waits)*100}%;background:${v<=2?'var(--teal)':'#D4A15D'}"></i><small>${i+1}</small></div>`).join('')}</div><p class="muted">20 synthetic arrivals; deterministic resource-event model, fixed ${x.cycle}-minute staff cycle, preparation and chair occupancy. No stochastic replications. Model sandbox does not change the frozen booking calendar or roster.</p>`);
+ if(step===3&&tab===1)body=flow(node('trigger','Doctor appointment request','Raghavan · '+S.slot,'Booking intake','Upstream Step 2'),node('rule','Assistance required?',S.wheelchair?'Yes · Gate 1 assisted care':'No · Gate 2 self check-in','Intake flag',''),node('model',S.wheelchair?'Dual resource booking':'Standard booking',S.wheelchair?'Check doctor slot and overlapping staff/chair capacity. If infeasible, offer alternate slots.':'Check doctor slot only.','OR-Tools CP-SAT · PostgreSQL (proposed)','Demo reservation is predefined; no live solver'),node('rule','Digital Visit Pass','Confirm booking, caregiver authorization and QR pass.','JWT · FastAPI (proposed)','Arrival '+arrivalSlot()+' · '+visitGate()))+`<div class="ok">Output: A-14 · ${S.slot} · ${S.wheelchair?'assistance reserved':'self check-in'} · Gate Concierge Desk updated.</div>`;
+ if(step===3&&tab===2){const phase=S.gateTimeline, assigned=phase!=='booking',ready=phase==='ready';body=`<div class="chips">${[['booking','At booking'],['assigned',fmtTime(base-10)],['ready',fmtTime(base-5)]].map(([k,l])=>`<button class="chip ${phase===k?'sel':''}" data-fa-time="${k}">${l}</button>`).join('')}</div>`+flow(node('model','Observe & predict','Rolling forecast at '+fmtTime(base-30)+'; review staffing benchmark.','Demand forecast · Erlang-C (proposed)','Upcoming arrival '+arrivalSlot()),node('agent','Plan & assign',S.wheelchair?'Select prepared staff and chair before arrival.':'No concierge allocation needed.','LangGraph · resource APIs (proposed)',S.wheelchair&&assigned?'C03 / W03 assigned':'No specific allocation yet'),node('human','Execute & verify','Staff confirms positioning at Gate 1; use standby if unavailable.','Staff acknowledgement · WebSocket (proposed)',!S.wheelchair?'Self check-in':ready?'C03 / W03 ready': 'Readiness pending'))+trace(['[observe] token=A-14 · arrival='+arrivalSlot(), '[reserve] '+(S.wheelchair?'assistance capacity reserved':'self check-in'),...(S.wheelchair&&assigned?['[assign] C03 / W03']:[]),...(S.wheelchair&&ready?['[verify] readiness confirmed (scenario)']:[])])+`<div class="ok">Gate Concierge Desk: ${!S.wheelchair?'Self check-in':ready?'Ready':assigned?'Assigned':'Reserved'}</div>`;}
+ if(step===4&&tab===0)body=flow(node('trigger','QR scan',S.qrScanned?'Check-in recorded · '+arrivalSlot():'Awaiting patient arrival','QR event',S.qrScanned?'Received':'Pending'),node('rule','Validate visit pass','Check identity and reservation; invalid pass goes to human welcome desk.','JWT · FastAPI (proposed)','Demo uses simulated valid QR'),node('agent','Activate prepared resources',!S.wheelchair?'Gate 2 self check-in':S.dispatch?S.dispatch.id+' / W03 · '+S.dispatch.eta+'s estimate':'C03 / W03 planned before arrival','LangGraph · resource state (proposed)','Use standby when unavailable'),node('human','Receive, escort and hand over','Confirm identity, accessible escort and OPD lounge handover.','Staff interface',''+['Awaiting arrival','Checked in','Patient received','Escorting','OPD handover'][op]),`<div class="grid2">${node('rule','Concierge return','Return to Gate 1 before next assignment.','Resource event',S.staffReturned?'Available':'Not yet released')}${node('rule','Wheelchair return','Retain until patient no longer needs it and return is confirmed.','Resource event',S.chairReturned?'Available':'Not yet released')}</div>`)+`<div class="chips">${op===0?btn('Simulate QR scan','scan'):op<4?btn(!S.wheelchair?'Confirm OPD handover':['','Confirm patient received','Begin escort','Confirm OPD handover'][op],'advance',S.wheelchair&&!S.dispatch):S.wheelchair?btn('Confirm concierge returned','staff',S.staffReturned)+btn('Confirm wheelchair returned','chair',S.chairReturned):''}</div>`;
+ if(step===4&&tab===1){const backup=S.rejected.includes('C03');body=flow(node('trigger','Resource exception',backup?'C03 unavailable': 'Normal arrival · no exception','Staff event',S.qrScanned?'QR received':'Awaiting QR'),node('agent','Observe → evaluate → plan','Check standby C04 and existing wheelchair W03.','Availability API (proposed)',backup?'Select backup C04':'Retain C03'),node('agent','Execute → verify','Notify selected attendant, update estimate, wait for staff confirmation.','LangGraph · WebSocket (proposed)',S.dispatch?S.dispatch.id+' / W03 · '+S.dispatch.eta+'s':'No active dispatch'))+`<div class="chips">${btn('Simulate C03 unavailable','exception',!S.wheelchair||op!==1||backup)}${!S.qrScanned?btn('Simulate QR scan','scan'):''}</div>`+trace(['[observe] '+(backup?'C03 unavailable':'No exception'), '[plan] '+(backup?'C04':'C03'), '[execute] '+(S.dispatch?S.dispatch.id+' · ETA '+S.dispatch.eta+'s':'Pending QR scan'), '[verify] '+(S.pickup?'Pickup confirmed':'Awaiting pickup')])+`<div class="info">${S.dispatch?'Patient notification: approximate pickup '+S.dispatch.eta+' seconds.':'Patient notification pending.'} ETA is scenario-based, not live location data.</div>`;}
+ if(step===4&&tab===2)body=flow(node('trigger','Doctor availability event',S.doctorDelay?'Procedure overrun · '+S.doctorDelay+' min':'On schedule','Roster event','Simulated roster'),node('model','Delay prediction','Estimate revised time from procedure completion and queue workload.','Prediction service (proposed)',S.doctorDelay?t.original+' estimated':'No delay'),node('agent','Service Recovery Agent','Compare eligible same-specialty covering doctor and available slot.','LangGraph · roster API (proposed)',S.doctorDelay?'Dr. Meera Rao · '+t.alternative+' · save '+t.saved+' min':'No recovery required'),node('human','Patient choice','Wait or switch in Demo mobile view; no automatic reassignment.','Explicit patient consent',S.doctorChoice||'Awaiting choice'),node('rule','Update appointment','In production, reserve alternate slot before releasing original. Update queue and directions.','Transactional reservation (proposed)',S.doctorChoice==='switch'?'Demo choice: Dr. Meera Rao':S.doctorChoice==='wait'?'Original doctor retained':'No change'))+`<label>Simulated roster event <select data-fa-delay ${!S.qrScanned?'disabled':''}>${[0,30,60].map(n=>`<option value="${n}" ${S.doctorDelay===n?'selected':''}>${n?n+' minute delay':'On schedule'}</option>`).join('')}</select></label>${!S.qrScanned?'<p class="muted">Check in before triggering recovery.</p>':''}<div class="info">Patient choice is made on the mobile screen. Times are estimates; alternate eligibility and slot reservation are simulated.</div>`;
+ $('#stage').innerHTML=`<div class="ag fa"><div class="ag-head"><div><span class="stage-chip" style="--c:var(--teal)">Step ${step} · ${step===3?'Visit Pass':'Arrive'}</span><h3>${step===3?'Capacity, reservation & readiness':'Receive, escort & recover'}</h3><p>Focused workflows · calculations and shared demo state</p></div></div><div class="chips fa-tabs">${tabs.map((l,i)=>`<button class="chip ${i===tab?'sel':''}" data-fa-tab="${i}">${l}</button>`).join('')}</div>${body}<div class="ag-legend">${[['trigger','Trigger'],['model','Analytical model'],['agent','AI agent'],['rule','Rule'],['human','Human-in-the-loop']].map(([k,l])=>`<span class="fa-key ${k}"><i></i>${l}</span>`).join('')}</div><div class="muted">Browser demo: numerical models execute locally; production APIs, LLM orchestration and optimizer are proposed. Operational events use the shared Demo state.</div></div>`;
+ document.querySelectorAll('[data-fa-tab]').forEach(b=>b.onclick=()=>{(S.agentTabs||(S.agentTabs={}))[step]=+b.dataset.faTab;render()});
+ document.querySelectorAll('[data-fa-detail]').forEach(b=>b.ontoggle=()=>{(S.agentOpen||(S.agentOpen={}))[b.dataset.faDetail]=b.open});
+ document.querySelectorAll('[data-fa-model]').forEach(b=>b.onchange=()=>{x[b.dataset.faModel]=+b.value;render()});
+ document.querySelectorAll('[data-fa-pattern]').forEach(b=>b.onclick=()=>{x.pattern=b.dataset.faPattern;render()});
+ document.querySelectorAll('[data-fa-time]').forEach(b=>b.onclick=()=>{S.gateTimeline=b.dataset.faTime;render()});
+ document.querySelectorAll('[data-fa-action]').forEach(b=>b.onclick=()=>{switch(b.dataset.faAction){case 'scan':arrivalScan();return;case 'advance':if(!S.wheelchair||op===3)S.handover=true;else if(op===1)S.pickup=true;else if(op===2)S.escort=true;break;case 'exception':S.rejected.push('C03');dispatchNow();break;case 'staff':S.staffReturned=true;break;case 'chair':S.chairReturned=true;break;}render()});
+ const delay=document.querySelector('[data-fa-delay]');if(delay)delay.onchange=()=>{S.doctorDelay=+delay.value;S.doctorChoice=null;render()};
+}
+
 
 const WAIT_EVTS = [
   { t: '10:08', name: 'Checked in', p50: 6, p80: 9, badge: 'Just now', cls: 't',
@@ -1895,30 +2012,8 @@ function renderPersonaDemo() {
     return;
   }
 
-  // STEP 3: Gate Concierge Desk
-  if (S.step === 3 && p === 'admin') {
-    desk('Gate Concierge Desk • Expected Arrivals', 'Gate 1 Mobility & Express QR Monitor', `
-      <div class="grid2">
-        <div class="card ${S.wheelchair ? 'amber' : 'green'}">
-          <h4>Wheelchair Dispatch <span class="pill ${S.wheelchair ? 'a' : 'g'}">${S.wheelchair ? '♿ Wheelchair Ready' : 'Not Needed'}</span></h4>
-          <p style="margin:6px 0 0">${S.wheelchair ? `Staff member assigned at Gate 1 for <b>${S.slot}</b> arrival of Raghavan S. (72M).` : 'Gate 2 • Standard express QR walk-in lane.'}</p>
-        </div>
-        <div class="card green">
-          <h4>Caregiver Consent <span class="pill g">Verified ✓</span></h4>
-          <p style="margin:6px 0 0"><b>Divya (Daughter)</b> is authorized to scan QR, view reports, and pay bills on Raghavan's behalf.</p>
-        </div>
-      </div>
-      <table>
-        <tr><th>Token</th><th>Patient</th><th>Expected</th><th>Mobility</th><th>Status</th></tr>
-        <tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M)</b></td><td>${S.slot}</td><td>${S.wheelchair ? '♿ Wheelchair Standby' : 'Walking'}</td><td><span class="pill a">Pass Issued</span></td></tr>
-      </table>
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <button class="btn ghost sm" data-persona="patient">← Switch to Divya's Phone</button>
-        <button class="btn sm" id="admGo4">Arrive at Gate →</button>
-      </div>`);
-    $('#admGo4').onclick = () => { S.step = 4; setPersona(4, 'admin'); };
-    return;
-  }
+  // STEP 3: Gate Concierge Desk (Sandhya's pre-arrival planning desk)
+  if (S.step === 3 && p === 'admin') { step3GateDesk(); return; }
 
   // STEP 4: 3 Personas (Patient at Gate | Gate & Queue Admin | Triage Nurse)
   if (S.step === 4) {
@@ -1984,46 +2079,7 @@ function renderPersonaDemo() {
       if ($('#kioskScanBtn')) $('#kioskScanBtn').onclick = () => { S.qrScanned = true; render(); };
       return;
     }
-    if (p === 'admin') {
-      const q = [
-        ['#A-11', 'Mr. Sundaram', 'Standard', 'In Cabin 04', 'g'],
-        ['#A-12', 'Mrs. Kavitha', 'Standard', 'Waiting (Triage Done)', 'a'],
-        ['#A-13', 'Mr. Prakash', 'Walk-in', 'Waiting (38m est.)', 's']
-      ];
-      desk('Gate & Queue Admin • Live Lobby Monitor', '10:08 AM • Behind the Scenes', `
-        <div class="grid2">
-          <div class="card ${S.qrScanned ? 'green' : 'amber'}">
-            <h4>Gate QR Check-In ${S.qrScanned ? '<span class="pill g">Checked In ✓</span>' : '<span class="pill a">Arriving</span>'}</h4>
-            ${S.qrScanned
-              ? `<p class="muted" style="margin:4px 0 0">Token <b>#A-14 (Raghavan S., 72M)</b> verified in 1.2s. Skipped 15-min registration line.</p>`
-              : `<p class="muted" style="margin:4px 0 10px">Divya is at Gate 1 with QR pass #A-14.</p>
-                 <button class="btn sm" id="scanQrBtn">Scan patient QR (#A-14)</button>`}
-          </div>
-          <div class="card ${S.wheelchair && S.qrScanned ? 'green' : 'indigo'}">
-            <h4>Wheelchair &amp; Lane Status <span class="pill ${S.qrScanned ? 'g' : 'i'}">${S.qrScanned ? (S.wheelchair ? '♿ Dispatched' : 'Express Lane') : 'Standby'}</span></h4>
-            <p class="muted" style="margin:4px 0 0">${S.wheelchair ? (S.qrScanned ? 'Concierge rolling Raghavan straight to Triage Bay 2.' : 'Wheelchair ready at Gate 1 for 10:15 AM.') : 'Walking independently.'}</p>
-          </div>
-        </div>
-        <table>
-          <tr><th>Token</th><th>Patient</th><th>Lane</th><th>Status</th></tr>
-          ${q.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${r[4]}">${r[3]}</span></td></tr>`).join('')}
-          ${S.qrScanned ? `<tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M)</b></td><td><span class="pill a">Senior Priority</span></td><td><span class="pill t">${S.triageLogged ? 'Triage Done → Cabin 04' : 'Checked In • 2m Wait'}</span></td></tr>` : ''}
-        </table>
-        <div>
-          <b>Predicted Wait Time</b> <span class="muted">(Senior priority lane vs standard &amp; walk-in)</span>
-          <div class="bars">
-            <div><i style="height:${S.qrScanned ? 18 : 8}px;background:var(--teal)"></i><b>Raghavan: 2m</b></div>
-            <div><i style="height:56px;background:#94A3B8"></i>Standard OPD: 15m</div>
-            <div><i style="height:88px;background:#CBD5E1"></i>Walk-In Peak: 38m</div>
-          </div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <button class="btn ghost sm" data-persona="patient">View Divya's Phone</button>
-          <button class="btn sm" data-persona="nurse">Hand off to Triage Nurse →</button>
-        </div>`);
-      if ($('#scanQrBtn')) $('#scanQrBtn').onclick = () => { S.qrScanned = true; render(); };
-      return;
-    }
+    if (p === 'admin') { step4Admin(); return; }
     if (p === 'nurse') {
       const v = S.vitals;
       const fBp = vitalFlag('bp'), fPu = vitalFlag('pulse'), fTm = vitalFlag('temp'), fSp = vitalFlag('spo2'), fWt = vitalFlag('wt');
@@ -2279,9 +2335,9 @@ const STEP_STAGE = [0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4];
    AGENT GRAPH ENGINE (nodes, decisions, edges)
    ============================================================================ */
 const NW = 188, NH = 150, GY = 30;
-const TYPE_LABEL = { agent: 'AI Agent', rule: 'Smart Rule', decision: 'Decision', human: 'Human Check', trigger: 'Trigger', end: 'Outcome' };
+const TYPE_LABEL = { agent: 'AI Agent', rule: 'Smart Rule', decision: 'Decision', human: 'Human Check', trigger: 'Trigger', end: 'Outcome', model: 'Model' };
 const STATUS_LABEL = { done: '✓ Done', active: '● Running', hitl: '✋ Needs a human', idle: 'Up next', dim: 'Not needed' };
-const TYPE_COLOR = { agent: '#4338CA', rule: '#1D4ED8', decision: '#7C3AED', human: '#D97706', trigger: '#0F766E', end: '#15803D' };
+const TYPE_COLOR = { agent: '#4338CA', rule: '#1D4ED8', decision: '#7C3AED', human: '#D97706', trigger: '#0F766E', end: '#15803D', model: '#0D9488' };
 const EDGE_COLOR = { on: '#22C55E', live: '#4338CA', off: '#94A3B8', dim: '#CBD5E1' };
 
 
@@ -2603,6 +2659,7 @@ function legendHTML() {
 }
 
 function renderAgentView() {
+  if (S.step === 3 || S.step === 4) { focusedAgentView(); return; }
   const g = getGraph(), sg = STAGES[STEP_STAGE[S.step]], tx = AGENT_TEXT[S.step];
   $('#stage').innerHTML = `
     <div class="ag">
@@ -3005,7 +3062,7 @@ function render() {
 
   if ($('#personaBar')) $('#personaBar').innerHTML = personaBarHTML();
   if (V.view === 'agent') renderAgentView();
-  else renderPersonaDemo();
+  else { renderPersonaDemo(); if (S.step === 4 && activePersona(4) === 'patient') { enhanceArrival(); syncCoveringDoctor(); } }
 
   $('#backBtn').disabled = S.step === 0;
   $('#nextBtn').textContent = S.step === STEPS.length - 1 ? 'Restart ↺' : 'Next step →';

@@ -14,9 +14,9 @@ const STEP_STAGE = [0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4];
    AGENT GRAPH ENGINE (nodes, decisions, edges)
    ============================================================================ */
 const NW = 188, NH = 150, GY = 30;
-const TYPE_LABEL = { agent: 'AI Agent', rule: 'Smart Rule', decision: 'Decision', human: 'Human Check', trigger: 'Trigger', end: 'Outcome' };
+const TYPE_LABEL = { agent: 'AI Agent', rule: 'Smart Rule', decision: 'Decision', human: 'Human Check', trigger: 'Trigger', end: 'Outcome', model: 'Model' };
 const STATUS_LABEL = { done: '✓ Done', active: '● Running', hitl: '✋ Needs a human', idle: 'Up next', dim: 'Not needed' };
-const TYPE_COLOR = { agent: '#4338CA', rule: '#1D4ED8', decision: '#7C3AED', human: '#D97706', trigger: '#0F766E', end: '#15803D' };
+const TYPE_COLOR = { agent: '#4338CA', rule: '#1D4ED8', decision: '#7C3AED', human: '#D97706', trigger: '#0F766E', end: '#15803D', model: '#0D9488' };
 const EDGE_COLOR = { on: '#22C55E', live: '#4338CA', off: '#94A3B8', dim: '#CBD5E1' };
 
 
@@ -338,6 +338,7 @@ function legendHTML() {
 }
 
 function renderAgentView() {
+  if (S.step === 3 || S.step === 4) { focusedAgentView(); return; }
   const g = getGraph(), sg = STAGES[STEP_STAGE[S.step]], tx = AGENT_TEXT[S.step];
   $('#stage').innerHTML = `
     <div class="ag">
@@ -740,7 +741,7 @@ function render() {
 
   if ($('#personaBar')) $('#personaBar').innerHTML = personaBarHTML();
   if (V.view === 'agent') renderAgentView();
-  else renderPersonaDemo();
+  else { renderPersonaDemo(); if (S.step === 4 && activePersona(4) === 'patient') { enhanceArrival(); syncCoveringDoctor(); } }
 
   $('#backBtn').disabled = S.step === 0;
   $('#nextBtn').textContent = S.step === STEPS.length - 1 ? 'Restart ↺' : 'Next step →';

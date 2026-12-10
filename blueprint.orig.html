@@ -587,10 +587,12 @@ function createInitialState() {
     wheelchair: true,
     // Step 2: Doctor & Slot
     slot: '10:15 AM',
+    gateTimeline: 'booking', gateSelected: 'A-14',
     rosterFull: false,
     fullChoice: null,
     // Step 4: Arrive & Triage
     qrScanned: false,
+    cap: {rate:18, staff:4, chairs:8, hold:30, pattern:'cluster', standby:1}, doctorDelay:0, doctorChoice:null, dispatch:null, rejected:[], pickup:false, handover:false,
     triageLogged: false,
     waitEvt: 0,
     queueAlert: 'normal', // 'normal' | 'doc_late' | 'emergency' | 'fast'
@@ -928,18 +930,17 @@ function bindWayfinding(initialRoute='gate'){
 }
 
 function step3Pass() {
-  phone('Digital Visit Pass', 'Caregiver Consent & Gate Assist', `
-    <div class="card" style="text-align:center">
-      <div class="muted">Today ${S.slot} • General Medicine • Cabin 04</div>
-      <div style="display:flex;justify-content:center;padding:8px 0">${qrSvg(88412)}</div>
-      <div style="font-size:1.05em"><b>Raghavan S., 72M</b> · Token <b>#A-14</b></div>
-      <div class="muted">UHID: #UH-88412 • Pincode 600045 (Tambaram)</div>
+  phone('Digital Visit Pass', 'Booking confirmed', `
+    <div class="card" style="text-align:center;padding:10px">
+      <div class="muted">Today · General Medicine</div>
+      <div style="display:flex;justify-content:center;padding:6px 0">${qrSvg(88412).replace('width="161" height="161"','width="112" height="112"')}</div>
+      <b>Raghavan S., 72 · Token #A-14</b>
+      <div class="muted">UHID: #UH-88412 · Demo pass</div>
     </div>
+    <div class="vp-details"><div><span>Doctor</span><b>Dr. Arvind Menon</b></div><div><span>Consultation</span><b>${S.slot}</b></div><div><span>Please arrive by</span><b>${arrivalSlot()}</b></div><hr><small>Block A · Second Floor · Cabin 04</small></div>
+    <div class="vp-gate"><b>${S.wheelchair?'♿ Gate 1 — Assisted Care':'▣ Gate 2 — Self Check-in'}</b><small>Lakeview Main Road</small><hr><div>${S.wheelchair?'Wheelchair and concierge assistance reserved. Our team will receive you at the assisted entrance.':'Scan your visit pass at the express check-in kiosk.'}</div></div>
+    <div class="ok" style="font-size:.82em">Caregiver consent active: Divya is authorized to check in, view reports and pay.</div>
     <button class="btn ghost" data-open-way>🧭 Directions · ${visitGate()}</button>
-    <div class="ok"><b>Caregiver Consent Active:</b> Daughter <b>Divya</b> is authorized (local language + English) to check in, view reports &amp; pay.</div>
-    <div class="${S.wheelchair ? 'info' : 'card'}">
-      <b>Gate Mobility Assist:</b> ${S.wheelchair ? '♿ Wheelchair & Concierge pre-alerted for ' + S.slot + ' arrival.' : 'Gate 2 • Standard Express QR Gate Entry.'}
-    </div>
     <button class="btn" id="toStep4">Arrive at Hospital Gate →</button>
   `);
   $('#toStep4').onclick = () => { S.step = 4; render(); };

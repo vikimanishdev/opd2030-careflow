@@ -207,30 +207,8 @@ function renderPersonaDemo() {
     return;
   }
 
-  // STEP 3: Gate Concierge Desk
-  if (S.step === 3 && p === 'admin') {
-    desk('Gate Concierge Desk • Expected Arrivals', 'Gate 1 Mobility & Express QR Monitor', `
-      <div class="grid2">
-        <div class="card ${S.wheelchair ? 'amber' : 'green'}">
-          <h4>Wheelchair Dispatch <span class="pill ${S.wheelchair ? 'a' : 'g'}">${S.wheelchair ? '♿ Wheelchair Ready' : 'Not Needed'}</span></h4>
-          <p style="margin:6px 0 0">${S.wheelchair ? `Staff member assigned at Gate 1 for <b>${S.slot}</b> arrival of Raghavan S. (72M).` : 'Gate 2 • Standard express QR walk-in lane.'}</p>
-        </div>
-        <div class="card green">
-          <h4>Caregiver Consent <span class="pill g">Verified ✓</span></h4>
-          <p style="margin:6px 0 0"><b>Divya (Daughter)</b> is authorized to scan QR, view reports, and pay bills on Raghavan's behalf.</p>
-        </div>
-      </div>
-      <table>
-        <tr><th>Token</th><th>Patient</th><th>Expected</th><th>Mobility</th><th>Status</th></tr>
-        <tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M)</b></td><td>${S.slot}</td><td>${S.wheelchair ? '♿ Wheelchair Standby' : 'Walking'}</td><td><span class="pill a">Pass Issued</span></td></tr>
-      </table>
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <button class="btn ghost sm" data-persona="patient">← Switch to Divya's Phone</button>
-        <button class="btn sm" id="admGo4">Arrive at Gate →</button>
-      </div>`);
-    $('#admGo4').onclick = () => { S.step = 4; setPersona(4, 'admin'); };
-    return;
-  }
+  // STEP 3: Gate Concierge Desk (Sandhya's pre-arrival planning desk)
+  if (S.step === 3 && p === 'admin') { step3GateDesk(); return; }
 
   // STEP 4: 3 Personas (Patient at Gate | Gate & Queue Admin | Triage Nurse)
   if (S.step === 4) {
@@ -296,46 +274,7 @@ function renderPersonaDemo() {
       if ($('#kioskScanBtn')) $('#kioskScanBtn').onclick = () => { S.qrScanned = true; render(); };
       return;
     }
-    if (p === 'admin') {
-      const q = [
-        ['#A-11', 'Mr. Sundaram', 'Standard', 'In Cabin 04', 'g'],
-        ['#A-12', 'Mrs. Kavitha', 'Standard', 'Waiting (Triage Done)', 'a'],
-        ['#A-13', 'Mr. Prakash', 'Walk-in', 'Waiting (38m est.)', 's']
-      ];
-      desk('Gate & Queue Admin • Live Lobby Monitor', '10:08 AM • Behind the Scenes', `
-        <div class="grid2">
-          <div class="card ${S.qrScanned ? 'green' : 'amber'}">
-            <h4>Gate QR Check-In ${S.qrScanned ? '<span class="pill g">Checked In ✓</span>' : '<span class="pill a">Arriving</span>'}</h4>
-            ${S.qrScanned
-              ? `<p class="muted" style="margin:4px 0 0">Token <b>#A-14 (Raghavan S., 72M)</b> verified in 1.2s. Skipped 15-min registration line.</p>`
-              : `<p class="muted" style="margin:4px 0 10px">Divya is at Gate 1 with QR pass #A-14.</p>
-                 <button class="btn sm" id="scanQrBtn">Scan patient QR (#A-14)</button>`}
-          </div>
-          <div class="card ${S.wheelchair && S.qrScanned ? 'green' : 'indigo'}">
-            <h4>Wheelchair &amp; Lane Status <span class="pill ${S.qrScanned ? 'g' : 'i'}">${S.qrScanned ? (S.wheelchair ? '♿ Dispatched' : 'Express Lane') : 'Standby'}</span></h4>
-            <p class="muted" style="margin:4px 0 0">${S.wheelchair ? (S.qrScanned ? 'Concierge rolling Raghavan straight to Triage Bay 2.' : 'Wheelchair ready at Gate 1 for 10:15 AM.') : 'Walking independently.'}</p>
-          </div>
-        </div>
-        <table>
-          <tr><th>Token</th><th>Patient</th><th>Lane</th><th>Status</th></tr>
-          ${q.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${r[4]}">${r[3]}</span></td></tr>`).join('')}
-          ${S.qrScanned ? `<tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M)</b></td><td><span class="pill a">Senior Priority</span></td><td><span class="pill t">${S.triageLogged ? 'Triage Done → Cabin 04' : 'Checked In • 2m Wait'}</span></td></tr>` : ''}
-        </table>
-        <div>
-          <b>Predicted Wait Time</b> <span class="muted">(Senior priority lane vs standard &amp; walk-in)</span>
-          <div class="bars">
-            <div><i style="height:${S.qrScanned ? 18 : 8}px;background:var(--teal)"></i><b>Raghavan: 2m</b></div>
-            <div><i style="height:56px;background:#94A3B8"></i>Standard OPD: 15m</div>
-            <div><i style="height:88px;background:#CBD5E1"></i>Walk-In Peak: 38m</div>
-          </div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <button class="btn ghost sm" data-persona="patient">View Divya's Phone</button>
-          <button class="btn sm" data-persona="nurse">Hand off to Triage Nurse →</button>
-        </div>`);
-      if ($('#scanQrBtn')) $('#scanQrBtn').onclick = () => { S.qrScanned = true; render(); };
-      return;
-    }
+    if (p === 'admin') { step4Admin(); return; }
     if (p === 'nurse') {
       const v = S.vitals;
       const fBp = vitalFlag('bp'), fPu = vitalFlag('pulse'), fTm = vitalFlag('temp'), fSp = vitalFlag('spo2'), fWt = vitalFlag('wt');

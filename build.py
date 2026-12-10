@@ -34,6 +34,8 @@ out = "".join([
     rd("step0.js"),
     "\n",
     src[step1_marker:wf_marker],
+    rd("sandhya_stage2.js"),
+    "\n",
     rd("personas.js"),
     "\n",
     tail,

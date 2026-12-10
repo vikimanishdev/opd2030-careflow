@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!-- saved from url=(0057)https://vikimanishdev.github.io/opd2030-careflow/#agent/3 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OPD 2030 • CareFlow Blueprint</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F4F7F9; --card:#FFFFFF; --ink:#14232B; --muted:#5B6B75; --line:#DCE3E8;
@@ -598,14 +598,14 @@ body:not([data-view=present]) #deck{display:none}
 .dk-st.on{color:#14232B;border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
 .dk-st.on b{background:var(--c);color:#fff}
 .dk-st:hover{border-color:var(--c);color:#14232B}
-.dk-body{flex:1;min-height:0;position:relative}
-.sl{position:absolute;inset:0;padding:1vh 8vw 2vh;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;animation:slIn .5s ease both}
+.dk-body{flex:1;min-height:0;position:relative;overflow-y:auto;display:flex;flex-direction:column}
+.sl{position:relative;margin:auto 0;width:100%;padding:1.2vh 6vw 1.6vh;display:flex;flex-direction:column;justify-content:center;gap:1.8vh;animation:slIn .45s ease both}
 .sl.center{align-items:center;text-align:center}
 @keyframes slIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .rv{animation:slIn .6s ease both;animation-delay:var(--d,0s)}
 .kick{font-size:clamp(11px,1.15vw,16px);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--tl);display:flex;gap:10px;align-items:center}
 .kick i{font-style:normal;background:rgba(15,118,110,.1);border-radius:999px;padding:3px 12px;letter-spacing:.08em}
-.hh{margin:0;font-size:clamp(26px,min(4.4vw,7.4vh),66px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:22ch}
+.hh{margin:0;font-size:clamp(24px,min(3.5vw,5.6vh),54px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:22ch}
 .sl.center .hh{max-width:none}
 .hh em{font-style:normal;color:var(--tl)}
 .hh em.r{color:var(--rd)}
@@ -647,7 +647,7 @@ body:not([data-view=present]) #deck{display:none}
 .mt .fr{font-size:clamp(16px,2vw,30px);color:var(--rd);text-decoration:line-through;text-decoration-thickness:2px;opacity:.85;font-weight:700}
 .mt .to{font-size:clamp(34px,5.2vw,78px);font-weight:800;letter-spacing:-.03em;color:var(--tl);line-height:1}
 .mt .to small{font-size:.38em;color:var(--mu);font-weight:600;letter-spacing:0}
-.dnote{font-size:clamp(12.5px,1.3vw,19px);color:var(--mu);display:flex;gap:10px;align-items:center}
+.dnote{font-size:clamp(12.5px,1.2vw,17px);color:var(--mu);display:block;line-height:1.45}
 .dnote b{color:#14232B}
 .cta{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;border:0;cursor:pointer;background:#0F766E;color:#fff;font:800 clamp(14px,1.4vw,20px) Inter;padding:clamp(10px,1.6vh,16px) clamp(18px,2vw,30px);border-radius:999px;box-shadow:0 8px 24px rgba(15,118,110,.3);transition:transform .15s}
 .cta:hover{transform:translateY(-2px) scale(1.02)}
@@ -698,7 +698,8 @@ body:not([data-view=present]) #deck{display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:3vw;width:100%;align-items:start}
 .two h5{margin:0 0 1.2vh;font-size:clamp(13px,1.35vw,20px);color:#14232B}
 .two h5 small{display:block;color:var(--mu);font-weight:500;font-size:.8em}
-.ins{display:flex;gap:12px;align-items:center;background:#E3F4F1;border:1px solid #9AD6CE;border-radius:14px;padding:clamp(8px,1.4vh,16px) 1.2vw;font-size:clamp(13px,1.35vw,20px);color:#0B4F4A;font-weight:600}
+.ins{display:block;line-height:1.45;background:#E3F4F1;border:1px solid #9AD6CE;border-radius:14px;padding:clamp(10px,1.4vh,16px) 1.4vw;font-size:clamp(13px,1.2vw,17px);color:#0B4F4A;font-weight:500}
+.ins b{color:#063D39;font-weight:800}
 .ins.r{background:#FFE9EE;border-color:#F7B4C3;color:#8F1239}
 /* alignment: full-width rows share the same left/right edges as the headline */
 .relay{justify-content:space-between}
@@ -722,37 +723,93 @@ body:not([data-view=present]) #deck{display:none}
 .pbtn.on{background:var(--teal);color:#fff;box-shadow:0 2px 8px rgba(15,118,110,.28)}
 .card.red{border-color:#FCA5A5;background:#FEF2F2}
 
-/* Visit-pass wayfinding: scoped to the map; original phone frame unchanged. */
+/* Story-first split layout with editorial photos */
+.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3vw;align-items:center;width:100%}
+.story-copy{display:flex;flex-direction:column;gap:1.8vh;min-width:0}
+.sphoto{margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #DCE3E8;box-shadow:0 16px 40px rgba(15,26,32,.14)}
+.sphoto img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.sphoto figcaption{padding:10px 14px;font-size:clamp(11.5px,1.05vw,14px);color:var(--mu);font-weight:600;background:#fff;border-top:1px solid #EEF2F5}
+@media(max-width:900px){.story-grid{grid-template-columns:1fr}}
+
+/* Dual-lens Patient View vs Hospital View cards */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;width:100%}
+.story-copy .dual{grid-template-columns:1fr;gap:1.1vh}
+.lens{background:#fff;border:1.5px solid #DCE3E8;border-left:5px solid var(--tl);border-radius:14px;padding:clamp(10px,1.5vh,16px) clamp(12px,1.3vw,18px);box-shadow:0 4px 16px rgba(15,26,32,.05)}
+.lens.prob{border-left-color:#E11D48;background:#FFFBFB}
+.lens.prob-h{border-left-color:#D97706;background:#FFFDF7}
+.lens.sol{border-left-color:#0D9488;background:#F6FDFB}
+.lens.sol-h{border-left-color:#2563EB;background:#F7FAFF}
+.lens-h{font-size:clamp(12px,1.15vw,16px);font-weight:800;color:#14232B;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.lens ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:clamp(12px,1.12vw,16px);line-height:1.38;color:#334155}
+.lens li b{color:#14232B}
+@media(max-width:900px){.dual{grid-template-columns:1fr}}
+
+/* Live Hospital Wayfinding Map (Demo Phone & Kiosk) */
+.hmap-wrap{background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.hmap-wrap svg{width:100%;height:auto;display:block;border-radius:10px;background:#fff}
+.hmap-leg{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11.5px;color:#475569;font-weight:600}
+.hmap-leg span{display:inline-flex;align-items:center;gap:4px}
+
+/* Jahnavi merge: Vitals steppers & Live Wait Range Bar */
+.vt.bad{background:#FEE2E2;border-color:#FCA5A5}.vt.bad b{color:#B91C1C}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+@media(max-width:720px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+.vcell{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:8px 9px;display:flex;flex-direction:column;gap:5px}
+.vcell.warn{border-color:#F59E0B;background:#FFFBEB}
+.vcell.bad{border-color:#DC2626;background:#FEF2F2}
+.vcell-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:var(--muted)}
+.vstep{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.vstep button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#F8FAFC;font:800 15px Inter;color:var(--ink);cursor:pointer;line-height:1}
+.vstep button:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.vstep button:disabled{opacity:.45;cursor:not-allowed}
+.vstep b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.wbox{background:#F8FAFC;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.wbar{height:8px;border-radius:999px;background:#E2E8F0;position:relative;overflow:hidden}
+.wbar i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--teal);transition:all .25s}
+.wbar b{position:absolute;top:0;bottom:0;border-radius:999px;background:rgba(15,118,110,.28);transition:all .25s}
+
+/* Sandhya merge: Visit-pass & global 8-destination wayfinding modal */
 .wayfind{flex:none;border:1px solid var(--line);border-radius:13px;padding:10px;background:#fff}
 .wayfind h4{margin:0 0 3px;color:var(--teal-d);font-size:.95em}
-.wayfind .wf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}
-.wayfind .wf-tabs button{font:600 11px Inter,system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 2px;cursor:pointer}
-.wayfind .wf-tabs button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.wayfind .wf-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.wayfind .wf-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:8px 2px;font:600 11px/1.2 Inter,system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;cursor:pointer}
+.wayfind .wf-tabs button svg{width:25px;height:25px;background:none;border-radius:0;color:var(--teal);flex:none}
+.wayfind .wf-tabs button[aria-pressed=true]{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
 .wayfind svg{display:block;width:100%;height:auto;background:#F0F5F3;border-radius:9px}
-.wayfind .wf-directions{font-size:.82em;margin:7px 0 0;color:var(--ink)}
+.wayfind .wf-directions{font-size:13px;line-height:1.5;margin:7px 0 0;color:var(--ink)}
 .wayfind .wf-disclaimer{font-size:10px;color:var(--muted);margin-top:5px}
 .wayfind .route{stroke:#0F766E;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:8 5;animation:wfMove 1.3s linear infinite}
 @keyframes wfMove{to{stroke-dashoffset:-26}}
 @media(prefers-reduced-motion:reduce){.wayfind .route{animation:none}}
-
-.way-top-actions{display:flex;align-items:center;gap:6px;flex:none}.way-icon{display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff80;border-radius:10px;background:#ffffff18;color:white;cursor:pointer;flex:none}.way-icon svg{width:22px;height:22px}.way-global{position:fixed;right:18px;bottom:18px;z-index:80;border:0;border-radius:999px;background:var(--teal-d);color:white;font:700 13px Inter,system-ui,sans-serif;padding:11px 15px;box-shadow:0 4px 18px #14232b33;cursor:pointer}body[data-view=present] .way-global,body:not(.way-available) .way-global{display:none}body[data-view=demo]:has(.phone) .way-global{display:none}#wayDialog{width:min(440px,calc(100vw - 28px));max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:white;box-shadow:0 14px 60px #14232b55;overflow:auto}#wayDialog::backdrop{background:#14232b88}.way-dialog-head{position:sticky;top:0;z-index:1;background:var(--teal-d);color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}.way-dialog-head small{display:block;font-size:11px;opacity:.85}.way-dialog-head button{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:8px;font-size:18px;width:36px;height:36px;cursor:pointer}#wayContent{padding:12px}.wayfind .wf-tabs button{min-height:34px;font-size:12px}.wayfind .wf-directions{font-size:13px;line-height:1.5}
-
-.wayfind .wf-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.wayfind .wf-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:8px 2px;font-size:11px;border-radius:10px;line-height:1.2}
-.wayfind .wf-tabs button svg{width:25px;height:25px;background:none;border-radius:0;color:var(--teal);flex:none}
-.wayfind .wf-tabs button[aria-pressed=true]{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
-.way-icon{width:auto;min-width:36px;display:flex;align-items:center;gap:4px;padding:0 7px;font:600 11px Inter,system-ui,sans-serif;white-space:nowrap}
+.way-top-actions{display:flex;align-items:center;gap:6px;flex:none}
+.way-icon{width:auto;min-width:36px;height:36px;display:flex;align-items:center;gap:4px;padding:0 7px;border:1px solid #ffffff80;border-radius:10px;background:#ffffff18;color:white;font:600 11px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;flex:none}
 .way-icon svg{width:18px;height:18px;flex:none}
+.way-global{position:fixed;right:18px;bottom:18px;z-index:80;border:0;border-radius:999px;background:var(--teal-d);color:white;font:700 13px Inter,system-ui,sans-serif;padding:11px 15px;box-shadow:0 4px 18px #14232b33;cursor:pointer}
+body[data-view=present] .way-global,body:not(.way-available) .way-global{display:none}
+body[data-view=demo]:has(.phone) .way-global{display:none}
+#wayDialog{width:min(440px,calc(100vw - 28px));max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:white;box-shadow:0 14px 60px #14232b55;overflow:auto}
+#wayDialog::backdrop{background:#14232b88}
+.way-dialog-head{position:sticky;top:0;z-index:1;background:var(--teal-d);color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.way-dialog-head small{display:block;font-size:11px;opacity:.85}
+.way-dialog-head button{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:8px;font-size:18px;width:36px;height:36px;cursor:pointer}
+#wayContent{padding:12px}
+.t-model{--tc:#0D9488}
+
+/* Step 3 demo only */
+.vp-details{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.9em}.vp-details>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.vp-details>div span{color:var(--muted)}.vp-details>div b{text-align:right}.vp-details hr,.vp-gate hr{border:0;border-top:1px solid var(--line);margin:3px 0}.vp-details small{color:var(--muted)}.vp-gate{background:var(--teal-l);color:var(--teal-d);padding:12px;border-radius:12px;font-size:.9em;display:flex;flex-direction:column;gap:5px}.vp-gate small{display:block}.gate-token{border:0;background:none;color:var(--teal);font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline}.gate-calendar{display:grid;gap:6px}.gate-slot{display:grid;grid-template-columns:100px 1fr 35px;align-items:center;gap:10px;font-size:.85em}.gate-slot>div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.gate-slot i{display:grid;place-items:center;background:#E2E8F0;color:#64748B;border-radius:5px;height:25px;font-style:normal}.gate-slot i.booked{background:var(--teal);color:white}
+
+/* Focused agent tabs only */
+.fa{max-width:1060px;margin:auto}.fa-tabs{padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}.fa-flow{display:flex;flex-direction:column;gap:5px;max-width:850px;width:100%;margin:auto}.fa-node{background:#fff;border:1px solid var(--line);border-left:5px solid var(--fc);border-radius:12px;padding:13px 16px;display:flex;flex-direction:column;gap:5px}.fa-node small{color:var(--muted);font-size:12px}.fa-node small:first-child{font-weight:800;color:var(--fc);letter-spacing:.06em;font-size:10px}.fa-node b{font-size:15px}.fa-node div{font-size:13px}.fa-output{border-top:1px solid var(--line);padding-top:6px;color:var(--fc);font-weight:700}.fa .trigger{--fc:#64748b}.fa .model{--fc:#0d9488}.fa .agent{--fc:#4338ca}.fa .rule{--fc:#2563eb}.fa .human{--fc:#b45309}.fa-arrow{text-align:center;color:#64748b;font-size:20px;line-height:22px}.fa-key i{background:var(--fc)}.fa-details summary{cursor:pointer;font-weight:800;color:var(--teal-d);padding:6px 0}.fa-details[open] summary{margin-bottom:14px}.fa-details .kpi{margin:12px 0}.fa-trace{background:#10252a;color:#c4eee5;border-radius:12px;padding:14px;font:12px/1.8 monospace}.fa-bar{display:flex;align-items:center;gap:10px;font-size:12px;margin:7px 0}.fa-bar span{width:55px}.fa-bar>div{flex:1;background:#e5e7eb;height:14px;border-radius:4px;overflow:hidden}.fa-bar i{display:block;height:100%}.fa-bar b{width:55px}.fa-chart{height:135px;display:flex;gap:3px;align-items:stretch;padding-bottom:14px}.fa-chart>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.fa-chart i{width:85%;border-radius:3px 3px 0 0}.fa-chart small{font-size:9px}
 </style>
 </head>
-<body>
+<body data-view="agent" class="way-available">
 <header>
   <h1>
     <span>OPD 2030 • CareFlow</span>
     <span class="persona-pill">Raghavan S. (72M) &amp; Divya</span>
   </h1>
   <span class="spacer"></span>
-  <div class="dock" id="dockH"></div>
+  <div class="dock" id="dockH"><button data-mode="present" class="">▶ Present <kbd>P</kbd></button><button data-mode="demo" class="">● Demo <kbd>D</kbd></button><button data-mode="agent" class="on">◇ Agent <kbd>A</kbd></button></div>
   <span class="spacer"></span>
   <button class="hbtn" id="autoBtn">Auto-play demo</button>
   <button class="hbtn" id="resetBtn">Reset</button>
@@ -766,12 +823,71 @@ body:not([data-view=present]) #deck{display:none}
   </label>
 </header>
 
-<nav class="steps" id="stepsNav" aria-label="12-Step OPD Journey"></nav>
-<div class="prog"><i id="progbar"></i></div>
+<nav class="steps" id="stepsNav" aria-label="12-Step OPD Journey"><button class="done" data-i="0" style="--c:#0D9488" title="Stage 1: Booking"><span class="od"></span>0 Story</button><button class="done" data-i="1" style="--c:#0D9488" title="Stage 1: Booking"><span class="od"></span>1 Book</button><button class="done" data-i="2" style="--c:#0D9488" title="Stage 1: Booking"><span class="od"></span>2 Doctor &amp; Slot</button><button class="on" data-i="3" style="--c:#0D9488" title="Stage 1: Booking"><span class="od"></span>3 Visit Pass</button><button class="" data-i="4" style="--c:#2563EB" title="Stage 2: Check-In"><span class="od"></span>4 Arrive</button><button class="" data-i="5" style="--c:#7C3AED" title="Stage 3: Triage &amp; Safety"><span class="od"></span>5 Consult Brief</button><button class="" data-i="6" style="--c:#D97706" title="Stage 4: Doctor &amp; Lab"><span class="od"></span>6 Paper Pad &amp; Sign-Off</button><button class="" data-i="7" style="--c:#D97706" title="Stage 4: Doctor &amp; Lab"><span class="od"></span>7 Lab Result &amp; Medicines</button><button class="" data-i="8" style="--c:#E11D48" title="Stage 5: Pharmacy &amp; Impact"><span class="od"></span>8 Pharmacy</button><button class="" data-i="9" style="--c:#E11D48" title="Stage 5: Pharmacy &amp; Impact"><span class="od"></span>9 Follow-up</button><button class="" data-i="10" style="--c:#E11D48" title="Stage 5: Pharmacy &amp; Impact"><span class="od"></span>10 Impact</button><button class="" data-i="11" style="--c:#E11D48" title="Stage 5: Pharmacy &amp; Impact"><span class="od"></span>11 Tools</button></nav>
+<div class="prog"><i id="progbar" style="width: 27.2727%;"></i></div>
 
 <main>
   <div id="personaBar"></div>
-  <section class="stage" id="stage"></section>
+  <section class="stage" id="stage">
+    <div class="ag">
+      <div class="ag-head">
+        <div>
+          <span class="stage-chip" style="--c:#0D9488">Stage 1 · Booking</span>
+          <h3>Visit pass: consent and wheelchair</h3><p>Divya gives consent. The gate team is told before they arrive.</p>
+        </div>
+      </div>
+      <div class="gfit " data-w="1124" data-h="510" style="height: 561px;">
+    <div class="gcanvas" style="width: 1124px; height: 510px; transform: scale(1.1); left: 58.8px;">
+      <svg width="1124" height="510"><defs><marker id="ar-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22C55E"></path></marker><marker id="ar-live" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4338CA"></path></marker><marker id="ar-off" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94A3B8"></path></marker><marker id="ar-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#CBD5E1"></path></marker></defs><path d="M188 255 L227 255" fill="none" stroke="#22C55E" stroke-width="3" class="" marker-end="url(#ar-on)"></path><path d="M422 255 L461 255" fill="none" stroke="#22C55E" stroke-width="3" class="" marker-end="url(#ar-on)"></path><path d="M656 255 C679 255 679 75 695 75" fill="none" stroke="#22C55E" stroke-width="3" class="" marker-end="url(#ar-on)"></path><path d="M656 255 C679 255 679 435 695 435" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5" class="" marker-end="url(#ar-dim)"></path><path d="M890 75 C913 75 913 255 929 255" fill="none" stroke="#22C55E" stroke-width="3" class="" marker-end="url(#ar-on)"></path><path d="M890 435 C913 435 913 255 929 255" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5" class="" marker-end="url(#ar-dim)"></path></svg><span class="g-elab on" style="left:679px;top:165px">Yes</span><span class="g-elab dim" style="left:679px;top:345px">No</span>
+    <div class="gn t-rule s-done" style="left:0px;top:180px;width:188px;height:150px">
+      <div class="in">
+        <div class="gn-h"><span class="gn-ic">🔳</span>Smart Rule<span class="gn-s">✓ Done</span></div>
+        <div class="gn-t">QR Visit Pass</div>
+        <div class="gn-d">#A-14 for 10:15 AM</div><div class="gn-x">⌁ python-qrcode · JWT · FastAPI</div>
+      </div>
+    </div>
+    <div class="gn t-human s-done" style="left:234px;top:180px;width:188px;height:150px">
+      <div class="in">
+        <div class="gn-h"><span class="gn-ic">🤝</span>Human Check<span class="gn-s">✓ Done</span></div>
+        <div class="gn-t">Caregiver Consent</div>
+        <div class="gn-d">Divya can check in, pay, see reports</div><div class="gn-x">⌁ OAuth2 · consent ledger (PostgreSQL)</div>
+      </div>
+    </div>
+    <div class="gn t-decision s-done" style="left:468px;top:180px;width:188px;height:150px">
+      <div class="in">
+        <div class="gn-h"><span class="gn-ic">♿</span>Decision<span class="gn-s">✓ Done</span></div>
+        <div class="gn-t">Needs wheelchair?</div>
+        <div class="gn-d">Yes</div><div class="gn-x">⌁ Boolean flag from intake</div>
+      </div>
+    </div>
+    <div class="gn t-rule s-done" style="left:702px;top:0px;width:188px;height:150px">
+      <div class="in">
+        <div class="gn-h"><span class="gn-ic">🚪</span>Smart Rule<span class="gn-s">✓ Done</span></div>
+        <div class="gn-t">Alert Gate Team</div>
+        <div class="gn-d">Wheelchair ready at 10:15 AM</div><div class="gn-x">⌁ WebSocket push · gate dashboard</div>
+      </div>
+    </div>
+    <div class="gn t-rule s-dim" style="left:702px;top:360px;width:188px;height:150px">
+      <div class="in">
+        <div class="gn-h"><span class="gn-ic">⚡</span>Smart Rule<span class="gn-s">Not needed</span></div>
+        <div class="gn-t">Express QR Lane</div>
+        <div class="gn-d">Straight to the scanner</div><div class="gn-x">⌁ FastAPI · Redis</div>
+      </div>
+    </div>
+    <div class="gn t-end s-done" style="left:936px;top:180px;width:188px;height:150px">
+      <div class="in">
+        <div class="gn-h"><span class="gn-ic">🎫</span>Outcome<span class="gn-s">✓ Done</span></div>
+        <div class="gn-t">Pass ready</div>
+        <div class="gn-d">Show the QR at the gate</div><div class="gn-x">⌁ FastAPI · PostgreSQL</div>
+      </div>
+    </div>
+    </div></div>
+      <div class="ag-legend">
+    <span><i style="background:#4338CA"></i>AI Agent</span><span><i style="background:#1D4ED8"></i>Smart Rule</span><span><i style="background:#7C3AED"></i>Decision</span><span><i style="background:#D97706"></i>Human Check</span><span><i style="background:#0F766E"></i>Trigger</span><span><i style="background:#15803D"></i>Outcome</span>
+    <span style="margin-left:auto">Green = done · Dashed = path not taken · Amber = waiting for a person</span>
+  </div>
+  <div class="ag-stack"><b>Stack</b> Python 3.12 · LangGraph · FastAPI · scikit-learn · pandas · Gemini 2.5 (cloud, no patient identifiers) · MedGemma on-prem (vLLM) · PostgreSQL + Redis · WhatsApp Cloud API · FHIR</div>
+    </div></section>
 </main>
 
 <div class="ctrl">
@@ -783,8 +899,25 @@ body:not([data-view=present]) #deck{display:none}
   OPD 2030 • CareFlow — Patient: <b>Raghavan S. (72M, Token #A-14, Tambaram)</b> &amp; Daughter <b>Divya</b>
 </footer>
 
-<div id="deck" aria-live="polite"></div>
-<button id="wayGlobal" data-open-way class="way-global" aria-label="Open hospital directions">🧭 Directions</button>
+<div id="deck" aria-live="polite">
+    <div class="dk-top">
+      <div class="dk-brand">OPD 2030 · <b>CareFlow</b></div>
+      <div class="dk-stages"><button class="dk-st on" style="--c:#0F766E" data-stage="-1"><b>★</b><span>Intro</span></button><button class="dk-st " style="--c:#0D9488" data-stage="0"><b>1</b><span>Booking</span></button><button class="dk-st " style="--c:#2563EB" data-stage="1"><b>2</b><span>Check-In</span></button><button class="dk-st " style="--c:#7C3AED" data-stage="2"><b>3</b><span>Triage &amp; Safety</span></button><button class="dk-st " style="--c:#D97706" data-stage="3"><b>4</b><span>Doctor &amp; Lab</span></button><button class="dk-st " style="--c:#E11D48" data-stage="4"><b>5</b><span>Pharmacy &amp; Impact</span></button></div>
+      <div class="dock"><button data-mode="present" class="on">▶ Present <kbd>P</kbd></button><button data-mode="demo" class="">● Demo <kbd>D</kbd></button><button data-mode="agent" class="">◇ Agent <kbd>A</kbd></button></div>
+    </div>
+    <div class="dk-body"><div class="sl center">
+      <div class="kick rv">OPD 2030 · CareFlow</div>
+      <h1 class="mega rv" style="--d:0.1s">4 minutes of care.<br><em>90 minutes of waiting.</em></h1>
+      <p class="sub rv" style="--d:0.25s">CareFlow uses AI agents to give patients their time back—without changing how doctors work.</p>
+      <div class="team rv" style="--d:0.4s"><span style="--c:#0D9488">1 · Booking</span><span style="--c:#2563EB">2 · Check-In</span><span style="--c:#7C3AED">3 · Triage &amp; Safety</span><span style="--c:#D97706">4 · Doctor &amp; Lab</span><span style="--c:#E11D48">5 · Pharmacy &amp; Impact</span></div>
+    </div><div class="dk-notes "><small>Speaking Cue · Introduction</small>Hello everyone. In the next 15 minutes, we will share a real healthcare problem we studied, how CareFlow fixes it with AI agents, and walk one patient—Raghavan, 72—through all five stages live.</div></div>
+    <div class="dk-bot">
+      <span>Introduction</span>
+      <div class="dk-dots"><i class="on"></i><i class=""></i><i class=""></i></div>
+      <span></span>
+    </div></div>
+
+<button id="wayGlobal" data-open-way="" class="way-global" aria-label="Open hospital directions">🧭 Directions</button>
 <dialog id="wayDialog" aria-labelledby="wayTitle"><div class="way-dialog-head"><div><b id="wayTitle">Hospital directions</b><small>CareFlow · Smart wayfinding</small></div><button id="wayClose" aria-label="Close directions">✕</button></div><div id="wayContent"></div></dialog>
 
 <script>
@@ -804,9 +937,16 @@ function createInitialState() {
     wheelchair: true,
     // Step 2: Doctor & Slot
     slot: '10:15 AM',
-    // Step 4: Arrive
+    gateTimeline: 'booking', gateSelected: 'A-14',
+    rosterFull: false,
+    fullChoice: null,
+    // Step 4: Arrive & Triage
     qrScanned: false,
+    cap: {rate:18, staff:4, chairs:8, hold:30, pattern:"cluster", standby:1}, doctorDelay:0, doctorChoice:null, dispatch:null, rejected:[], pickup:false, handover:false,
     triageLogged: false,
+    waitEvt: 0,
+    vitalsConfirmed: true,
+    vitals: { sys: 148, dia: 92, pulse: 78, temp: 99.6, spo2: 98, wt: 68 },
     // Step 6: Pad Snap & Sign-Off
     optionalLab: true,
     scanning: false,
@@ -947,8 +1087,8 @@ function step0Story() {
       <h2>Meet Raghavan, 72, and his daughter Divya.</h2>
       <p class="muted" style="margin:0;max-width:60ch">Fever for two days, a little dizzy, and a daily BP pill. Divya speaks Tamil &amp; Hindi and carries a thick folder of old papers.</p>
       <div class="who">
-        <span>1 · Dhanashree — Booking</span><span>2 · Sandhya — Check-in</span><span>3 · Jahnavi — Triage</span>
-        <span>4 · Vignesh — Doctor &amp; Lab</span><span>5 · Ashish — Pharmacy &amp; Impact</span>
+        <span>1 · Booking</span><span>2 · Check-In &amp; Queue</span><span>3 · Triage &amp; Safety</span>
+        <span>4 · Doctor &amp; Lab</span><span>5 · Pharmacy &amp; Impact</span>
       </div>
       <button class="btn" id="startDemo">Start the visit →</button>
     </div>`);
@@ -1023,24 +1163,44 @@ function step2Slot() {
     { t: '10:35 AM', wait: '5m', ns: '8%' },
     { t: '11:00 AM', wait: '9m', ns: '12%' }
   ];
-  phone('Doctor & Priority Slot', 'K-Means Cluster 3 Routing', `
-    <div class="card">
-      <h4>General Medicine OPD <span class="pill g">96% match</span></h4>
-      <div><b>Dr. Arvind Menon</b> <span class="muted">(Internal Medicine)</span></div>
-      <div style="margin-top:6px"><span class="pill a">Senior, needs extra care</span></div>
-      <div class="muted" style="margin-top:6px">Matched from: ${S.symptoms.join(', ')}</div>
+  const fullHtml = `
+    <div class="danger" style="font-size:.88em">
+      <b>Dr. Arvind Menon: 10/10 slots booked today</b><br>
+      We never auto-switch doctors. Choose how you want to proceed:
     </div>
-    <div class="note">Checked for emergency signs: none found. Raghavan gets a longer <b>15-minute senior slot</b> so he is not rushed.</div>
+    <div class="chips" style="flex-direction:column">
+      <button class="chip ${S.fullChoice === 'alt' ? 'sel' : ''}" data-fc="alt" style="text-align:left"><b>Option A · Same-day alternative:</b> Dr. Kavitha Rao (Internal Medicine) • 11:30 AM</button>
+      <button class="chip ${S.fullChoice === 'wait' ? 'sel' : ''}" data-fc="wait" style="text-align:left"><b>Option B · Keep Dr. Arvind:</b> Tomorrow 10:15 AM + instant cancellation waitlist</button>
+      <button class="chip ${S.fullChoice === 'call' ? 'sel' : ''}" data-fc="call" style="text-align:left"><b>Option C · Call coordinator:</b> Human booking desk / nurse review</button>
+    </div>
+    ${S.fullChoice ? `<div class="ok" style="font-size:.86em">${S.fullChoice === 'alt' ? '✓ Verified profile shown — patient chose Dr. Kavitha Rao (11:30 AM).' : S.fullChoice === 'wait' ? '✓ Added to Dr. Arvind cancellation waitlist; auto-releases if a slot opens.' : '✓ Human booking coordinator notified with intake summary.'}</div>` : ''}`;
+
+  const normalHtml = `
+    <div class="note">Checked for emergency signs: none found (no autonomous diagnosis). Raghavan gets a longer <b>15-minute senior slot</b> so he is not rushed.</div>
     <div><b>Select Priority Slot</b></div>
     <div class="chips">${slots.map(x => `
       <button class="chip ${S.slot === x.t ? 'sel' : ''}" data-slot="${x.t}">
         ${x.t} · ${x.wait} wait · ${x.ns} NS
       </button>`).join('')}
     </div>
-    <div class="ok">A Tamil &amp; Hindi WhatsApp reminder goes out 24 hours before the visit, with easy rescheduling.</div>
-    <button class="btn" id="confSlot">Confirm Slot (${S.slot}) →</button>
+    <div class="ok">24h Tamil &amp; Hindi WhatsApp reminder enabled — cancelled slots auto-release to waitlist.</div>`;
+
+  phone('Doctor & Priority Slot', 'Smart Routing & Transparent Availability', `
+    <div class="card">
+      <h4>General Medicine OPD <span class="pill ${S.rosterFull ? 'r' : 'g'}">${S.rosterFull ? '10/10 Full' : '96% match'}</span></h4>
+      <div><b>Dr. Arvind Menon</b> <span class="muted">(Internal Medicine)</span></div>
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <span class="pill a">Senior, needs extra care</span>
+        <button class="chip ${S.rosterFull ? 'sel' : ''}" id="toggleFullBtn" style="padding:3px 9px;font-size:.76em">${S.rosterFull ? '↺ Back to Open Slots' : 'Test: 10/10 Roster Full'}</button>
+      </div>
+      <div class="muted" style="margin-top:6px">Matched from: ${S.symptoms.join(', ')}</div>
+    </div>
+    ${S.rosterFull ? fullHtml : normalHtml}
+    <button class="btn" id="confSlot">${S.rosterFull ? 'Continue with Choice →' : `Confirm Slot (${S.slot}) →`}</button>
   `);
+  $('#toggleFullBtn').onclick = () => { S.rosterFull = !S.rosterFull; S.fullChoice = null; notifyWorkflowChanged(); render(); };
   document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { S.slot = b.dataset.slot; notifyWorkflowChanged(); render(); });
+  document.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { S.fullChoice = b.dataset.fc; notifyWorkflowChanged(); render(); });
   $('#confSlot').onclick = () => { S.step = 3; notifyWorkflowChanged(); render(); };
 }
 
@@ -1061,111 +1221,83 @@ function bindWayfinding(initialRoute='gate'){
  const path=d=>`<path class="route" d="${d}" marker-end="url(#wayArrow)"/>`;
  const txt=(x,y,t)=>`<text x="${x}" y="${y}" font-size="10" fill="#52646E">${t}</text>`;
  function draw(k){
- lastWayRoute=k;let g='',d='';
- if(k==='gate'){
- g=rect(12,8,276,43,'Hospital · Block A','#DCECE7')+rect(17,69,124,35,'Gate 1 · Assisted',S.wheelchair?'#C4E9DC':'#fff')+rect(159,69,124,35,'Gate 2 · Self check-in',!S.wheelchair?'#C4E9DC':'#fff')+`<rect x="0" y="126" width="300" height="38" fill="#CBD5DA"/><path d="M0 145 H300" stroke="white" stroke-width="2" stroke-dasharray="12 8"/>`+txt(10,177,'Lakeview Main Road')+path(S.wheelchair?'M25 145 H79 V107':'M25 145 H221 V107')+dot(25,145);
- d=S.wheelchair?'Follow Lakeview Main Road to Gate 1. Use the accessible drop-off; scan the QR or ask staff to scan it. Wait for your wheelchair at the assisted pickup point.':'Follow Lakeview Main Road to Gate 2. Scan your QR at the self check-in kiosk, then follow signs to Block A.';
- }else if(k==='opd'){
- g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,24,77,38,'Lift L1','#E2E8F0')+rect(182,24,106,38,'Cabin 04','#DCECE7')+rect(182,90,106,38,'OPD lounge','#C4E9DC')+rect(12,90,77,38,'Triage Bay 2')+path('M50 62 V77 H235 V88')+dot(50,62)+txt(12,155,'First Floor → Lift L1 → Second Floor')+txt(12,171,'General Medicine · follow teal route');
- d='From First Floor, take Lift L1 to Second Floor. Follow the teal corridor to General Medicine OPD lounge, Cabin 04. Check with staff for Triage Bay 2 before consultation.'+(S.wheelchair?' Your concierge will escort you.':'');
- }else if(k==='wc'){
- g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,35,113,45,'OPD lounge','#DCECE7')+rect(188,35,100,45,'Accessible WC','#C4E9DC')+rect(12,119,82,37,'Lift L1')+path('M68 82 V100 H238 V82')+dot(68,82)+txt(109,117,'Main corridor');
- d='From the OPD lounge, exit into the main corridor, turn right and follow the accessible washroom sign on the same floor.';
- }else if(['blood','ct','mri','pharmacy'].includes(k)){
- const name={blood:'Blood collection',ct:'CT imaging',mri:'MRI imaging',pharmacy:'Pharmacy'}[k];
- const level=k==='blood'?1:0;
- g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,23,113,38,'OPD lounge','#DCECE7')+rect(188,23,100,38,'Lift L1')+path('M68 63 V76 H238 V63')+dot(68,63)+`<path d="M238 82 V106" stroke="#64748B" stroke-width="2" marker-end="url(#wayArrow)"/>`+txt(10,111,'BLOCK A · '+(level===0?'GROUND FLOOR':'FIRST FLOOR'))+rect(188,119,100,38,'Lift L1')+rect(12,119,113,38,name,'#C4E9DC')+path('M238 159 V170 H68 V159');
- d='From the OPD lounge, return to Lift L1 and descend to '+(level===0?'Ground Floor':'First Floor')+'. Turn left from the lift lobby towards '+name+'. '+(S.wheelchair?'Ask your concierge for an accessible escort. ':'')+(k==='pharmacy'?'Show your prescription or collection token at the pharmacy counter.':'Visit only when ordered or directed by your care team; confirm preparation and safety instructions with diagnostic staff.');
- }else{
- g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,23,113,38,'OPD lounge','#DCECE7')+rect(188,23,100,38,'Lift L1')+path('M68 63 V76 H238 V63')+dot(68,63)+`<path d="M238 82 V106" stroke="#64748B" stroke-width="2" marker-end="url(#wayArrow)"/>`+txt(10,111,'BLOCK A · FIRST FLOOR')+rect(188,119,100,38,'Lift L1')+rect(12,119,113,38,'Canteen','#C4E9DC')+path('M238 159 V170 H68 V159');
- d='From the OPD lounge, return to Lift L1 and descend to First Floor. Turn left from the lift lobby towards the canteen. Follow any fasting instructions before eating or drinking.';
- }
- box.querySelector('#wayMap').innerHTML=`<svg viewBox="0 0 300 184" role="img" aria-label="Illustrative ${k==='wc'?'washroom':k==='food'?'canteen':k} route"><defs><marker id="wayArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="#0F766E"/></marker></defs>${g}</svg>`;
- box.querySelector('#wayDirections').textContent=d;
- box.querySelectorAll('[data-way]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.way===k)));
+  lastWayRoute=k;let g='',d='';
+  if(k==='gate'){
+   g=rect(12,8,276,43,'Hospital · Block A','#DCECE7')+rect(17,69,124,35,'Gate 1 · Assisted',S.wheelchair?'#C4E9DC':'#fff')+rect(159,69,124,35,'Gate 2 · Self check-in',!S.wheelchair?'#C4E9DC':'#fff')+`<rect x="0" y="126" width="300" height="38" fill="#CBD5DA"/><path d="M0 145 H300" stroke="white" stroke-width="2" stroke-dasharray="12 8"/>`+txt(10,177,'Lakeview Main Road')+path(S.wheelchair?'M25 145 H79 V107':'M25 145 H221 V107')+dot(25,145);
+   d=S.wheelchair?'Follow Lakeview Main Road to Gate 1. Use the accessible drop-off; scan the QR or ask staff to scan it. Wait for your wheelchair at the assisted pickup point.':'Follow Lakeview Main Road to Gate 2. Scan your QR at the self check-in kiosk, then follow signs to Block A.';
+  }else if(k==='opd'){
+   g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,24,77,38,'Lift L1','#E2E8F0')+rect(182,24,106,38,'Cabin 04','#DCECE7')+rect(182,90,106,38,'OPD lounge','#C4E9DC')+rect(12,90,77,38,'Triage Bay 2')+path('M50 62 V77 H235 V88')+dot(50,62)+txt(12,155,'First Floor → Lift L1 → Second Floor')+txt(12,171,'General Medicine · follow teal route');
+   d='From First Floor, take Lift L1 to Second Floor. Follow the teal corridor to General Medicine OPD lounge, Cabin 04. Check with staff for Triage Bay 2 before consultation.'+(S.wheelchair?' Your concierge will escort you.':'');
+  }else if(k==='wc'){
+   g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,35,113,45,'OPD lounge','#DCECE7')+rect(188,35,100,45,'Accessible WC','#C4E9DC')+rect(12,119,82,37,'Lift L1')+path('M68 82 V100 H238 V82')+dot(68,82)+txt(109,117,'Main corridor');
+   d='From the OPD lounge, exit into the main corridor, turn right and follow the accessible washroom sign on the same floor.';
+  }else if(['blood','ct','mri','pharmacy'].includes(k)){
+   const name={blood:'Blood collection',ct:'CT imaging',mri:'MRI imaging',pharmacy:'Pharmacy'}[k];
+   const level=k==='blood'?1:0;
+   g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,23,113,38,'OPD lounge','#DCECE7')+rect(188,23,100,38,'Lift L1')+path('M68 63 V76 H238 V63')+dot(68,63)+`<path d="M238 82 V106" stroke="#64748B" stroke-width="2" marker-end="url(#wayArrow)"/>`+txt(10,111,'BLOCK A · '+(level===0?'GROUND FLOOR':'FIRST FLOOR'))+rect(188,119,100,38,'Lift L1')+rect(12,119,113,38,name,'#C4E9DC')+path('M238 159 V170 H68 V159');
+   d='From the OPD lounge, return to Lift L1 and descend to '+(level===0?'Ground Floor':'First Floor')+'. Turn left from the lift lobby towards '+name+'. '+(S.wheelchair?'Ask your concierge for an accessible escort. ':'')+(k==='pharmacy'?'Show your prescription or collection token at the pharmacy counter.':'Visit only when ordered or directed by your care team; confirm preparation and safety instructions with diagnostic staff.');
+  }else{
+   g=txt(10,14,'BLOCK A · SECOND FLOOR')+rect(12,23,113,38,'OPD lounge','#DCECE7')+rect(188,23,100,38,'Lift L1')+path('M68 63 V76 H238 V63')+dot(68,63)+`<path d="M238 82 V106" stroke="#64748B" stroke-width="2" marker-end="url(#wayArrow)"/>`+txt(10,111,'BLOCK A · FIRST FLOOR')+rect(188,119,100,38,'Lift L1')+rect(12,119,113,38,'Canteen','#C4E9DC')+path('M238 159 V170 H68 V159');
+   d='From the OPD lounge, return to Lift L1 and descend to First Floor. Turn left from the lift lobby towards the canteen. Follow any fasting instructions before eating or drinking.';
+  }
+  box.querySelector('#wayMap').innerHTML=`<svg viewBox="0 0 300 184" role="img" aria-label="Illustrative ${k==='wc'?'washroom':k==='food'?'canteen':k} route"><defs><marker id="wayArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="#0F766E"/></marker></defs>${g}</svg>`;
+  box.querySelector('#wayDirections').textContent=d;
+  box.querySelectorAll('[data-way]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.way===k)));
  }
  box.querySelectorAll('[data-way]').forEach(b=>b.onclick=()=>draw(b.dataset.way));draw(initialRoute);
 }
 
 function step3Pass() {
-  phone('Digital Visit Pass', 'Caregiver Consent & Gate Assist', `
-    <div class="card" style="text-align:center">
-      <div class="muted">Today ${S.slot} • General Medicine • Cabin 04</div>
-      <div style="display:flex;justify-content:center;padding:8px 0">${qrSvg(88412)}</div>
-      <div style="font-size:1.05em"><b>Raghavan S., 72M</b> · Token <b>#A-14</b></div>
-      <div class="muted">UHID: #UH-88412 • Pincode 600045 (Tambaram)</div>
+  phone('Digital Visit Pass', 'Booking confirmed', `
+    <div class="card" style="text-align:center;padding:10px">
+      <div class="muted">Today · General Medicine</div>
+      <div style="display:flex;justify-content:center;padding:6px 0">${qrSvg(88412).replace('width="161" height="161"','width="112" height="112"')}</div>
+      <b>Raghavan S., 72 · Token #A-14</b>
+      <div class="muted">UHID: #UH-88412 · Demo pass</div>
     </div>
-    <button class="btn ghost" data-open-way>🧭 Directions · ${visitGate()}</button>
-    <div class="ok"><b>Caregiver Consent Active:</b> Daughter <b>Divya</b> is authorized (Tamil + English) to check in, view reports &amp; pay.</div>
-    <div class="${S.wheelchair ? 'info' : 'card'}">
-      <b>Gate Mobility Assist:</b> ${S.wheelchair ? '♿ Wheelchair & Concierge pre-alerted for ' + S.slot + ' arrival.' : 'Gate 2 • Standard Express QR Gate Entry.'}
-    </div>
+    <div class="vp-details"><div><span>Doctor</span><b>Dr. Arvind Menon</b></div><div><span>Consultation</span><b>${S.slot}</b></div><div><span>Please arrive by</span><b>${arrivalSlot()}</b></div><hr><small>Block A · Second Floor · Cabin 04</small></div>
+    <div class="vp-gate"><b>${S.wheelchair?'♿ Gate 1 — Assisted Care':'▣ Gate 2 — Self Check-in'}</b><small>Lakeview Main Road</small><hr><div>${S.wheelchair?'Wheelchair and concierge assistance reserved. Our team will receive you at the assisted entrance.':'Scan your visit pass at the express check-in kiosk.'}</div></div>
+    <div class="ok" style="font-size:.82em">Caregiver consent active: Divya is authorized to check in, view reports and pay.</div>
     <button class="btn" id="toStep4">Arrive at Hospital Gate →</button>
   `);
   $('#toStep4').onclick = () => { S.step = 4; render(); };
 }
 
+function step3GateDesk(){
+  const base=slotMinutes(S.slot)-25, shift=base-590;
+  const rows=[['A-12','Patient A',580,'Orthopaedics','Ortho','C01','W01'],['A-13','Patient B',585,'Cardiology','Cardiology','C02','W02'],['A-14','Raghavan S.',590,'General Medicine','Gen. Med.','C03','W03'],['A-15','Patient D',595,'Neurology','Neurology','C01','W04'],['A-16','Patient E',600,'Orthopaedics','Ortho','C02','W05']].map(([id,name,t,dept,short,c,w])=>({id,name,t:t+shift,dept,short,c,w}));
+  const assisted=rows.filter(r=>S.wheelchair||r.id!=='A-14');
+  const p=rows.find(r=>r.id===S.gateSelected)||rows[2];
+  const statuses={booking:['Reserved','Reserved','Reserved','Reserved','Reserved'],assigned:['Receiving','Preparing','Assigned','Reserved','Reserved'],ready:['Escorting','Receiving','Ready','Assigned','Reserved']};
+  const status=r=>r.id==='A-14'&&!S.wheelchair?'Self check-in':statuses[S.gateTimeline][rows.indexOf(r)];
+  const st=status(p), has=st!=='Reserved'&&st!=='Self check-in', arrived=['Receiving','Escorting'].includes(st);
+  const start=540+shift, counts=[2,3,3,3,3,2,2,2]; if(!S.wheelchair)counts[3]--;
+  const shortTime=n=>fmtTime(n).replace(/ (AM|PM)$/,'');
+  const detail=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
+  desk('Gate Concierge Desk','Gate 1 · Assisted Care · Pre-arrival planning',`
+    <div class="muted">Morning schedule · ${fmtTime(start)}–${fmtTime(start+120)} · Illustrative data</div>
+    <div class="kpi four">${[[100,'OPD bookings'],[S.wheelchair?20:19,'Assisted bookings'],[4,'Concierges'],[8,'Wheelchairs']].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join('')}</div>
+    <div><b>Preview operational timeline</b><div class="chips" style="margin-top:8px">${[['booking','At booking'],['assigned',fmtTime(base-10)],['ready',fmtTime(base-5)]].map(([k,l])=>`<button class="chip ${S.gateTimeline===k?'sel':''}" data-gate-time="${k}">${l}</button>`).join('')}</div></div>
+    <h3 style="margin:0">Upcoming assisted arrivals</h3>
+    <div style="overflow-x:auto"><table><thead><tr><th>Token / Patient</th><th>Arrival</th><th>OPD</th><th>Status</th></tr></thead><tbody>${assisted.map(r=>`<tr style="${p.id===r.id?'background:var(--teal-l)':''}"><td><button class="gate-token" data-gate-patient="${r.id}">${r.id}</button><div class="muted">${r.name}</div></td><td>${shortTime(r.t)}</td><td>${r.short}</td><td><span class="pill ${['Ready','Reserved'].includes(status(r))?'g':'a'}">${status(r)}</span></td></tr>`).join('')}</tbody></table></div>
+    ${!S.wheelchair?'<div class="info">A-14 uses Gate 2 self check-in. <button class="btn ghost sm" data-gate-patient="A-14">View visit details</button></div>':''}
+    <div class="muted">Select a patient token to view their details.</div>
+    <h3 style="margin:0">Assisted arrival slot calendar</h3><div class="muted">Illustrative policy: up to three planned arrivals per 15-minute window, subject to resource overlap checks.</div>
+    <div class="gate-calendar">${counts.map((n,i)=>`<div class="gate-slot"><span>${shortTime(start+i*15)}–${shortTime(start+(i+1)*15)}</span><div>${[0,1,2].map(j=>`<i class="${j<n?'booked':''}">${j<n?'♿':'+'}</i>`).join('')}</div><b>${n}/3</b></div>`).join('')}</div>
+    <div class="muted" style="text-align:center">🟩 Reserved &nbsp; · &nbsp; + Unbooked</div>
+    <h3 style="margin:0">Selected patient — ${p.id}</h3><div class="vp-details"><b>${p.name}${p.id==='A-14'?', 72 years':''}</b>${detail('Expected arrival',fmtTime(p.id==='A-14'&&!S.wheelchair?slotMinutes(S.slot)-15:p.t))}${detail('Doctor appointment',fmtTime(p.t+25))}${detail('Entrance',st==='Self check-in'?'Gate 2':'Gate 1')}${detail('Wheelchair requirement',st==='Self check-in'?'No':'Yes')}${detail('Destination',p.id==='A-14'?'Block A · Second Floor':p.dept+' OPD')}${detail('Caregiver authorization',p.id==='A-14'?'Active':'Not specified')}<hr>${detail('Resource reservation',st==='Self check-in'?'Not required':'Confirmed')}${detail('Assigned concierge',has?p.c:st==='Self check-in'?'Not required':'Pending')}${detail('Assigned wheelchair',has?p.w:st==='Self check-in'?'Not required':'Pending')}${detail('Readiness status',st)}${detail('Patient arrival',arrived?'Checked in':'Expected')}${detail('Concierge dispatch',st==='Self check-in'?'Not required':arrived?'Activated':'Pending QR scan')}</div>
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-persona="patient">← Switch to Divya’s Phone</button><button class="btn sm" id="admGo4">Arrive at Gate →</button></div>`);
+  document.querySelectorAll('[data-gate-time]').forEach(b=>b.onclick=()=>{S.gateTimeline=b.dataset.gateTime;render();});
+  document.querySelectorAll('[data-gate-patient]').forEach(b=>b.onclick=()=>{S.gateSelected=b.dataset.gatePatient;render();});
+  $('#admGo4').onclick=()=>{S.step=4;setPersona(4,'admin');};
+}
+function slotMinutes(t){const m=/^(\d+):(\d+) (AM|PM)$/.exec(t);return m?(+m[1]%12+(m[3]==='PM'?12:0))*60+ +m[2]:615;}
+
 /* ============================================================================
    STEP 4: ARRIVE & TRIAGE
    ============================================================================ */
-function step4Arrive() {
-  const q = [
-    ['#A-11', 'Mr. Sundaram', 'In Cabin 04', 'g'],
-    ['#A-12', 'Mrs. Kavitha', 'Waiting (Triage Done)', 'a'],
-    ['#A-13', 'Mr. Prakash', 'Waiting (Triage Done)', 'a']
-  ];
-  desk('Hospital Gate & Senior Triage', '10:08 AM • Live Priority Queue', `
-    <div class="grid2">
-      <div class="card ${S.qrScanned ? 'green' : ''}">
-        <h4>1. Gate QR Check-In ${S.qrScanned ? '<span class="pill g">Checked In ✓</span>' : '<span class="pill a">At Gate</span>'}</h4>
-        ${S.qrScanned
-          ? `<p class="muted" style="margin:4px 0 0">Token <b>#A-14 (Raghavan S., 72M)</b> verified in 1.2s. ${S.wheelchair ? '♿ Wheelchair concierge dispatched.' : ''} Skipped registration queue.</p>`
-          : `<p class="muted" style="margin:4px 0 10px">Scan Divya's QR pass to bypass the 15-min registration line and alert gate concierge.</p>
-             <button class="btn sm" id="scanQrBtn">Scan patient QR (#A-14)</button>`}
-      </div>
-      <div class="card ${S.triageLogged ? 'green' : 'amber'}">
-        <h4>2. Triage Vitals &amp; Safety ${S.triageLogged ? '<span class="pill g">Synced to Cabin ✓</span>' : '<span class="pill a">Pending</span>'}</h4>
-        ${S.triageLogged
-          ? `<div class="grid5" style="margin-top:6px">
-               <div class="vt warn"><small>BP</small><b>148/92</b></div>
-               <div class="vt"><small>Pulse</small><b>78</b></div>
-               <div class="vt"><small>Temp</small><b>99.6°F</b></div>
-               <div class="vt"><small>SpO2</small><b>98%</b></div>
-               <div class="vt"><small>Wt</small><b>68 kg</b></div>
-             </div>
-             <div class="muted" style="margin-top:6px">Confirmed: <b>Amlodipine 5mg</b> daily • Language: <b>Tamil / Hindi</b></div>`
-          : `<p class="muted" style="margin:4px 0 10px">Pre-visit symptoms already loaded. Log vitals, confirm daily BP pill &amp; language (Tamil / Hindi).</p>
-             <button class="btn sm" id="logTriageBtn" ${S.qrScanned ? '' : 'disabled'}>Log Vitals &amp; Sync to Cabin</button>`}
-      </div>
-    </div>
+function step4Arrive(){ if(!S.persona)S.persona={}; S.persona[4]='patient'; renderPersonaDemo(); }
 
-    <table>
-      <tr><th>Token</th><th>Patient</th><th>Status</th></tr>
-      ${q.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="pill ${r[3]}">${r[2]}</span></td></tr>`).join('')}
-      ${S.qrScanned ? `<tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M, senior)</b></td><td><span class="pill t">${S.triageLogged ? 'Triage Synced → Cabin 04' : 'Checked In • Priority'}</span></td></tr>` : ''}
-    </table>
-
-    <div>
-      <b>Predicted Wait Time</b> <span class="muted">(Priority senior lane vs. standard walk-in)</span>
-      <div class="bars">
-        <div><i style="height:${S.qrScanned ? 18 : 8}px;background:var(--teal)"></i><b>Raghavan: 2m</b></div>
-        <div><i style="height:56px;background:#94A3B8"></i>Standard OPD: 15m</div>
-        <div><i style="height:88px;background:#CBD5E1"></i>Walk-In Peak: 38m</div>
-      </div>
-    </div>
-
-    <div style="display:flex;justify-content:flex-end">
-      <button class="btn" id="toStep5" ${S.triageLogged ? '' : 'disabled'}>${S.triageLogged ? 'Enter Doctor Cabin →' : 'Scan QR & Log Vitals'}</button>
-    </div>
-  `);
-  if ($('#scanQrBtn')) $('#scanQrBtn').onclick = () => { S.qrScanned = true; notifyWorkflowChanged(); render(); };
-  if ($('#logTriageBtn')) $('#logTriageBtn').onclick = () => { S.triageLogged = true; notifyWorkflowChanged(); render(); };
-  if ($('#toStep5')) $('#toStep5').onclick = () => { S.step = 5; render(); };
-}
-
-/* ============================================================================
-   STEP 5: CONSULT BRIEF (DR. ARVIND • 15-SEC GLANCE BRIEF)
-   ============================================================================ */
 function step5ConsultBrief() {
   desk('Dr. Arvind Menon • 15-Second Pre-Consult Brief', '10:15 AM • Cabin 04 Desk Monitor', `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)">
@@ -1188,11 +1320,11 @@ function step5ConsultBrief() {
       <div class="card">
         <h4>Triage Vitals <span class="pill t">Nursing Station</span></h4>
         <div class="grid5" style="margin-top:6px">
-          <div class="vt warn"><small>BP</small><b>148/92</b></div>
-          <div class="vt"><small>Pulse</small><b>78</b></div>
-          <div class="vt"><small>Temp</small><b>99.6°F</b></div>
-          <div class="vt"><small>SpO2</small><b>98%</b></div>
-          <div class="vt"><small>Wt</small><b>68 kg</b></div>
+          <div class="vt ${S.vitals.sys >= 180 || S.vitals.dia >= 120 ? 'bad' : S.vitals.sys >= 140 || S.vitals.dia >= 90 ? 'warn' : ''}"><small>BP</small><b>${S.vitals.sys}/${S.vitals.dia}</b></div>
+          <div class="vt ${S.vitals.pulse > 120 || S.vitals.pulse < 50 ? 'bad' : S.vitals.pulse > 100 || S.vitals.pulse < 60 ? 'warn' : ''}"><small>Pulse</small><b>${S.vitals.pulse}</b></div>
+          <div class="vt ${S.vitals.temp >= 101.5 ? 'bad' : S.vitals.temp >= 99.5 ? 'warn' : ''}"><small>Temp</small><b>${S.vitals.temp}°F</b></div>
+          <div class="vt ${S.vitals.spo2 < 92 ? 'bad' : S.vitals.spo2 < 95 ? 'warn' : ''}"><small>SpO2</small><b>${S.vitals.spo2}%</b></div>
+          <div class="vt"><small>Wt</small><b>${S.vitals.wt} kg</b></div>
         </div>
       </div>
     </div>
@@ -1569,14 +1701,119 @@ function step11Tech() {
   `);
 }
 
+
+const WAIT_EVTS = [
+  { t: '10:08', name: 'Checked in', p50: 6, p80: 9, badge: 'Just now', cls: 't',
+    title: 'Raghavan is checked in (#A-14)', body: 'Typical wait about 6 min (upper estimate 9 min). Senior Priority lane active.',
+    why: 'QR pass scanned at Gate 1 • Wheelchair dispatched.' },
+  { t: '10:11', name: 'Doctor running slower', p50: 11, p80: 15, badge: '▲ 5 min longer', cls: 'a',
+    title: 'Wait updated: about 11 min', body: 'The current visit is taking a bit longer. Upper estimate 15 min.',
+    why: 'Live pace model noticed consultation in Cabin 04 running long.' },
+  { t: '10:13', name: 'Urgent patient moved up', p50: 15, p80: 20, badge: '▲ 4 min longer', cls: 'a',
+    title: 'Wait updated: about 15 min', body: 'Staff moved an urgent patient ahead. Thank you for your patience. Upper estimate 20 min.',
+    why: 'Human override: front desk prioritized an urgent emergency case.' },
+  { t: '10:19', name: 'Two quick visits finished', p50: 3, p80: 5, badge: '▼ 12 min shorter', cls: 'g',
+    title: 'Good news: about 3 min now', body: 'Queue moved faster — only 1 patient ahead. At most 5 min.',
+    why: 'Two quick follow-ups finished ahead of schedule.' },
+  { t: '10:22', name: 'Your turn!', p50: 0, p80: 0, badge: 'Go in now', cls: 'b',
+    title: "It's Raghavan's turn — Cabin 04", body: 'Please head to Dr. Arvind Menon. Staff will assist with the wheelchair.',
+    why: 'Previous patient finished — Cabin 04 ready.' }
+];
+
+function vitalFlag(k) {
+  const v = S.vitals;
+  if (k === 'bp') {
+    if (v.sys >= 180 || v.dia >= 120) return ['bad', 'r', 'Very high – tell doctor now'];
+    if (v.sys >= 140 || v.dia >= 90) return ['warn', 'a', 'High'];
+    if (v.sys < 90 || v.dia < 60) return ['warn', 'a', 'Low'];
+    return ['', 'g', 'Normal'];
+  }
+  if (k === 'pulse') {
+    if (v.pulse > 120 || v.pulse < 50) return ['bad', 'r', 'Out of range'];
+    if (v.pulse > 100 || v.pulse < 60) return ['warn', 'a', 'Check again'];
+    return ['', 'g', 'Normal'];
+  }
+  if (k === 'temp') {
+    if (v.temp >= 101.5) return ['bad', 'r', 'High fever – alert'];
+    if (v.temp >= 99.5) return ['warn', 'a', 'Mild fever'];
+    return ['', 'g', 'Normal'];
+  }
+  if (k === 'spo2') {
+    if (v.spo2 < 92) return ['bad', 'r', 'Low – tell doctor now'];
+    if (v.spo2 < 95) return ['warn', 'a', 'Slightly low'];
+    return ['', 'g', 'Normal'];
+  }
+  return ['', 't', 'Recorded'];
+}
+
 /* ============================================================================
    MULTI-PERSONA DEMO VIEWS (same live state S, switchable per stage)
    ============================================================================ */
+
+function hospitalMapSVG(compact) {
+  const checked = S.qrScanned, triaged = S.triageLogged;
+  const route = triaged
+    ? 'M 142 198 L 180 198 L 180 120 L 315 120 L 455 120'
+    : 'M 142 198 L 180 198 L 180 120 L 315 120';
+  return `<div class="hmap-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#0F766E">
+      <span>🗺️ Live Ground-Floor Map • Ground Wing A</span>
+      <span class="pill ${triaged ? 'g' : checked ? 't' : 'a'}">${triaged ? 'Next: Cabin 04 (40m →)' : checked ? 'Next: Triage Bay 2 (25m →)' : 'Start: Gate 1 QR Kiosk'}</span>
+    </div>
+    <svg viewBox="0 0 540 260" role="img" aria-label="Hospital Ground Floor Live Map">
+      <rect x="6" y="6" width="528" height="248" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+      <!-- Corridors -->
+      <rect x="20" y="96" width="500" height="46" rx="8" fill="#EEF2F6"/>
+      <rect x="158" y="96" width="44" height="148" rx="8" fill="#EEF2F6"/>
+      <!-- Rooms Top Row -->
+      <rect x="20" y="18" width="122" height="66" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="81" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#92400E">☕ Canteen</text>
+      <text x="81" y="65" text-anchor="middle" font-size="10.5" fill="#78350F">Water &amp; Meals</text>
+
+      <rect x="154" y="18" width="112" height="66" rx="10" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+      <text x="210" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#1E40AF">🚻 Restrooms</text>
+      <text x="210" y="65" text-anchor="middle" font-size="10.5" fill="#1D4ED8">Accessible (♿)</text>
+
+      <rect x="278" y="18" width="118" height="66" rx="10" fill="${checked && !triaged ? '#DCFCE7' : '#EEF2FF'}" stroke="${checked && !triaged ? '#16A34A' : '#6366F1'}" stroke-width="2"/>
+      <text x="337" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#312E81">🩺 Triage Bay 2</text>
+      <text x="337" y="65" text-anchor="middle" font-size="10.5" fill="#4338CA">${triaged ? 'Done ✓' : 'Vitals • 2 min'}</text>
+
+      <rect x="408" y="18" width="112" height="66" rx="10" fill="${triaged ? '#DCFCE7' : '#F1F5F9'}" stroke="${triaged ? '#16A34A' : '#64748B'}" stroke-width="2"/>
+      <text x="464" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">👨‍⚕️ Cabin 04</text>
+      <text x="464" y="65" text-anchor="middle" font-size="10.5" fill="#0F766E">Dr. Arvind Menon</text>
+
+      <!-- Rooms Bottom Row -->
+      <rect x="20" y="156" width="122" height="84" rx="10" fill="#E6F4F1" stroke="#0F766E" stroke-width="2"/>
+      <text x="81" y="186" text-anchor="middle" font-size="13" font-weight="800" fill="#0B4F4A">🚪 Gate 1 &amp; Kiosk</text>
+      <text x="81" y="204" text-anchor="middle" font-size="10.5" fill="#0F766E">♿ Wheelchair Bay</text>
+      <text x="81" y="222" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">● YOU ARE HERE</text>
+
+      <rect x="214" y="156" width="136" height="84" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+      <text x="282" y="188" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">🛋️ Senior Lounge</text>
+      <text x="282" y="206" text-anchor="middle" font-size="10.5" fill="#C2410C">Cushioned Seats</text>
+      <text x="282" y="224" text-anchor="middle" font-size="10.5" fill="#C2410C">🙋 Help Desk Inside</text>
+
+      <rect x="362" y="156" width="158" height="84" rx="10" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.5"/>
+      <text x="441" y="188" text-anchor="middle" font-size="13" font-weight="800" fill="#9D174D">💊 Pharmacy #P-14</text>
+      <text x="441" y="206" text-anchor="middle" font-size="10.5" fill="#BE185D">Senior Priority Counter</text>
+      <text x="441" y="224" text-anchor="middle" font-size="10.5" fill="#BE185D">Pre-packed in 2 min</text>
+
+      <!-- Live Guided Route -->
+      <path d="${route}" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" class="ge-live"/>
+      <circle cx="142" cy="198" r="7" fill="#0F766E" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="${triaged ? 455 : 315}" cy="120" r="7" fill="#16A34A" stroke="#fff" stroke-width="2.5"/>
+    </svg>
+    ${compact ? '' : `<div class="hmap-leg">
+      <span>🚪 Gate 1 &amp; Wheelchair</span><span>🙋 Help Desk &amp; Senior Lounge</span><span>🚻 Accessible Restrooms</span><span>☕ Canteen</span><span>🩺 Triage Bay 2</span><span>👨‍⚕️ Cabin 04</span><span>💊 Counter #P-14</span>
+    </div>`}
+  </div>`;
+}
+
 const STEP_PERSONAS = {
   1: [{ id: 'patient', label: '📱 Divya (Caregiver)' }, { id: 'admin', label: '🖥️ Front Desk Admin' }],
   2: [{ id: 'patient', label: '📱 Divya (Caregiver)' }, { id: 'admin', label: '🖥️ Scheduling Admin' }],
   3: [{ id: 'patient', label: '📱 Divya (Caregiver)' }, { id: 'admin', label: '🖥️ Gate Concierge Desk' }],
-  4: [{ id: 'patient', label: '📱 Divya (At Gate)' }, { id: 'admin', label: '🖥️ Gate & Queue Admin' }, { id: 'nurse', label: '🩺 Triage Nurse' }],
+  4: [{ id: 'patient', label: '📱 Divya (Phone & Map)' }, { id: 'kiosk', label: '🗺️ Lobby Kiosk & Map' }, { id: 'admin', label: '🖥️ Gate & Queue Admin' }],
   5: [{ id: 'doctor', label: '👨‍⚕️ Dr. Arvind (Doctor)' }, { id: 'patient', label: '📱 Divya (In Cabin)' }],
   6: [{ id: 'doctor', label: '👩‍⚕️ Nurse & Dr. Arvind' }, { id: 'pharmacy', label: '💊 Pharmacy & Lab Desk' }],
   7: [{ id: 'lab', label: '🧪 Lab Tech & Doctor' }, { id: 'patient', label: '📱 Divya (At Home)' }],
@@ -1589,7 +1826,7 @@ function activePersona(step) {
   const list = STEP_PERSONAS[step];
   if (!list) return null;
   if (!S.persona) S.persona = {};
-  return S.persona[step] || list[0].id;
+  return list.some(p=>p.id===S.persona[step])?S.persona[step]:list[0].id;
 }
 function setPersona(step, pid) {
   if (!S.persona) S.persona = {};
@@ -1650,13 +1887,13 @@ function renderPersonaDemo() {
       <div class="grid2">
         <div class="card green">
           <h4>Smart Slot Assignment <span class="pill g">15-Min Senior Slot</span></h4>
-          <p style="margin:6px 0 0"><b>Raghavan S. (72M)</b> placed in <b>${S.slot}</b> with Dr. Arvind Menon so he is not rushed.</p>
+          <p style="margin:6px 0 0">${S.rosterFull ? '<b>Dr. Arvind 10/10 Full:</b> Patient shown 3 transparent choices (never auto-switched).' : `<b>Raghavan S. (72M)</b> placed in <b>${S.slot}</b> with Dr. Arvind Menon so he is not rushed.`}</p>
           <p class="muted" style="margin:4px 0 0">Emergency red flags: None • Auto-reminder armed (24h before, Tamil &amp; Hindi).</p>
         </div>
         <div class="card">
-          <h4>Morning Rush Load</h4>
+          <h4>Morning Rush &amp; Auto-Release</h4>
           <p style="margin:6px 0 0"><b>9–10 AM:</b> Full (walk-ins buffered)</p>
-          <p style="margin:4px 0 0"><b>10–11 AM:</b> Balanced — Senior slot reserved at <b>${S.slot}</b></p>
+          <p style="margin:4px 0 0"><b>Auto-Release:</b> Cancelled slots return to waitlist • <b>Booking → Visit Conversion</b> tracked live.</p>
         </div>
       </div>
       <table>
@@ -1674,118 +1911,24 @@ function renderPersonaDemo() {
   }
 
   // STEP 3: Gate Concierge Desk
-  if (S.step === 3 && p === 'admin') {
-    desk('Gate Concierge Desk • Expected Arrivals', 'Gate 1 Mobility & Express QR Monitor', `
-      <div class="grid2">
-        <div class="card ${S.wheelchair ? 'amber' : 'green'}">
-          <h4>Wheelchair Dispatch <span class="pill ${S.wheelchair ? 'a' : 'g'}">${S.wheelchair ? '♿ Wheelchair Ready' : 'Not Needed'}</span></h4>
-          <p style="margin:6px 0 0">${S.wheelchair ? `Staff member assigned at Gate 1 for <b>${S.slot}</b> arrival of Raghavan S. (72M).` : 'Gate 2 • Standard express QR walk-in lane.'}</p>
-        </div>
-        <div class="card green">
-          <h4>Caregiver Consent <span class="pill g">Verified ✓</span></h4>
-          <p style="margin:6px 0 0"><b>Divya (Daughter)</b> is authorized to scan QR, view reports, and pay bills on Raghavan's behalf.</p>
-        </div>
-      </div>
-      <table>
-        <tr><th>Token</th><th>Patient</th><th>Expected</th><th>Mobility</th><th>Status</th></tr>
-        <tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M)</b></td><td>${S.slot}</td><td>${S.wheelchair ? '♿ Wheelchair Standby' : 'Walking'}</td><td><span class="pill a">Pass Issued</span></td></tr>
-      </table>
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <button class="btn ghost sm" data-persona="patient">← Switch to Divya's Phone</button>
-        <button class="btn sm" id="admGo4">Arrive at Gate →</button>
-      </div>`);
-    $('#admGo4').onclick = () => { S.step = 4; setPersona(4, 'admin'); };
-    return;
-  }
+  if (S.step === 3 && p === 'admin') { step3GateDesk(); return; }
 
-  // STEP 4: 3 Personas (Patient at Gate | Gate & Queue Admin | Triage Nurse)
+  // STEP 4: arrival demo, shared operational state
   if (S.step === 4) {
-    if (p === 'patient') {
-      phone('CareFlow • Live Visit Status', 'Raghavan S. • Token #A-14', `
-        <div class="card ${S.qrScanned ? 'green' : 'amber'}" style="text-align:center">
-          <div style="font-size:.82em;font-weight:800;text-transform:uppercase;color:var(--muted)">Gate Status</div>
-          <div style="font-size:1.25em;font-weight:800;margin:4px 0">${S.triageLogged ? '✓ Triage Complete — Head to Cabin 04' : S.qrScanned ? '✓ Checked In! Skip Registration Desk' : 'Show QR #A-14 at ' + (S.wheelchair ? 'Gate 1' : 'Gate 2')}</div>
-          ${!S.qrScanned ? `<div class="qr-box" style="margin:10px auto">${qrSvg(88412)}</div>` : ''}
-          <p class="muted" style="margin:6px 0 0">${S.triageLogged ? 'Dr. Arvind already has Dad\'s vitals and daily BP pill.' : S.qrScanned ? (S.wheelchair ? '♿ Wheelchair concierge is coming to meet you. Est. wait: 2 min.' : 'Please walk straight to Triage Bay 2. Est. wait: 2 min.') : 'Zero paper forms. Scan takes 1 second.'}</p>
-        </div>
-        ${!S.qrScanned ? `<button class="btn" id="patSelfScan" style="width:100%">Simulate Gate QR Scan</button>` : ''}
-        <button class="btn ghost sm" data-persona="admin" style="width:100%">See Behind the Scenes: Gate Admin →</button>
-      `, `<span class="pill ${S.qrScanned ? 'g' : 'a'}">${S.qrScanned ? 'Checked In' : 'At Gate'}</span>`);
-      if ($('#patSelfScan')) $('#patSelfScan').onclick = () => { S.qrScanned = true; render(); };
-      return;
+    if(p==='admin'){step4Admin();return;}
+    if(p==='kiosk'){
+      desk('Hospital Lobby Kiosk • Directions','Assigned entrance · Token #A-14',`<div class="card"><h4>${S.qrScanned?'✓ Checked in':visitGate()}</h4>${!S.qrScanned?'<button class="btn" id="kioskScanBtn">Scan visit pass</button>':patientArrivalPanel()}<p>General Medicine OPD · Block A · Second Floor</p><button class="btn ghost" data-open-way>Directions</button></div>`);
+      if($('#kioskScanBtn')) $('#kioskScanBtn').onclick=arrivalScan;return;
     }
-    if (p === 'admin') {
-      const q = [
-        ['#A-11', 'Mr. Sundaram', 'Standard', 'In Cabin 04', 'g'],
-        ['#A-12', 'Mrs. Kavitha', 'Standard', 'Waiting (Triage Done)', 'a'],
-        ['#A-13', 'Mr. Prakash', 'Walk-in', 'Waiting (38m est.)', 's']
-      ];
-      desk('Gate & Queue Admin • Live Lobby Monitor', '10:08 AM • Behind the Scenes (Sandhya)', `
-        <div class="grid2">
-          <div class="card ${S.qrScanned ? 'green' : 'amber'}">
-            <h4>Gate QR Check-In ${S.qrScanned ? '<span class="pill g">Checked In ✓</span>' : '<span class="pill a">Arriving</span>'}</h4>
-            ${S.qrScanned
-              ? `<p class="muted" style="margin:4px 0 0">Token <b>#A-14 (Raghavan S., 72M)</b> verified in 1.2s. Skipped 15-min registration line.</p>`
-              : `<p class="muted" style="margin:4px 0 10px">Divya is at Gate 1 with QR pass #A-14.</p>
-                 <button class="btn sm" id="scanQrBtn">Scan patient QR (#A-14)</button>`}
-          </div>
-          <div class="card ${S.wheelchair && S.qrScanned ? 'green' : 'indigo'}">
-            <h4>Wheelchair &amp; Lane Status <span class="pill ${S.qrScanned ? 'g' : 'i'}">${S.qrScanned ? (S.wheelchair ? '♿ Dispatched' : 'Express Lane') : 'Standby'}</span></h4>
-            <p class="muted" style="margin:4px 0 0">${S.wheelchair ? (S.qrScanned ? 'Concierge rolling Raghavan straight to Triage Bay 2.' : 'Wheelchair ready at Gate 1 for 10:15 AM.') : 'Walking independently.'}</p>
-          </div>
-        </div>
-        <table>
-          <tr><th>Token</th><th>Patient</th><th>Lane</th><th>Status</th></tr>
-          ${q.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${r[4]}">${r[3]}</span></td></tr>`).join('')}
-          ${S.qrScanned ? `<tr style="background:var(--teal-l)"><td><b>#A-14</b></td><td><b>Raghavan S. (72M)</b></td><td><span class="pill a">Senior Priority</span></td><td><span class="pill t">${S.triageLogged ? 'Triage Done → Cabin 04' : 'Checked In • 2m Wait'}</span></td></tr>` : ''}
-        </table>
-        <div>
-          <b>Predicted Wait Time</b> <span class="muted">(Senior priority lane vs standard &amp; walk-in)</span>
-          <div class="bars">
-            <div><i style="height:${S.qrScanned ? 18 : 8}px;background:var(--teal)"></i><b>Raghavan: 2m</b></div>
-            <div><i style="height:56px;background:#94A3B8"></i>Standard OPD: 15m</div>
-            <div><i style="height:88px;background:#CBD5E1"></i>Walk-In Peak: 38m</div>
-          </div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <button class="btn ghost sm" data-persona="patient">View Divya's Phone</button>
-          <button class="btn sm" data-persona="nurse">Hand off to Triage Nurse (Jahnavi) →</button>
-        </div>`);
-      if ($('#scanQrBtn')) $('#scanQrBtn').onclick = () => { S.qrScanned = true; render(); };
-      return;
-    }
-    if (p === 'nurse') {
-      desk('Triage Nurse Station • Senior Safety Prep', '10:11 AM • Nurse Priya (Jahnavi)', `
-        <div class="grid2">
-          <div class="card indigo">
-            <h4>Pre-Loaded From Home <span class="pill i">Zero Repeat Questions</span></h4>
-            <p style="margin:6px 0 0"><b>Symptoms:</b> ${S.symptoms.join(', ')}</p>
-            <p style="margin:4px 0 0"><b>Daily Medicine:</b> Amlodipine 5mg (BP)</p>
-            <p class="muted" style="margin:4px 0 0"><b>Preferred Language:</b> ${langLabel} • <b>Gate Status:</b> ${S.qrScanned ? 'Checked In ✓' : 'On the way'}</p>
-          </div>
-          <div class="card ${S.triageLogged ? 'green' : 'amber'}">
-            <h4>1-Tap Vitals &amp; Safety Flag ${S.triageLogged ? '<span class="pill g">Synced to Cabin 04 ✓</span>' : '<span class="pill a">Pending</span>'}</h4>
-            ${S.triageLogged
-              ? `<div class="grid5" style="margin-top:6px">
-                   <div class="vt warn"><small>BP</small><b>148/92</b></div>
-                   <div class="vt"><small>Pulse</small><b>78</b></div>
-                   <div class="vt"><small>Temp</small><b>99.6°F</b></div>
-                   <div class="vt"><small>SpO2</small><b>98%</b></div>
-                   <div class="vt"><small>Wt</small><b>68 kg</b></div>
-                 </div>
-                 <div class="ok" style="margin-top:8px">High-risk combo (BP + Fever + Age 72) flagged straight to Dr. Arvind's desk.</div>`
-              : `<p class="muted" style="margin:6px 0 10px">Tap once to record vitals, confirm Amlodipine 5mg, and send the 15-sec brief to Cabin 04.</p>
-                 <button class="btn sm" id="logTriageBtn">Log Vitals &amp; Sync to Cabin 04</button>`}
-          </div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <button class="btn ghost sm" data-persona="admin">← View Gate Admin</button>
-          <button class="btn" id="toStep5" ${S.triageLogged ? '' : 'disabled'}>${S.triageLogged ? 'Enter Doctor Cabin (Vignesh) →' : 'Log Vitals to Continue'}</button>
-        </div>`);
-      if ($('#logTriageBtn')) $('#logTriageBtn').onclick = () => { S.qrScanned = true; S.triageLogged = true; render(); };
-      if ($('#toStep5')) $('#toStep5').onclick = () => { S.step = 5; render(); };
-      return;
-    }
+    phone('Welcome, Raghavan','Token #A-14 · '+(S.wheelchair?'Gate 1':'Gate 2'),`
+      ${!S.qrScanned?`<div class="card" style="text-align:center"><h4>Welcome to the hospital</h4><div class="qr-box" style="margin:8px auto">${qrSvg(88412)}</div><p>Scan your Digital Visit Pass at the designated entrance.</p><button class="btn" id="patSelfScan" style="width:100%">Scan QR &amp; check in</button></div>`:`<div class="ok">✓ Check-in successful · ${arrivalSlot()}</div>${patientArrivalPanel()}`}
+      <div class="vp-details"><small>YOUR APPOINTMENT</small><b>${S.doctorChoice==='switch'?'Dr. Meera Rao':'Dr. Arvind Menon'}</b><small>General Medicine</small><div><span>Consultation</span><b>${S.doctorChoice==='switch'?doctorTimes().alternative:S.doctorChoice==='wait'?doctorTimes().original:S.slot}</b></div><div><span>Token</span><b>A-14</b></div></div>
+      <div class="vp-details"><small>YOUR DESTINATION</small><b>General Medicine OPD</b><small>Block A · Second Floor · Cabin 04 · Lift L1</small></div>
+      ${S.qrScanned&&S.doctorDelay?patientRecoveryPanel():''}
+      <button class="btn ghost sm" id="arrivalHelp">Need assistance?</button>${arrivalComplete()?'<button class="btn" id="toStep5">Continue to consultation →</button>':''}`);
+    if($('#patSelfScan'))$('#patSelfScan').onclick=arrivalScan;
+    $('#arrivalHelp').onclick=()=>{const b=$('#arrivalHelp');b.textContent='Please contact the Gate welcome desk';};
+    if($('#toStep5'))$('#toStep5').onclick=()=>{S.step=5;render();};return;
   }
 
   // STEP 5: Patient view inside cabin
@@ -1793,7 +1936,7 @@ function renderPersonaDemo() {
     phone('CareFlow • Inside Cabin 04', 'Raghavan S. • With Dr. Arvind Menon', `
       <div class="card green">
         <h4>Now Consulting <span class="pill g">Live</span></h4>
-        <p style="margin:6px 0 0">Dr. Arvind already has Dad's home symptoms, vitals (BP 148/92, Temp 99.6°F), and daily BP pill on his screen.</p>
+        <p style="margin:6px 0 0">Dr. Arvind has Dad's home symptoms and daily BP pill on his screen. Clinical staff assess vitals during the OPD consultation stage.</p>
         <p class="muted" style="margin:6px 0 0">No thick folder to hand over. Full eye contact during the exam.</p>
       </div>
       <div class="card">
@@ -1901,11 +2044,11 @@ function renderPersonaDemo() {
    STAGES — one per speaker
    ============================================================================ */
 const STAGES = [
-  { who: 'Dhanashree', name: 'Booking',            color: '#0D9488', demo: 1, persona: 'patient' },
-  { who: 'Sandhya',    name: 'Check-in & queue',   color: '#2563EB', demo: 4, persona: 'admin' },
-  { who: 'Jahnavi',    name: 'Triage & safety',    color: '#7C3AED', demo: 4, persona: 'nurse' },
-  { who: 'Vignesh',    name: 'Doctor & lab',       color: '#D97706', demo: 6, persona: 'doctor' },
-  { who: 'Ashish',     name: 'Pharmacy & impact',  color: '#E11D48', demo: 8, persona: 'pharmacy' }
+  { name: 'Booking',          color: '#0D9488', demo: 1, persona: 'patient' },
+  { name: 'Check-In',         color: '#2563EB', demo: 4, persona: 'admin' },
+  { name: 'Triage & Safety',  color: '#7C3AED', demo: 4, persona: 'nurse' },
+  { name: 'Doctor & Lab',     color: '#D97706', demo: 6, persona: 'doctor' },
+  { name: 'Pharmacy & Impact',color: '#E11D48', demo: 8, persona: 'pharmacy' }
 ];
 const STEP_STAGE = [0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4];
 
@@ -1913,14 +2056,15 @@ const STEP_STAGE = [0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 4];
    AGENT GRAPH ENGINE (nodes, decisions, edges)
    ============================================================================ */
 const NW = 188, NH = 150, GY = 30;
-const TYPE_LABEL = { agent: 'AI Agent', rule: 'Smart Rule', decision: 'Decision', human: 'Human Check', trigger: 'Trigger', end: 'Outcome' };
+const TYPE_LABEL = { model:'Analytics', agent: 'AI Agent', rule: 'Smart Rule', decision: 'Decision', human: 'Human Check', trigger: 'Trigger', end: 'Outcome' };
 const STATUS_LABEL = { done: '✓ Done', active: '● Running', hitl: '✋ Needs a human', idle: 'Up next', dim: 'Not needed' };
-const TYPE_COLOR = { agent: '#4338CA', rule: '#1D4ED8', decision: '#7C3AED', human: '#D97706', trigger: '#0F766E', end: '#15803D' };
+const TYPE_COLOR = { model:'#0D9488', agent: '#4338CA', rule: '#1D4ED8', decision: '#7C3AED', human: '#D97706', trigger: '#0F766E', end: '#15803D' };
 const EDGE_COLOR = { on: '#22C55E', live: '#4338CA', off: '#94A3B8', dim: '#CBD5E1' };
 
 
-const TECH_DEFAULT = { agent: 'LLM agent · LangGraph · Pydantic', rule: 'Python rules · FastAPI', decision: 'Rule check + model score', human: 'React tablet UI · audit log', trigger: 'WhatsApp Cloud API · FastAPI', end: 'FastAPI · PostgreSQL' };
+const TECH_DEFAULT = { model:'Python analytics service', agent: 'LLM agent · LangGraph · Pydantic', rule: 'Python rules · FastAPI', decision: 'Rule check + model score', human: 'React tablet UI · audit log', trigger: 'WhatsApp Cloud API · FastAPI', end: 'FastAPI · PostgreSQL' };
 const TECH = {
+ 'DES Capacity Planning':'SimPy · NumPy (proposed)', 'Erlang-C Staffing':'Python · SciPy (proposed)', 'Dual Resource Scheduler':'OR-Tools CP-SAT · PostgreSQL (proposed)', 'Arrival Demand Forecast':'LightGBM / weighted bookings', 'Readiness Agent':'LangGraph · FastAPI tools', 'Concierge Dispatch Agent':'LangGraph · transactional allocation', 'Doctor Availability':'HIS roster · theatre status', 'Recovery Agent':'LangGraph · approved roster tools', 'Patient choice':'Consent · atomic slot transfer', 'Pickup & handover':'Staff app · HIS audit', 'Capacity trigger':'Celery Beat · Redis', 'Approved calendar':'PostgreSQL · supervisor approval', 'Staff acknowledgement':'WebSocket · staff app', 
   'Booking Agent': 'Gemini 2.5 Flash · LangGraph · Whisper ASR',
   'Voice Intake': 'Whisper / Sarvam ASR · Gemini 2.5 Flash · LangGraph',
   'Divya starts a chat': 'WhatsApp Cloud API · Twilio Voice',
@@ -1992,7 +2136,7 @@ const TECH = {
   'Doctor approval gate': 'OAuth2 · HPR ID · audit log',
   'Existing hospital software': 'FHIR / HL7 adapters · REST'
 };
-const STACK_LINE = 'Python 3.12 · LangGraph · FastAPI · scikit-learn · pandas · Gemini 2.5 (cloud, no patient identifiers) · MedGemma on-prem (vLLM) · PostgreSQL + Redis · WhatsApp Cloud API · FHIR';
+const STACK_LINE = 'Python 3.12 · LangGraph · FastAPI · scikit-learn · pandas · Gemini 2.5 (cloud, no patient identifiers) · MedGemma on-prem (vLLM) · PostgreSQL + Redis · WhatsApp Cloud API · FHIR · SimPy / SciPy / OR-Tools / Celery (proposed)';
 
 const nd = (id, type, icon, title, desc, col, row, status = 'done') => ({ id, type, icon, title, desc, col, row, status });
 const ed = (a, b, label = '', dim = false) => ({ a, b, label, dim });
@@ -2060,8 +2204,8 @@ const AGENT_TEXT = [
   ['The whole relay, as a team of agents', 'Five stages, five owners. AI handles waiting and paperwork. Humans make every medical call.'],
   ['Booking: the agent listens, then decides', 'Emergency signs? The agent checks first, then books.'],
   ['Slot: the data picks the right lane', 'The system groups similar patients and decides if this is a long senior visit. If yes, it reserves a longer slot.'],
-  ['Visit pass: consent and wheelchair', 'Divya gives consent. The gate team is told before they arrive.'],
-  ['Arrival: scan, triage, flag', 'No registration line. A nurse adds vitals. High risk goes to the doctor first.'],
+  ['Visit Pass: capacity-aware reservation', 'Daily planning feeds joint booking; QR and consent are deterministic.'],
+  ['Arrival: predict, dispatch and recover', 'Rolling capacity checks, concierge feedback, doctor availability and patient choice.'],
   ['Pre-consult: the doctor knows before the door opens', 'Home symptoms and vitals become a 15-second brief. A nearby dengue cluster raises an alert.'],
   ['Doctor cabin: paper pad in, safe prescription out', 'The agent reads the pad. Stock and dose are checked. The doctor signs.'],
   ['Lab loop: result comes back, no second queue', 'A positive result updates the medicines remotely. The doctor approves in 1 tap.'],
@@ -2074,7 +2218,7 @@ const AGENT_TEXT = [
 function getGraph() {
   const s = S.step;
   if (s === 0) {
-    const lanes = STAGES.map((x, i) => ({ col: i, label: `${i + 1} · ${x.who}`, color: ['#0F766E', '#2563EB', '#7C3AED', '#B45309', '#BE123C'][i] }));
+    const lanes = STAGES.map((x, i) => ({ col: i, label: `${i + 1} · ${x.name}`, color: ['#0F766E', '#2563EB', '#7C3AED', '#B45309', '#BE123C'][i] }));
     return {
       gx: 56, lanes, nodes: [
         nd('a1', 'agent', '🗣️', 'Booking Agent', 'Talks in Tamil & Hindi, notes symptoms', 0, 0),
@@ -2109,44 +2253,51 @@ function getGraph() {
     ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4'), ed('n4', 'n5', 'Yes', true), ed('n4', 'n6', 'No')] };
   }
   if (s === 2) {
-    const after = S.step > 2;
+    const full = !!S.rosterFull;
     return { nodes: [
-      nd('n1', 'rule', '🎯', 'Patient Grouping', 'Groups by age, medicines, history', 0, 1),
-      nd('n2', 'decision', '👴', 'Senior complex case?', 'Cluster 3: 74% seniors, 4+ pills', 1, 1),
-      nd('n3', 'agent', '📅', 'Senior 15-min slot', `Reserved ${S.slot} with Dr. Arvind`, 2, 0),
-      nd('n4', 'rule', '🗓️', 'Standard 8-min slot', 'Not needed for Raghavan', 2, 2, 'dim'),
-      nd('n5', 'agent', '🔔', 'Reminder Service', '24h Tamil & Hindi WhatsApp reminder', 3, 1),
-      nd('n6', 'human', '✅', 'Divya confirms', `Slot ${S.slot}`, 4, 1, 'done')
-    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'Yes'), ed('n2', 'n4', 'No', true), ed('n3', 'n5'), ed('n4', 'n5', '', true), ed('n5', 'n6')] };
+      nd('n1', 'rule', '🎯', 'Patient Grouping', 'K-Means (K=3) flags Senior Complex', 0, 1),
+      nd('n2', 'decision', '📅', 'Doctor slot open?', full ? 'Dr. Arvind 10/10 Full' : 'Verified roster open', 1, 1),
+      nd('n3', 'agent', '✅', 'Senior 15-min slot', `Reserved ${S.slot} with Dr. Arvind`, 2, 0, full ? 'dim' : 'done'),
+      nd('n4', 'human', '🔀', '3 Transparent Choices', 'Peer / Waitlist / Call (never auto-switch)', 2, 2, full ? (S.fullChoice ? 'done' : 'hitl') : 'dim'),
+      nd('n5', 'agent', '🔔', 'Reminder Service', '24h Tamil & Hindi + auto-release cancels', 3, 1),
+      nd('n6', 'human', '🤝', 'Patient confirms', full ? (S.fullChoice ? 'Choice confirmed' : 'Waiting for choice') : `Slot ${S.slot} + audit log`, 4, 1, full && !S.fullChoice ? 'hitl' : 'done')
+    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'Yes', full), ed('n2', 'n4', '10/10 Full', !full), ed('n3', 'n5', '', full), ed('n4', 'n5', '', !full), ed('n5', 'n6')] };
   }
   if (s === 3) {
-    const w = S.wheelchair;
-    return { nodes: [
-      nd('n1', 'rule', '🔳', 'QR Visit Pass', `#A-14 for ${S.slot}`, 0, 1),
-      nd('n2', 'human', '🤝', 'Caregiver Consent', 'Divya can check in, pay, see reports', 1, 1),
-      nd('n3', 'decision', '♿', 'Needs wheelchair?', w ? 'Yes' : 'No', 2, 1),
-      nd('n4', 'rule', '🚪', 'Alert Gate Team', `Wheelchair ready at ${S.slot}`, 3, 0, w ? 'done' : 'dim'),
-      nd('n5', 'rule', '⚡', 'Express QR Lane', 'Straight to the scanner', 3, 2, w ? 'dim' : 'done'),
-      nd('n6', 'end', '🎫', 'Pass ready', 'Show the QR at the gate', 4, 1)
-    ], edges: [ed('n1', 'n2'), ed('n2', 'n3'), ed('n3', 'n4', 'Yes', !w), ed('n3', 'n5', 'No', w), ed('n4', 'n6', '', !w), ed('n5', 'n6', '', w)] };
+    const w=S.wheelchair, m=capacityMetrics();
+    return {nodes:[
+      nd('a','trigger','⏰','Capacity trigger','Daily / major change',0,0),
+      nd('b','model','📊','Erlang-C Staffing',`${m.need} active staff estimated`,1,0),
+      nd('c','model','📈','DES Capacity Planning',`${m.sl}% pickup in 2 min (sample)`,2,0),
+      nd('d','human','✓','Approved calendar','Roster and equipment limits',3,0,'hitl'),
+      nd('e','trigger','📅','Doctor slot selected',S.slot,0,1),
+      nd('f','decision','♿','Needs wheelchair?',w?'Yes':'No',1,1),
+      nd('g','model','🗓','Dual Resource Scheduler','Check overlapping staff + chairs',2,1,w?'active':'dim'),
+      nd('h','rule','🚶','Express QR Lane','Gate 2 · standard arrival',2,2,w?'dim':'done'),
+      nd('i','decision','✓','Reservation feasible?','Offer alternatives if unavailable',3,1,'active'),
+      nd('j','human','🤝','Caregiver Consent','Verify permissions',4,1,'hitl'),
+      nd('k','rule','🔳','QR Visit Pass','Gate, arrival slot and directions',5,1,'idle')
+    ],edges:[ed('a','b'),ed('b','c'),ed('c','d'),ed('e','f'),ed('f','g','Yes',!w),ed('f','h','No',w),ed('g','i','',!w),ed('h','i','',w),ed('d','j','Plan'),ed('i','j'),ed('j','k')]};
   }
-  if (s === 4) {
-    const q = S.qrScanned, t = S.triageLogged;
-    return { nodes: [
-      nd('n1', 'rule', '🔳', 'QR Gate Scan', q ? 'Verified in 1.2 seconds' : 'Waiting for the scan', 0, 1, st(q, true)),
-      nd('n2', 'decision', '✅', 'Pass valid?', 'Right day, time, patient', 1, 1, st(q, false)),
-      nd('n3', 'rule', '⏱️', 'Wait Estimator', q ? '~2 min priority vs 38 min walk-in' : 'Waiting for scan', 2, 0, st(q, false)),
-      nd('n4', 'human', '🙋', 'Front-desk help', 'Only if the pass fails', 2, 2, 'dim'),
-      nd('n5', 'human', '🩺', 'Triage Nurse', t ? 'BP 148/92, Temp 99.6°F saved' : 'Takes vitals in a few taps', 3, 1, st(t, false, q && !t)),
-      nd('n6', 'decision', '⚠️', 'High risk?', 'BP up + fever + age 72', 4, 1, st(t, false)),
-      nd('n7', 'agent', '🚩', 'Priority flag', 'Sent to Cabin 04 screen', 5, 0, t ? 'done' : 'idle'),
-      nd('n8', 'rule', '🚶', 'Normal queue', 'Not needed', 5, 2, 'dim')
-    ], edges: [ed('n1', 'n2'), ed('n2', 'n3', 'Yes'), ed('n2', 'n4', 'No', true), ed('n3', 'n5'), ed('n4', 'n5', '', true), ed('n5', 'n6'), ed('n6', 'n7', 'Yes'), ed('n6', 'n8', 'No', true)] };
-  }
+  if(s===4){const q=S.qrScanned,t=S.handover,m=capacityMetrics();return {nodes:[
+    nd('a','trigger','⏰','Capacity trigger','Every 15 min / capacity alert',0,0),
+    nd('b','model','📊','Arrival Demand Forecast',`${S.cap.rate}/hour scenario`,1,0),
+    nd('c','model','📈','Erlang-C Staffing',`${m.need} active staff estimated`,2,0),
+    nd('d','agent','🤖','Readiness Agent','Check standby; DES if needed',3,0,'active'),
+    nd('e','trigger','🔳','QR Gate Scan',q?'Scan received':'Awaiting scan',0,1,st(q,true)),
+    nd('f','decision','✓','Pass valid?','Invalid → welcome desk',1,1,st(q,false)),
+    nd('g','agent','♿','Concierge Dispatch Agent',S.dispatch?`${S.dispatch.id} · ${S.dispatch.eta}s`:'Allocate staff + chair',2,1,S.wheelchair?st(!!S.dispatch,q):'dim'),
+    nd('h','human','🤝','Staff acknowledgement',S.pickup?'Pickup confirmed':'Accept / decline; replan',3,1,S.wheelchair?st(S.pickup,false,q):'dim'),
+    nd('i','human','🩺','OPD escort','Verify identity; escort to lounge',4,1,st(t,false,q)),
+    nd('j','rule','📅','Doctor Availability',S.doctorDelay?`${S.doctorDelay} min roster delay`:'Roster on time',2,2,st(q,false)),
+    nd('k','agent','🔁','Recovery Agent','Compare suitable roster slots',3,2,S.doctorDelay?st(!!S.doctorChoice,q):'dim'),
+    nd('l','human','✓','Patient choice',S.doctorChoice||'Wait or switch; never automatic',4,2,S.doctorDelay?st(!!S.doctorChoice,false,q):'dim'),
+    nd('m','end','🏥','OPD lounge handover','Update queue; release staff after return',5,1,st(arrivalComplete(),false))
+  ],edges:[ed('a','b'),ed('b','c'),ed('c','d'),ed('e','f'),ed('f','g','Assisted',!S.wheelchair),ed('g','h','',!S.wheelchair),ed('h','i','',!S.wheelchair),ed('f','i','Self',S.wheelchair),ed('f','j'),ed('j','k','Delay',!S.doctorDelay),ed('k','l','',!S.doctorDelay),ed('l','m','',!S.doctorDelay),ed('i','m')]};}
   if (s === 5) {
     return { nodes: [
       nd('n1', 'agent', '📱', 'Home Symptoms', 'From the booking chat', 0, 0),
-      nd('n2', 'rule', '🩺', 'Triage Vitals', 'BP 148/92, Temp 99.6°F', 0, 2),
+      nd('n2', 'rule', '🩺', 'OPD clinical vitals', 'Sample values assessed by clinical staff', 0, 2),
       nd('n3', 'agent', '📋', '15-sec Brief', 'One clean summary for the doctor', 1, 1),
       nd('n4', 'decision', '📍', 'Dengue cluster nearby?', 'Pincode 600045, Tambaram', 2, 1),
       nd('n5', 'agent', '🦟', 'Add dengue alert', 'Suggests an NS1 test to the doctor', 3, 0),
@@ -2235,13 +2386,47 @@ function legendHTML() {
   <div class="ag-stack"><b>Stack</b> ${STACK_LINE}</div>`;
 }
 
+/* Focused Agent View: browser calculations and shared demo events. */
+function focusedAgentView(){
+ const step=S.step, tabs=step===3?['Capacity planning','Dual booking','Readiness']:['Dispatch','Exception handling','Doctor recovery'];
+ const tab=(S.agentTabs||{})[step]||0, base=slotMinutes(S.slot)-25, op=arrivalPhase(), t=doctorTimes();
+ const node=(kind,title,desc,tech,output)=>`<div class="fa-node ${kind}"><small>${kind==='model'?'ANALYTICAL MODEL':kind==='human'?'HUMAN-IN-THE-LOOP':kind==='agent'?'AI AGENT':kind==='trigger'?'TRIGGER':'DETERMINISTIC RULE'}</small><b>${title}</b><div>${desc}</div><small>${tech}</small>${output?`<div class="fa-output">${output}</div>`:''}</div>`;
+ const flow=(...nodes)=>`<div class="fa-flow">${nodes.join('<div class="fa-arrow">↓</div>')}</div>`;
+ const btn=(label,action,disabled=false)=>`<button class="btn sm" data-fa-action="${action}" ${disabled?'disabled':''}>${label}</button>`;
+ const trace=lines=>`<div class="fa-trace"><b>Execution trace · simulated</b>${lines.map(x=>`<div>${x}</div>`).join('')}</div>`;
+ const x=S.agentModel||(S.agentModel={rate:10,staff:3,cycle:8,target:95,ds:3,chairs:6,hold:30,prep:5,pattern:'aligned'});
+ const range=(k,l,min,max)=>`<label>${l}: <b>${x[k]}</b><input type="range" style="width:100%" min="${min}" max="${max}" value="${x[k]}" data-fa-model="${k}"></label>`;
+ const ec=c=>ecModel(x.rate,x.cycle,c), need=Array.from({length:30},(_,i)=>i+1).find(c=>ec(c)>=x.target), rho=x.rate*x.cycle/60/x.staff;
+ const times=x.pattern==='aligned'?[0,8,15,20,25,30,35,40,45,50,55,60,65,70,75,85,90,98,105,113]:[0,2,6,15,22,30,30,30,31,32,34,45,45,51,62,67,78,86,96,110];
+ const c=Array(x.ds).fill(-x.prep),w=Array(x.chairs).fill(-x.prep);const waits=times.map(a=>{const i=c.indexOf(Math.min(...c)),j=w.indexOf(Math.min(...w));const start=Math.max(a,Math.max(a-x.prep,c[i],w[j])+x.prep);c[i]=start+x.cycle;w[j]=start+x.hold;return start-a+.75;});const sl=waits.filter(v=>v<=2).length*5;
+ const metric=(v,l)=>`<div><strong>${v}</strong>${l}</div>`;
+ const details=(id,title,body)=>`<details class="card fa-details" data-fa-detail="${id}" ${(S.agentOpen||{})[id]?'open':''}><summary>${title}</summary>${body}</details>`;
+ let body='';
+ if(step===3&&tab===0)body=flow(node('trigger','Hospital demand & resources','100 OPD bookings · 20 assisted (baseline) · 4 concierges · 8 wheelchairs','HIS · PostgreSQL','Daily capacity planning'),`<div class="grid2">${node('model','Erlang-C','Staffing benchmark for a 2-minute pickup target','Python · SciPy','Recommended active staff: '+(need||'30+'))}${node('model','Discrete Event Simulation','Test preparation, escort cycles and chair occupancy','Python · SimPy','Scenario service level: '+sl+'%')}</div>`,node('human','Supervisor reviews capacity','Approve only after overlap checks and service-level validation.','Operations dashboard','Baseline: 3 planned + 1 standby staff; 6 planned + 2 standby chairs'),node('rule','Assisted arrival calendar','Illustrative policy: up to three planned arrivals per 15 minutes, subject to resource feasibility.','PostgreSQL','Step 3 Gate Concierge Desk'))+details('ec','Erlang-C · interactive staffing model',`<div class="grid2">${range('rate','Assisted arrivals/hour',5,30)}${range('staff','Active staff',1,10)}${range('cycle','Escort + return (min)',5,20)}${range('target','Target service level (%)',80,99)}</div><div class="kpi four">${metric((rho*100).toFixed(1)+'%','Utilization')}${metric(rho>=1?'Unstable':ec(x.staff).toFixed(1)+'%','Pickup ≤ 2 min')}${metric(need||'30+','Recommended staff')}${metric(x.target+'%','Target')}</div><p class="muted">M/M/c benchmark; 45 seconds physical pickup, 75 seconds queue allowance. Assumes Poisson arrivals, exponential service and sufficient chairs. Pre-positioning is tested separately.</p>${Array.from({length:5},(_,i)=>i+1).map(n=>`<div class="fa-bar"><span>${n} staff</span><div><i style="width:${ec(n)}%;background:${ec(n)>=x.target?'var(--teal)':'#D4A15D'}"></i></div><b>${ec(n).toFixed(1)}%</b></div>`).join('')}`)+details('des','DES · interactive capacity scenario',`<div class="chips">${['aligned','cluster'].map(k=>`<button class="chip ${x.pattern===k?'sel':''}" data-fa-pattern="${k}">${k==='aligned'?'Scheduled arrivals':'Clustered arrivals'}</button>`).join('')}</div><div class="grid2">${range('ds','Planned staff',1,8)}${range('chairs','Planned chairs',2,15)}${range('prep','Preparation buffer (min)',0,10)}${range('hold','Chair occupancy (min)',15,60)}</div><div class="kpi">${metric((waits.reduce((a,b)=>a+b,0)/20).toFixed(2)+'m','Mean pickup')}${metric(Math.max(...waits).toFixed(2)+'m','Longest pickup')}${metric(sl+'%','Within target')}</div><div class="fa-chart">${waits.map((v,i)=>`<div title="Patient ${i+1}: ${v.toFixed(2)} min"><i style="height:${v/Math.max(3,...waits)*100}%;background:${v<=2?'var(--teal)':'#D4A15D'}"></i><small>${i+1}</small></div>`).join('')}</div><p class="muted">20 synthetic arrivals; deterministic resource-event model, fixed ${x.cycle}-minute staff cycle, preparation and chair occupancy. No stochastic replications. Model sandbox does not change the frozen booking calendar or roster.</p>`);
+ if(step===3&&tab===1)body=flow(node('trigger','Doctor appointment request','Raghavan · '+S.slot,'Booking intake','Upstream Step 2'),node('rule','Assistance required?',S.wheelchair?'Yes · Gate 1 assisted care':'No · Gate 2 self check-in','Intake flag',''),node('model',S.wheelchair?'Dual resource booking':'Standard booking',S.wheelchair?'Check doctor slot and overlapping staff/chair capacity. If infeasible, offer alternate slots.':'Check doctor slot only.','OR-Tools CP-SAT · PostgreSQL (proposed)','Demo reservation is predefined; no live solver'),node('rule','Digital Visit Pass','Confirm booking, caregiver authorization and QR pass.','JWT · FastAPI (proposed)','Arrival '+arrivalSlot()+' · '+visitGate()))+`<div class="ok">Output: A-14 · ${S.slot} · ${S.wheelchair?'assistance reserved':'self check-in'} · Gate Concierge Desk updated.</div>`;
+ if(step===3&&tab===2){const phase=S.gateTimeline, assigned=phase!=='booking',ready=phase==='ready';body=`<div class="chips">${[['booking','At booking'],['assigned',fmtTime(base-10)],['ready',fmtTime(base-5)]].map(([k,l])=>`<button class="chip ${phase===k?'sel':''}" data-fa-time="${k}">${l}</button>`).join('')}</div>`+flow(node('model','Observe & predict','Rolling forecast at '+fmtTime(base-30)+'; review staffing benchmark.','Demand forecast · Erlang-C (proposed)','Upcoming arrival '+arrivalSlot()),node('agent','Plan & assign',S.wheelchair?'Select prepared staff and chair before arrival.':'No concierge allocation needed.','LangGraph · resource APIs (proposed)',S.wheelchair&&assigned?'C03 / W03 assigned':'No specific allocation yet'),node('human','Execute & verify','Staff confirms positioning at Gate 1; use standby if unavailable.','Staff acknowledgement · WebSocket (proposed)',!S.wheelchair?'Self check-in':ready?'C03 / W03 ready': 'Readiness pending'))+trace(['[observe] token=A-14 · arrival='+arrivalSlot(), '[reserve] '+(S.wheelchair?'assistance capacity reserved':'self check-in'),...(S.wheelchair&&assigned?['[assign] C03 / W03']:[]),...(S.wheelchair&&ready?['[verify] readiness confirmed (scenario)']:[])])+`<div class="ok">Gate Concierge Desk: ${!S.wheelchair?'Self check-in':ready?'Ready':assigned?'Assigned':'Reserved'}</div>`;}
+ if(step===4&&tab===0)body=flow(node('trigger','QR scan',S.qrScanned?'Check-in recorded · '+arrivalSlot():'Awaiting patient arrival','QR event',S.qrScanned?'Received':'Pending'),node('rule','Validate visit pass','Check identity and reservation; invalid pass goes to human welcome desk.','JWT · FastAPI (proposed)','Demo uses simulated valid QR'),node('agent','Activate prepared resources',!S.wheelchair?'Gate 2 self check-in':S.dispatch?S.dispatch.id+' / W03 · '+S.dispatch.eta+'s estimate':'C03 / W03 planned before arrival','LangGraph · resource state (proposed)','Use standby when unavailable'),node('human','Receive, escort and hand over','Confirm identity, accessible escort and OPD lounge handover.','Staff interface',''+['Awaiting arrival','Checked in','Patient received','Escorting','OPD handover'][op]),`<div class="grid2">${node('rule','Concierge return','Return to Gate 1 before next assignment.','Resource event',S.staffReturned?'Available':'Not yet released')}${node('rule','Wheelchair return','Retain until patient no longer needs it and return is confirmed.','Resource event',S.chairReturned?'Available':'Not yet released')}</div>`)+`<div class="chips">${op===0?btn('Simulate QR scan','scan'):op<4?btn(!S.wheelchair?'Confirm OPD handover':['','Confirm patient received','Begin escort','Confirm OPD handover'][op],'advance',S.wheelchair&&!S.dispatch):S.wheelchair?btn('Confirm concierge returned','staff',S.staffReturned)+btn('Confirm wheelchair returned','chair',S.chairReturned):''}</div>`;
+ if(step===4&&tab===1){const backup=S.rejected.includes('C03');body=flow(node('trigger','Resource exception',backup?'C03 unavailable': 'Normal arrival · no exception','Staff event',S.qrScanned?'QR received':'Awaiting QR'),node('agent','Observe → evaluate → plan','Check standby C04 and existing wheelchair W03.','Availability API (proposed)',backup?'Select backup C04':'Retain C03'),node('agent','Execute → verify','Notify selected attendant, update estimate, wait for staff confirmation.','LangGraph · WebSocket (proposed)',S.dispatch?S.dispatch.id+' / W03 · '+S.dispatch.eta+'s':'No active dispatch'))+`<div class="chips">${btn('Simulate C03 unavailable','exception',!S.wheelchair||op!==1||backup)}${!S.qrScanned?btn('Simulate QR scan','scan'):''}</div>`+trace(['[observe] '+(backup?'C03 unavailable':'No exception'), '[plan] '+(backup?'C04':'C03'), '[execute] '+(S.dispatch?S.dispatch.id+' · ETA '+S.dispatch.eta+'s':'Pending QR scan'), '[verify] '+(S.pickup?'Pickup confirmed':'Awaiting pickup')])+`<div class="info">${S.dispatch?'Patient notification: approximate pickup '+S.dispatch.eta+' seconds.':'Patient notification pending.'} ETA is scenario-based, not live location data.</div>`;}
+ if(step===4&&tab===2)body=flow(node('trigger','Doctor availability event',S.doctorDelay?'Procedure overrun · '+S.doctorDelay+' min':'On schedule','Roster event','Simulated roster'),node('model','Delay prediction','Estimate revised time from procedure completion and queue workload.','Prediction service (proposed)',S.doctorDelay?t.original+' estimated':'No delay'),node('agent','Service Recovery Agent','Compare eligible same-specialty covering doctor and available slot.','LangGraph · roster API (proposed)',S.doctorDelay?'Dr. Meera Rao · '+t.alternative+' · save '+t.saved+' min':'No recovery required'),node('human','Patient choice','Wait or switch in Demo mobile view; no automatic reassignment.','Explicit patient consent',S.doctorChoice||'Awaiting choice'),node('rule','Update appointment','In production, reserve alternate slot before releasing original. Update queue and directions.','Transactional reservation (proposed)',S.doctorChoice==='switch'?'Demo choice: Dr. Meera Rao':S.doctorChoice==='wait'?'Original doctor retained':'No change'))+`<label>Simulated roster event <select data-fa-delay ${!S.qrScanned?'disabled':''}>${[0,30,60].map(n=>`<option value="${n}" ${S.doctorDelay===n?'selected':''}>${n?n+' minute delay':'On schedule'}</option>`).join('')}</select></label>${!S.qrScanned?'<p class="muted">Check in before triggering recovery.</p>':''}<div class="info">Patient choice is made on the mobile screen. Times are estimates; alternate eligibility and slot reservation are simulated.</div>`;
+ $('#stage').innerHTML=`<div class="ag fa"><div class="ag-head"><div><span class="stage-chip" style="--c:var(--teal)">Step ${step} · ${step===3?'Visit Pass':'Arrive'}</span><h3>${step===3?'Capacity, reservation & readiness':'Receive, escort & recover'}</h3><p>Focused workflows · calculations and shared demo state</p></div></div><div class="chips fa-tabs">${tabs.map((l,i)=>`<button class="chip ${i===tab?'sel':''}" data-fa-tab="${i}">${l}</button>`).join('')}</div>${body}<div class="ag-legend">${[['trigger','Trigger'],['model','Analytical model'],['agent','AI agent'],['rule','Rule'],['human','Human-in-the-loop']].map(([k,l])=>`<span class="fa-key ${k}"><i></i>${l}</span>`).join('')}</div><div class="muted">Browser demo: numerical models execute locally; production APIs, LLM orchestration and optimizer are proposed. Operational events use the shared Demo state.</div></div>`;
+ document.querySelectorAll('[data-fa-tab]').forEach(b=>b.onclick=()=>{(S.agentTabs||(S.agentTabs={}))[step]=+b.dataset.faTab;render()});
+ document.querySelectorAll('[data-fa-detail]').forEach(b=>b.ontoggle=()=>{(S.agentOpen||(S.agentOpen={}))[b.dataset.faDetail]=b.open});
+ document.querySelectorAll('[data-fa-model]').forEach(b=>b.onchange=()=>{x[b.dataset.faModel]=+b.value;render()});
+ document.querySelectorAll('[data-fa-pattern]').forEach(b=>b.onclick=()=>{x.pattern=b.dataset.faPattern;render()});
+ document.querySelectorAll('[data-fa-time]').forEach(b=>b.onclick=()=>{S.gateTimeline=b.dataset.faTime;render()});
+ document.querySelectorAll('[data-fa-action]').forEach(b=>b.onclick=()=>{switch(b.dataset.faAction){case 'scan':arrivalScan();return;case 'advance':if(!S.wheelchair||op===3)S.handover=true;else if(op===1)S.pickup=true;else if(op===2)S.escort=true;break;case 'exception':S.rejected.push('C03');dispatchNow();break;case 'staff':S.staffReturned=true;break;case 'chair':S.chairReturned=true;break;}render()});
+ const delay=document.querySelector('[data-fa-delay]');if(delay)delay.onchange=()=>{S.doctorDelay=+delay.value;S.doctorChoice=null;render()};
+}
+
 function renderAgentView() {
+  if(S.step===3||S.step===4){focusedAgentView();return;} 
+  if(S.step===4&&S.qrScanned&&S.wheelchair&&!S.dispatch&&!S.rejected.length)dispatchNow();
   const g = getGraph(), sg = STAGES[STEP_STAGE[S.step]], tx = AGENT_TEXT[S.step];
   $('#stage').innerHTML = `
     <div class="ag">
       <div class="ag-head">
         <div>
-          <span class="stage-chip" style="--c:${sg.color}">${STEP_STAGE[S.step] + 1} · ${sg.who} — ${sg.name}</span>
+          <span class="stage-chip" style="--c:${sg.color}">Stage ${STEP_STAGE[S.step] + 1} · ${sg.name}</span>
           <h3>${tx[0]}</h3><p>${tx[1]}</p>
         </div>
       </div>
@@ -2265,358 +2450,306 @@ const BASE_SEG = [['Check-in', 14.9], ['Lobby queue', 47.7], ['Triage', 4.6], ['
 const BASE_TOT = BASE_SEG.reduce((a, b) => a + b[1], 0);
 
 const CT = '#0D9488', CA = '#D97706', CR = '#E11D48', CB = '#2563EB', CV = '#7C3AED';
-const pair = (label, sub, fp, ft, tp, tt, d) => `<div class="hb"><label>${label}${sub ? `<small>${sub}</small>` : ''}</label><div class="pr">
-  <div class="tr"><div class="fl" style="width:${fp}%;--c:#F59FB1;--d:${d}s">${ft}</div></div>
-  <div class="tr"><div class="fl" style="width:${tp}%;--c:${CT};--d:${d + .15}s">${tt}</div></div></div></div>`;
-const vbars = (items, max, hlIdx, d0 = .2) => `<div class="vb">${items.map((it, i) => `<div class="vc"><span>${it[1]}</span><i style="height:${it[1] / max * 82}%;--c:${[].concat(hlIdx).includes(i) ? CR : '#94A3B8'};--d:${d0 + i * .07}s"></i></div>`).join('')}</div>
-  <div class="vl">${items.map(it => `<span>${it[0]}</span>`).join('')}</div>`;
-const tg = (t, c) => `<span class="tag" style="--c:${c}">${t}</span>`;
-const T_AGENT = [CV, 'AI agent'], T_RULE = [CB, 'Smart rule'], T_ANA = [CT, 'Analytics'], T_HUM = [CA, 'Human'], T_PRI = ['#9333EA', 'Private AI'];
-const tool = (ic, t, p, ty, d) => cd(ic, t, p, d, tg(ty[1], ty[0]));
 const demoBtn = l => cta(l);
-const who = (s, tag) => kick(s, tag);
+const stageKick = (n, t) => kick(`Stage ${n}`, t);
+const photo = (src, cap, d = .25) => `<figure class="sphoto rv" ${rv(d)}><img src="images/${src}" alt="${cap}">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+const dual = (pTitle, pList, hTitle, hList, mode = 'prob', d = .2) => `
+  <div class="dual rv" ${rv(d)}>
+    <div class="lens ${mode === 'prob' ? 'prob' : 'sol'}">
+      <div class="lens-h">👤 ${pTitle}</div>
+      <ul>${pList.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="lens ${mode === 'prob' ? 'prob-h' : 'sol-h'}">
+      <div class="lens-h">🏥 ${hTitle}</div>
+      <ul>${hList.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>
+  </div>`;
 
 const SLIDES = [
-  /* ---------------- OPEN ---------------- */
-  { stage: 0, tag: 'Opening', say: 'Hello everyone. We are Team OPD 2030. In 15 minutes, five of us will walk one patient through one hospital visit. Each of us will tell you the problem at our stage, the analysis we did, the tools we used, and the result.',
+  /* ---------------- INTRO (3 SLIDES) ---------------- */
+  { stage: -1, tag: 'Introduction', say: 'Hello everyone. In the next 15 minutes, we will share a real healthcare problem we studied, how CareFlow fixes it with AI agents, and walk one patient—Raghavan, 72—through all five stages live.',
     html: () => `<div class="sl center">
-      <div class="kick rv">OPD 2030</div>
-      <h1 class="mega rv" ${rv(.1)}>Fix the relay,<br><em>not the runners.</em></h1>
-      <p class="sub rv" ${rv(.25)}>CareFlow: AI agents that make a hospital outpatient (OPD) visit calm, fast and human.</p>
-      <div class="team rv" ${rv(.4)}>${STAGES.map(s => `<span style="--c:${s.color}">${s.who}<small>${s.name}</small></span>`).join('')}</div>
-      
+      <div class="kick rv">OPD 2030 · CareFlow</div>
+      <h1 class="mega rv" ${rv(.1)}>4 minutes of care.<br><em>90 minutes of waiting.</em></h1>
+      <p class="sub rv" ${rv(.25)}>CareFlow uses AI agents to give patients their time back—without changing how doctors work.</p>
+      <div class="team rv" ${rv(.4)}>${STAGES.map((s, i) => `<span style="--c:${s.color}">${i + 1} · ${s.name}</span>`).join('')}</div>
     </div>` },
 
-  /* ---------------- 1 DHANASHREE ---------------- */
-  { stage: 0, tag: 'Story · Background', say: 'Picture 9 AM in Chennai. Raghavan is 72, has a fever and feels dizzy. His daughter Divya carries a thick folder of old papers. The doctor needs 4 minutes. The visit will take over 90.',
+  { stage: -1, tag: 'Problem & Study', say: 'Indian hospitals do not have a medical skill problem—every desk runs fast on its own. We analyzed 1,000 outpatient visits and found a 4-minute doctor exam stretches into 97.7 minutes because patients carry paper from counter to counter, with 1 in 4 visits being exhausting senior cases.',
     html: () => `<div class="sl">
-      ${who('Dhanashree', 'Story · Business background')}
-      <h2 class="hh rv" ${rv(.1)}>4 minutes with the doctor.<br><em class="r">Over 90 minutes</em> in the hospital.</h2>
-      <p class="sub rv" ${rv(.2)}>Raghavan is 72. Fever, dizzy. His daughter Divya carries a folder of old papers.</p>
-      <div class="tl-bar">${BASE_SEG.map((s, i) => `<div class="${s[0] === 'Doctor exam' ? 'ex' : ''}" style="flex:${s[1]};--d:${.3 + i * .12}s" title="${s[0]}"></div>`).join('')}</div>
-      <div class="tl-leg rv" ${rv(1)}>${BASE_SEG.map(s => `<span class="${s[0] === 'Doctor exam' ? 'ex' : ''}">${s[0]} <b>${s[1]} min</b></span>`).join('')}</div>
-    </div>` },
-  { stage: 0, tag: 'Story · Problem statement', say: 'This is not a medical skill problem. Every desk runs fast on its own. The problem is the hand-off. The patient carries the baton, and the baton is paper. We studied 1,000 OPD visits to prove it.',
-    html: () => `<div class="sl">
-      ${who('Dhanashree', 'Story · Problem statement')}
-      <h2 class="hh rv" ${rv(.1)}>Every desk runs fast.<br><em>The patient carries the baton.</em></h2>
-      <div class="relay rv" ${rv(.25)}>
-        ${[['📱', 'Book'], ['🔳', 'Check-in'], ['🩺', 'Triage'], ['👨‍⚕️', 'Doctor'], ['💊', 'Pharmacy']].map((r, i, a) => `<div class="rn"><i>${r[0]}</i>${r[1]}</div>${i < a.length - 1 ? `<div class="rb"><span style="--d:${i * .45}s">📄</span></div>` : ''}`).join('')}
+      ${kick('Introduction', 'The Problem & Study We Made (n = 1,000 Visits)')}
+      <h2 class="hh rv" ${rv(.1)}>Every desk runs fast.<br><em class="r">Patients lose 94 minutes between them.</em></h2>
+      <div class="tl-bar">${BASE_SEG.map((s, i) => `<div class="${s[0] === 'Doctor exam' ? 'ex' : ''}" style="flex:${s[1]};--d:${.2 + i * .1}s" title="${s[0]}"></div>`).join('')}</div>
+      <div class="tl-leg rv" ${rv(.75)}>${BASE_SEG.map(s => `<span class="${s[0] === 'Doctor exam' ? 'ex' : ''}">${s[0]} <b>${s[1]}m</b></span>`).join('')}</div>
+      <div class="nums rv" ${rv(.9)}>
+        <div class="num"><b class="r">97.7<small style="font-size:.35em"> min</small></b><span>average visit for a 3.9m doctor exam</span></div>
+        <div class="num"><b class="a">1 in 4</b><span>visits are long senior cases (148m avg)</span></div>
+        <div class="num"><b class="r">21.6%</b><span>no-shows &amp; 15–20% pharmacy leakage</span></div>
       </div>
-      <div class="nums rv" ${rv(.5)}>
-        <div class="num"><b class="r">97.7<small style="font-size:.35em"> min</small></b><span>average visit, 1,000 OPD visits</span></div>
-        <div class="num"><b class="a">1 in 4</b><span>visits are long senior cases</span></div>
-        <div class="num"><b class="r">5.8%</b><span>leave without seeing a doctor</span></div>
-      </div>
-    </div>` },
-  { stage: 0, tag: 'Solution overview', say: 'Our answer is a team of AI agents. They book, check in, brief the doctor, read the paper pad and write the care plan. Look at the amber cards. A human signs every medical decision. Same doctors, same paper pad.',
-    html: () => { const sv = S.step; S.step = 0; const g = graphHTML(getGraph(), { mini: true }); S.step = sv;
-      return `<div class="sl">
-      ${who('Dhanashree', 'Proposed solution')}
-      <h2 class="hh rv" ${rv(.1)} style="max-width:none">One team of AI agents. <em>Humans sign every medical call.</em></h2>
-      <div class="gcard rv" ${rv(.3)}>${g}</div>
-      <div class="gleg rv" ${rv(.5)}>${Object.keys(TYPE_LABEL).filter(k => !['trigger', 'end'].includes(k)).map(k => `<span><i style="background:${TYPE_COLOR[k]}"></i>${TYPE_LABEL[k]}</span>`).join('')}</div>
-    </div>`; } },
-  { stage: 0, tag: 'Tools at a glance', say: 'Here is the whole toolbox in plain words. Analytics sorts patients. Language and vision agents speak Tamil or Hindi and read handwriting. A private AI inside the hospital checks doses. Rules handle stock and queues. And the doctor approves everything. Each of us will show you our part of it.',
-    html: () => `<div class="sl">
-      ${who('Dhanashree', 'Models, tools and technologies')}
-      <h2 class="hh rv" ${rv(.1)} style="max-width:none">Right tool for each job.<br><em>A human for every decision.</em></h2>
-      <div class="cards" style="--n:3">
-        ${tool('🎯', 'Patient Grouping (K-Means)', 'Sorts patients into three lanes.', T_ANA, .2)}
-        ${tool('🗣️', 'Language agent', 'Tamil, Hindi, English voice and chat.', T_AGENT, .3)}
-        ${tool('👁️', 'Vision reader', 'Turns the paper pad into a record.', T_AGENT, .4)}
-        ${tool('🔒', 'MedGemma, on-site', 'Checks doses. Data never leaves.', T_PRI, .5)}
-        ${tool('⚙️', 'Smart rules', 'Stock swaps, queues, reminders.', T_RULE, .6)}
-        ${tool('✍️', 'Doctor approval', 'Nothing reaches a patient unsigned.', T_HUM, .7)}
-      </div>
-    </div>` },
-  { stage: 0, tag: 'Analysis · Booking', say: 'We looked at when patients arrive and when they do not show up. Nearly half arrive between 9 and 11 in the morning, so the rush is built into booking. And no-shows climb steadily the further ahead the booking is: 12 percent same day, 37 percent a week ahead.',
-    html: () => `<div class="sl">
-      ${who('Dhanashree', 'Analysis · What 1,000 visits told us')}
-      <h2 class="hh rv" ${rv(.1)}>The rush and the no-shows<br><em>both start at booking.</em></h2>
-      <div class="two rv" ${rv(.2)}>
-        <div><h5>Patients arriving each hour<small>46% arrive between 9 and 11 AM</small></h5>
-          ${vbars([['8', 83], ['9', 153], ['10', 167], ['11', 140], ['12', 117], ['1', 93], ['2', 83], ['3', 88], ['4', 76]], 167, [1, 2, 3])}</div>
-        <div><h5>No-shows by how early we book<small>% of appointments missed</small></h5>
-          ${vbars([['Same day', 12], ['1 day', 11.3], ['2 days', 25.6], ['3 days', 28.4], ['5 days', 32.5], ['7 days', 36.6]], 36.6, 5)}</div>
-      </div>
-      <div class="ins rv" ${rv(.9)}>💡 Book far ahead and one in three walk away. So we remind them, in Tamil or Hindi, the day before.</div>
-    </div>` },
-  { stage: 0, tag: 'Tools · Booking', say: 'Here is what we used at booking. A language agent that talks in Tamil. A red-flag check for emergencies. K-Means to pick the senior slot. A reminder rule to stop no-shows. And a human coordinator one tap away. Let us show it live.',
-    html: () => `<div class="sl">
-      ${who('Dhanashree', 'Tools · Stage 1 Booking')}
-      <h2 class="hh rv" ${rv(.1)}>Five small tools.<br><em>One calm booking.</em></h2>
-      <div class="cards" style="--n:3">
-        ${tool('🗣️', 'Language agent', 'Books by voice or chat in Tamil, Hindi or English.', T_AGENT, .2)}
-        ${tool('🚨', 'Red-flag check', 'Chest pain or fainting goes to an ER nurse, not a slot.', T_RULE, .3)}
-        ${tool('🎯', 'Patient Grouping (K-Means)', 'Spots senior complex visits and gives a 15-minute slot.', T_ANA, .4)}
-        ${tool('🔔', 'Reminder service', 'Tamil reminder 24 hours before the visit.', T_RULE, .5)}
-        ${tool('🙋', 'Human fallback', 'One tap to a coordinator if Divya needs a person.', T_HUM, .6)}
-      </div>
-      ${demoBtn('Live Demo: Booking')}
-    </div>` },
-  { stage: 0, tag: 'Impact · Booking', say: 'The result at booking. No-shows halve, from 21.6 to 10.7 percent. Wrong-department visits fall from nearly 8 percent to under 2. Divya is booked, and the rush is spread out.',
-    html: () => `<div class="sl">
-      ${who('Dhanashree', 'Impact · Stage 1')}
-      <h2 class="hh rv" ${rv(.1)}>Book once, in Tamil or Hindi.<br><em>Nobody drops off.</em></h2>
-      <div class="mts" style="--n:3">
-        ${mt('Appointment no-shows', '21.6%', '10.7%', .25)}
-        ${mt('Sent to wrong department', '7.9%', '<2%', .4)}
-        ${mt('Rush hour', '46% at 9–11 AM', 'Spread out', .55)}
-      </div>
+      <p class="dnote rv" ${rv(1)}>Published Indian OPD evidence: <b>Datta (IJCM 2024, Kolkata, n=432)</b> observed a <b>98.6-min</b> mean wait—closely matching our 1,000-visit study.</p>
     </div>` },
 
-  /* ---------------- 2 SANDHYA ---------------- */
-  { stage: 1, tag: 'Story · Check-in', say: 'Thanks Dhanashree. Divya is booked. Now the gate. Not every visit is equal. In our 1,000 visits, one in four is a long, hard senior visit that takes almost two and a half hours.',
+  { stage: -1, tag: 'Our Vision', say: 'What if the hospital worked around the patient instead of the patient chasing the hospital? By combining AI, Agentic AI, and analytical models—while keeping doctors and nurses firmly in charge—we can transform this entire journey. Let us walk Raghavan, 72, and his daughter Divya through all five stages live and see both the patient experience and the hospital impact.',
     html: () => `<div class="sl">
-      ${who('Sandhya', 'Story · The queue at the gate')}
-      <h2 class="hh rv" ${rv(.1)}>Not every visit is equal.<br><em class="r">One in four is long and hard.</em></h2>
-      <div class="hbars">
-        ${bar('Quick follow-up', '41% of visits', 66.3 / 1.9, '66 min', CT, .2)}
-        ${bar('Standard visit', '35% of visits', 100.3 / 1.9, '100 min', CA, .35)}
-        ${bar('Senior complex', '24% of visits', 147.7 / 1.9, '148 min', CR, .5)}
-      </div>
-      <p class="dnote rv" ${rv(.9)}>Average time in the hospital today. Check-in alone takes <b>14.9 minutes</b>.</p>
-    </div>` },
-  { stage: 1, tag: 'Analysis · K-Means', say: 'We let the data sort the line. Patient Grouping (K-Means) on 1,000 visits, using age, medicines and visit type, finds three groups. Three lanes on one road. The senior group is 74 percent seniors with over four medicines each, and its worst waits reach 188 minutes.',
-    html: () => `<div class="sl">
-      ${who('Sandhya', 'Analysis · Grouping similar patients (K-Means)')}
-      <h2 class="hh rv" ${rv(.1)}>The data found<br><em>three lanes on one road.</em></h2>
-      <div class="cards" style="--n:3">
-        ${cd('⚡', 'Quick follow-up', 'Avg age 39 · 0.8 medicines<br>Worst wait 81 min', .2, `${tg('41% of visits', CT)}`)}
-        ${cd('🧭', 'Standard visit', 'Avg age 36 · 1.9 medicines<br>Worst wait 123 min', .35, `${tg('35% of visits', CA)}`)}
-        ${cd('♿', 'Senior complex', 'Avg age 66 · 4.3 medicines<br>Worst wait 188 min', .5, `${tg('24% of visits', CR)}`)}
-      </div>
-      <div class="ins r rv" ${rv(.8)}>📍 Same doctors, same exam time (3.9 min). The difference is paperwork and waiting: senior paperwork is 9.8 min, quick is 3.7.</div>
-    </div>` },
-  { stage: 1, tag: 'Tools · Check-in', say: 'Here is what we used. A QR visit pass, so there is no form and no counter. A live wait estimator. The Patient Grouping (K-Means) sends each patient to the right lane. A gate concierge with a wheelchair is alerted before arrival. Let us show it live.',
-    html: () => `<div class="sl">
-      ${who('Sandhya', 'Tools · Stage 2 Check-in')}
-      <h2 class="hh rv" ${rv(.1)}>Scan once.<br><em>The lane is already chosen.</em></h2>
-      <div class="cards" style="--n:3">
-        ${tool('🔳', 'QR visit pass', 'Replaces the form and the counter. Verified in 1.2 seconds.', T_RULE, .2)}
-        ${tool('🎯', 'Lane router', 'K-Means result decides quick, standard or senior lane.', T_ANA, .3)}
-        ${tool('⏱️', 'Live wait estimator', 'Shows Divya her real wait: about 2 minutes, not 38.', T_RULE, .4)}
-        ${tool('🤝', 'Caregiver consent', 'Divya can check in, pay and see reports for her father.', T_RULE, .5)}
-        ${tool('♿', 'Gate concierge', 'A person with a wheelchair is alerted before arrival.', T_HUM, .6)}
-      </div>
-      ${demoBtn('Live Demo: Check-In')}
-    </div>` },
-  { stage: 1, tag: 'Impact · Check-in', say: 'The result. Check-in drops from 15 minutes to under two and a half. Almost nobody leaves without seeing a doctor. And a senior visit loses 72 minutes. Raghavan now rolls straight to triage.',
-    html: () => `<div class="sl">
-      ${who('Sandhya', 'Impact · Stage 2')}
-      <h2 class="hh rv" ${rv(.1)}>Scan once.<br><em>Skip the line.</em></h2>
-      <div class="mts" style="--n:3">
-        ${mt('Check-in wait', '14.9 min', '2.3', .25, ' min')}
-        ${mt('Left without being seen', '5.8%', '<1%', .4)}
-        ${mt('Senior visit, start to end', '148 min', '76', .55, ' min')}
-      </div>
-    </div>` },
-
-  /* ---------------- 3 JAHNAVI ---------------- */
-  { stage: 2, tag: 'Story · Triage', say: 'Thanks Sandhya. Raghavan reaches triage. Here is a risk nobody sees. For seniors, 27 in 100 visits start without a complete medicine list. Dad takes four pills. Nobody knows which. And most caregivers want to speak Tamil or Hindi or Hindi.',
-    html: () => `<div class="sl">
-      ${who('Jahnavi', 'Story · The hidden risk')}
-      <h2 class="hh rv" ${rv(.1)}>Dad takes four pills.<br><em class="r">Nobody knows which ones.</em></h2>
-      <div class="nums">
-        <div class="num rv" ${rv(.25)}><b class="r">26.7%</b><span>senior visits with medicine history missing</span></div>
-        <div class="num rv" ${rv(.4)}><b class="a">56.8%</b><span>caregivers prefer Tamil or Hindi</span></div>
-        <div class="num rv" ${rv(.55)}><b class="r">2 min</b><span>spent re-asking history in the cabin</span></div>
-      </div>
-    </div>` },
-  { stage: 2, tag: 'Analysis · Safety gap', say: 'We compared seniors with everyone else. Seniors are 2.9 times more likely to arrive with their medicine history missing. Four in ten need a wheelchair. They take more than twice the medicines. And we looked at language: over half of caregivers prefer Tamil or Hindi or Hindi, so local languages must be the default.',
-    html: () => `<div class="sl">
-      ${who('Jahnavi', 'Analysis · Seniors vs everyone else')}
-      <h2 class="hh rv" ${rv(.1)}>Seniors are <em class="r">2.9× more likely</em><br>to arrive with missing medicines.</h2>
-      <div class="two">
-        <div>
-          <h5>Seniors (60+) vs under 60<small>Share of visits</small></h5>
-          <div class="hbars">
-            ${pair('Medicine history missing', '', 26.7 / .35, '26.7% seniors', 9.2 / .35, '9.2% others', .2)}
-            ${pair('Need a wheelchair', '', 43.5 / .5, '43.5% seniors', 1, '0%', .35)}
-            ${pair('Active medicines', 'average per visit', 3.4 / 4.5 * 100, '3.4 seniors', 1.5 / 4.5 * 100, '1.5 others', .5)}
+      ${kick('Introduction', 'A Better Way Forward')}
+      <div class="story-grid">
+        <div class="story-copy">
+          <h2 class="hh rv" ${rv(.1)}>What if the hospital worked<br><em>around the patient?</em></h2>
+          <p class="sub rv" ${rv(.2)}>With <b>AI</b>, <b>Agentic AI</b>, and <b>Analytical Models</b> working quietly behind the scenes—and humans in charge—we turn a 97-minute maze into a calm, connected journey.</p>
+          <div class="cards" style="--n:3;margin-top:.5vh">
+            ${cd('🤖', 'Agentic AI', 'Thinks and acts ahead of every handoff.', .3)}
+            ${cd('📊', 'Analytics', 'Spots delays and risks before they hit.', .4)}
+            ${cd('❤️', 'Human Care', 'Doctors stay focused; families feel safe.', .5)}
           </div>
+          <div class="ins rv" ${rv(.65)}>✨ <b>Next:</b> Follow <b>Raghavan (72) &amp; Divya</b> live—stage by stage, from both the <b>Patient</b> and <b>Hospital</b> lens.</div>
         </div>
-        <div>
-          <h5>Caregiver language<small>What families prefer to speak</small></h5>
-          <div class="hbars">
-            ${bar('Tamil', '568 visits', 56.8 / .6, '56.8%', CT, .3)}
-            ${bar('English', '339 visits', 33.9 / .6, '33.9%', CB, .45)}
-            ${bar('Hindi / Telugu', '93 visits', 9.3 / .6, '9.3%', CV, .6)}
-          </div>
-        </div>
-      </div>
-    </div>` },
-  { stage: 2, tag: 'Tools · Triage', say: 'So we used four tools. A Tamil & Hindi first interface for the nurse, with tap buttons instead of typing. A medicine-history agent that pulls the daily pills before the patient reaches triage. A risk rule that flags high blood pressure plus fever plus age. And a priority flag that lands on the doctor screen. Let us show it live.',
-    html: () => `<div class="sl">
-      ${who('Jahnavi', 'Tools · Stage 3 Triage and safety')}
-      <h2 class="hh rv" ${rv(.1)}>Tell us once.<br><em>It travels ahead of the patient.</em></h2>
-      <div class="cards" style="--n:3">
-        ${tool('🗣️', 'Tamil & Hindi first screens', 'Tap buttons, not typing. Tamil, Hindi or English.', T_AGENT, .2)}
-        ${tool('💊', 'Medicine-history agent', 'Pulls the daily pills from past records before triage.', T_AGENT, .3)}
-        ${tool('⚠️', 'Risk rule', 'High BP plus fever plus age flags the patient as priority.', T_RULE, .4)}
-        ${tool('📋', '15-second brief', 'Symptoms, vitals and pills on the doctor screen.', T_AGENT, .5)}
-        ${tool('🩺', 'Triage nurse', 'Confirms vitals. Humans stay in charge.', T_HUM, .6)}
-      </div>
-      ${demoBtn('Live Demo: Triage')}
-    </div>` },
-  { stage: 2, tag: 'Impact · Safety', say: 'The result. Missing medicine history falls from 27 percent to under 5. The doctor stops re-asking, saving about a minute and a half. Medicine accuracy goes above 95 percent. And Raghavan flows straight to the cabin.',
-    html: () => `<div class="sl">
-      ${who('Jahnavi', 'Impact · Stage 3')}
-      <h2 class="hh rv" ${rv(.1)}>Tell us once.<br><em>Never twice.</em></h2>
-      <div class="mts" style="--n:4">
-        ${mt('Medicine history missing', '26.7%', '<5%', .25)}
-        ${mt('History re-asked in cabin', '2 min', '30', .4, ' sec')}
-        ${mt('Medicine accuracy', '~75%', '95%+', .55)}
-        ${mt('Triage time', '4.6 min', '3.3', .7, ' min')}
+        ${photo('intro_journey.jpg', 'A calm, connected outpatient journey—let us see how it works', .25)}
       </div>
     </div>` },
 
-  /* ---------------- 4 VIGNESH ---------------- */
-  { stage: 3, tag: 'Story · Doctor cabin', say: 'Thanks Jahnavi. Now the doctor cabin. In Indian hospitals only 24 percent of doctors type into a computer. They prefer paper. So paperwork takes almost 6 minutes, longer than the 4-minute exam. Written prescriptions carry about a 3 to 4 percent error rate.',
+  /* ---------------- STAGE 1: BOOKING ---------------- */
+  { stage: 0, tag: 'Stage 1 · Problem Today', say: 'Picture 9 AM in Chennai. Raghavan is 72, has a fever, and feels dizzy. His daughter Divya tries to book an appointment—and hits long English forms and confusing menus. For the hospital, nearly half of patients pile into 9 to 11 AM, and over 1 in 5 booked slots turn into no-shows.',
     html: () => `<div class="sl">
-      ${who('Vignesh', 'Story · Inside the cabin')}
-      <h2 class="hh rv" ${rv(.1)}>More time on paper<br><em class="r">than on the patient.</em></h2>
-      <div class="hbars">
-        ${bar('Doctor exam', 'protected', 3.9 / 9.8 * 100, '3.9 min', CT, .2)}
-        ${bar('Cabin paperwork', 'average visit', 5.9 / 9.8 * 100, '5.9 min', CR, .35)}
-        ${bar('Paperwork, seniors', 'the hardest case', 100, '9.8 min', CR, .5)}
-      </div>
-      <div class="nums rv" ${rv(.8)}><div class="num"><b class="a">24%</b><span>of doctors type into a computer</span></div><div class="num"><b class="r">3.7%</b><span>prescription error rate</span></div></div>
-    </div>` },
-  { stage: 3, tag: 'Analysis · Paperwork and outbreaks', say: 'We split the cabin visit in two: exam and paperwork. The exam is 3.9 minutes for everyone, and we protect it. The paperwork is what grows, up to 9.8 minutes for seniors. We also mapped where patients live. A quarter of all visits come from one pincode, 600045, and it shows a dengue cluster. That is an early warning we can give the doctor.',
-    html: () => `<div class="sl">
-      ${who('Vignesh', 'Analysis · Exam vs paperwork, and where patients live')}
-      <h2 class="hh rv" ${rv(.1)}>The exam never changes.<br><em>The paperwork does.</em></h2>
-      <div class="two">
-        <div>
-          <h5>Cabin paperwork, before → after<small>Minutes per visit. The 3.9 min exam stays the same.</small></h5>
-          <div class="hbars">
-            ${pair('Quick follow-up', '', 3.7 / 9.8 * 100, '3.7 min', 1.4 / 9.8 * 100, '1.4', .2)}
-            ${pair('Standard visit', '', 5.8 / 9.8 * 100, '5.8 min', 2.2 / 9.8 * 100, '2.2', .35)}
-            ${pair('Senior complex', '', 100, '9.8 min', 3.7 / 9.8 * 100, '3.7', .5)}
-          </div>
+      ${stageKick(1, 'Booking · The Problem Today')}
+      <div class="story-grid">
+        <div class="story-copy">
+          <h2 class="hh rv" ${rv(.1)}>The frustration starts <em class="r">at home.</em></h2>
+          ${dual('Patient View (Divya & Raghavan)', [
+            'Long, confusing English booking forms & phone menus',
+            'Hard to pick the right department or request a wheelchair',
+            'Over 30% give up mid-booking or just walk in'
+          ], 'Hospital View (Revenue & Operations)', [
+            '<b>21.6% no-show rate</b> (jumps to <b>36.6%</b> when booked 7 days ahead)',
+            '<b>46%</b> of patients pile into 9–11 AM rush hours',
+            '<b>7.9%</b> book the wrong specialty, wasting doctor slots'
+          ], 'prob', .2)}
         </div>
-        <div>
-          <h5>Where patients live<small>Pincode analysis</small></h5>
-          <div class="nums"><div class="num rv" ${rv(.5)}><b class="r">25.8%</b><span>of visits from pincode 600045</span></div></div>
-          <div class="ins r rv" ${rv(.8)} style="margin-top:2vh">🦟 Dengue cluster found. Doctor gets an alert and a ready test order.</div>
-        </div>
+        ${photo('booking_home.jpg', 'Divya struggles with long English forms while caring for her father')}
       </div>
     </div>` },
-  { stage: 3, tag: 'Tools · Cabin and lab', say: 'We did not force the doctor onto a keyboard. He writes on his usual pad. The nurse snaps one photo. A vision reader turns it into a prescription. Live pharmacy stock is checked, a private AI inside the hospital checks the dose for a 72-year-old, and the doctor taps approve. When the lab result returns, the doctor updates the medicines remotely. Let us show it live.',
+
+  { stage: 0, tag: 'Stage 1 · CareFlow Solution', say: 'With CareFlow, Divya speaks in Tamil or Hindi for 30 seconds. The AI books the right doctor, reserves a wheelchair, and sends a 24-hour reminder. For the hospital, no-shows drop in half and booking conversion rises. Let us see both Divya and Front Desk Admin live.',
     html: () => `<div class="sl">
-      ${who('Vignesh', 'Tools · Stage 4 Doctor and lab')}
-      <h2 class="hh rv" ${rv(.1)}>The doctor keeps his pad.<br><em>The system does the typing.</em></h2>
-      <div class="cards" style="--n:3">
-        ${tool('👁️', 'Vision reader', 'One photo of the pad becomes a structured prescription.', T_AGENT, .2)}
-        ${tool('📦', 'Live stock check', 'Out of stock? One tap swaps to a generic.', T_RULE, .3)}
-        ${tool('🔒', 'MedGemma, on-site', 'Dose check for age 72. Patient data never leaves the hospital.', T_PRI, .4)}
-        ${tool('🏛️', 'Outbreak report', 'Positive dengue result prepares the area health report automatically.', T_RULE, .5)}
-        ${tool('✍️', 'Doctor sign-off', 'Doctor approves in one tap. Always required.', T_HUM, .6)}
+      ${stageKick(1, 'Booking · CareFlow Solution')}
+      <div class="story-grid">
+        <div class="story-copy">
+          <h2 class="hh rv" ${rv(.1)}>Book by voice in Tamil or Hindi.<br><em>The hospital prepares before they leave.</em></h2>
+          ${dual('Patient Experience (Safe & Transparent)', [
+            '30-sec Tamil &amp; Hindi voice booking—no autonomous diagnosis; uncertain cases go to a nurse',
+            'If doctor is <b>10/10 full</b>: transparent 3-option choice (same-day peer, waitlist, or coordinator—never auto-switched)',
+            'Wheelchair pre-booked &amp; 24h reminder with 1-tap reschedule'
+          ], 'Hospital Value, Conversion & Revenue', [
+            'No-shows cut <b>21.6% → 10.7%</b> <i>(Oikonomidi, JAMIA 2023)</i>; wrong routing <b>7.9% → &lt;2%</b>',
+            'Autonomous admin: auto-releases cancelled slots &amp; tracks <b>Booking → Visit conversion</b> (12-wk pilot: −30% drop-off, 100% mobility handoff)',
+            '<b>Optional Express Assistance:</b> opt-in paid human concierge (fee disclosed upfront, no clinical priority)'
+          ], 'sol', .2)}
+          ${demoBtn('Live Demo: Booking')}
+        </div>
+        ${photo('booking_calm.jpg', 'Calm 30-second voice booking at home—zero forms')}
       </div>
+    </div>` },
+
+  /* ---------------- STAGE 2: CHECK-IN & WAYFINDING ---------------- */
+  { stage: 1, tag: 'Stage 2 · Problem Today', say: 'Divya and Raghavan arrive at the hospital gate. Today, a 72-year-old in a wheelchair waits 15 minutes at registration, unsure where to sit, where the restroom is, or which corridor leads to the doctor. Because all queues mix together, 1 in 4 senior visits stretch to 148 minutes.',
+    html: () => `<div class="sl">
+      ${stageKick(2, 'Check-In · The Problem Today')}
+      <div class="story-grid">
+        <div class="story-copy">
+          <h2 class="hh rv" ${rv(.1)}>Crowded lobby. <em class="r">Lost on arrival.</em></h2>
+          ${dual('Patient View (Feeling Unsure)', [
+            '<b>14.9 min</b> standing in registration lines with paper forms',
+            'No clear guidance to restrooms, canteen, lounge, or doctor room',
+            'Dizzy seniors wait in the same queue as quick 5-minute refills'
+          ], 'Hospital View (Queue Bottleneck)', [
+            '<b>5.8% walk out unseen</b> (lost revenue & trust)',
+            '<b>1 in 4 visits</b> are complex seniors averaging <b>148 min</b>',
+            'Front desk staff overwhelmed by repetitive entry & directions'
+          ], 'prob', .2)}
+        </div>
+        ${photo('raghavan_waiting.jpg', 'Seniors in wheelchairs wait in mixed queues with zero orientation')}
+      </div>
+    </div>` },
+
+  { stage: 1, tag: 'Stage 2 · CareFlow Solution', say: 'At Gate 1, Divya scans one QR code. Instantly she feels secure: a wheelchair concierge greets them, and a live hospital map appears on her phone and the lobby kiosk—showing the doctor room, senior lounge, accessible restrooms, canteen, and help desk. Behind the scenes, K-Means routes patients into 3 lanes.',
+    html: () => `<div class="sl">
+      ${stageKick(2, 'Check-In · CareFlow Solution')}
+      <div class="story-grid">
+        <div class="story-copy">
+          <h2 class="hh rv" ${rv(.1)}>Scan once. Feel safe.<br><em>Live map + 3 smart lanes.</em></h2>
+          ${dual('Patient Experience (Safe & Guided)', [
+            '1-second QR check-in—zero registration desk',
+            '<b>Live Hospital Map</b> on phone & kiosk: Doctor Room, Lounge, Restroom, Canteen &amp; Help Desk',
+            'Wheelchair dispatched at Gate 1 before they step in'
+          ], 'Hospital Value (K-Means 3 Lanes)', [
+            'Check-in wait slashed: <b>14.9m → 2.3m</b>',
+            'Walk-outs virtually eliminated: <b>5.8% → &lt;1%</b>',
+            'Senior visits cut nearly in half: <b>148m → 76m</b>'
+          ], 'sol', .2)}
+          ${demoBtn('Live Demo: Gate Check-In & Live Map')}
+        </div>
+        ${photo('gate_checkin.jpg', 'Instant QR check-in, wheelchair welcome & guided navigation')}
+      </div>
+    </div>` },
+
+  /* ---------------- STAGE 3: TRIAGE & SAFETY ---------------- */
+  { stage: 2, tag: 'Stage 3 · Problem Today', say: 'At triage, Divya is asked to repeat her father symptoms all over again while digging through a thick folder of old prescriptions. Our 1,000-visit analysis shows 26.7% of seniors arrive with missing medicine lists—nearly three times higher than younger patients—and over half of caregivers prefer Tamil or Hindi.',
+    html: () => `<div class="sl">
+      ${stageKick(3, 'Triage · The Problem Today')}
+      <div class="story-grid">
+        <div class="story-copy">
+          <h2 class="hh rv" ${rv(.1)}>Repeating history. <em class="r">Missing daily pills.</em></h2>
+          ${dual('Patient View (Stress & Repetition)', [
+            'Forced to repeat symptoms and carry thick plastic folders',
+            'Easy to forget daily BP or diabetes pills when stressed',
+            '<b>56.8%</b> of caregivers prefer Tamil or Hindi over English'
+          ], 'Hospital View (Clinical Risk)', [
+            '<b>26.7%</b> of senior visits miss medicine history (<b>2.9×</b> higher)',
+            '<b>2 full minutes</b> wasted re-asking history inside the doctor cabin',
+            'High-risk vitals (fever + high BP) spotted late'
+          ], 'prob', .2)}
+        </div>
+        ${photo('triage_folder.jpg', 'Digging through messy folders to recall daily medications at triage')}
+      </div>
+    </div>` },
+
+  { stage: 2, tag: 'Stage 3 · CareFlow Solution', say: 'With CareFlow, Divya tells us once—never twice. The triage nurse sees home symptoms and Raghavan daily BP pill pre-loaded in Tamil or Hindi, logs vitals in one tap, and pushes a 15-second brief straight to Dr. Arvind desk before the door opens.',
+    html: () => `<div class="sl">
+      ${stageKick(3, 'Triage · CareFlow Solution')}
+      <div class="story-grid">
+        <div class="story-copy">
+          <h2 class="hh rv" ${rv(.1)}>Tell us once.<br><em>The doctor knows before the door opens.</em></h2>
+          ${dual('Patient Experience', [
+            'Zero repeat questioning—home intake flows right into triage',
+            'Comfortable Tamil &amp; Hindi interaction with the nurse',
+            'High-risk fever + BP combo flagged immediately for safety'
+          ], 'Hospital Value & Safety', [
+            'Missing senior medicine history drops: <b>26.7% → &lt;5%</b>',
+            'Medication accuracy rises: <b>75% → 95%+</b>',
+            'Cabin history re-check cut: <b>2 min → 30 sec</b>'
+          ], 'sol', .2)}
+          ${demoBtn('Live Demo: Triage')}
+        </div>
+        ${photo('triage_calm.jpg', '1-tap vitals & pre-loaded history—no paper folders needed')}
+      </div>
+    </div>` },
+
+  /* ---------------- STAGE 4: DOCTOR CABIN & LAB ---------------- */
+  { stage: 3, tag: 'Stage 4 · Problem Today', say: 'Inside the doctor cabin, only 24% of Indian doctors type into computers—they prefer paper pads. So paperwork eats 5.9 minutes on average, and 9.8 minutes for seniors—more than twice the 4-minute exam. And when lab results come back positive, seniors are forced into a second waiting line.',
+    html: () => `<div class="sl">
+      ${stageKick(4, 'Doctor & Lab · The Problem Today')}
+      <div class="story-grid">
+        <div class="story-copy">
+          <h2 class="hh rv" ${rv(.1)}>More time on paper <em class="r">than on the patient.</em></h2>
+          ${dual('Patient View (Rushed & Repeat Lines)', [
+            'Less eye contact when doctors battle computer screens',
+            'Risk of handwriting mistakes or wrong doses for seniors',
+            'Forced back into a <b>second queue</b> after lab results arrive'
+          ], 'Hospital View (Capacity Lost)', [
+            'Paperwork eats <b>5.9 min</b> (<b>9.8 min</b> for seniors) vs 3.9m exam',
+            '<b>3.7%</b> manual prescription error rate',
+            'Local outbreaks (<b>25.8%</b> visits from Pincode 600045) spotted late'
+          ], 'prob', .2)}
+        </div>
+        ${photo('doctor_paperpad.jpg', 'Doctors want eye contact & paper pads—not slow keyboards')}
+      </div>
+    </div>` },
+
+  { stage: 3, tag: 'Stage 4 · CareFlow Solution & Rollout', say: 'Dr. Arvind keeps his paper pad and full eye contact. Nurse Meera snaps one photo—our AI reads it, swaps out-of-stock brands, runs a private dose check inside the hospital, and Dr. Arvind approves in one tap. Later, positive lab results update medicines remotely. And it plugs right into existing hospital software.',
+    html: () => `<div class="sl">
+      ${stageKick(4, 'Doctor & Lab · Solution & Plug-In Framework')}
+      <h2 class="hh rv" ${rv(.1)}>Same paper pad. Zero typing.<br><em>Plugs right into existing software.</em></h2>
+      ${dual('Patient Experience', [
+        '100% eye contact—the <b>3.9-min exam is never rushed</b>',
+        'Private on-site AI catches safer starter doses for age 72',
+        'Lab results update medicines remotely—<b>zero second queue</b>'
+      ], 'Hospital Value & Implementation', [
+        'Paperwork cut 62% (<b>5.9m → 2.2m</b>); Rx errors <b>3.7% → &lt;0.5%</b>',
+        'Unlocks <b>+35 extra OPD visits/day (+₹63 Lakh/yr)</b>',
+        '<b>Zero rip-and-replace:</b> 12-week supervised pilot (audit log &amp; rollback) → Extend → Scale'
+      ], 'sol', .2)}
       ${demoBtn('Live Demo: Doctor & Lab')}
     </div>` },
-  { stage: 3, tag: 'Implementation framework', say: 'How does a hospital adopt this? It plugs in. Patients and staff use our agents on top, and the hospital software underneath stays exactly as it is. We propose three steps: pilot in one OPD wing, extend to all OPDs and pharmacy, then tune with doctor feedback. Setup costs 26 lakh rupees.',
+
+  /* ---------------- STAGE 5: PHARMACY, HOME & ROI ---------------- */
+  { stage: 4, tag: 'Stage 5 · Problem Today', say: 'The last mile is where hospitals lose 15 to 20% of pharmacy sales. Exhausted families face a 20-minute pharmacy line, get turned away for out-of-stock brands—cutting capture to 47.5%—and go home anxious, forgetting half the verbal instructions.',
     html: () => `<div class="sl">
-      ${who('Vignesh', 'Implementation framework')}
-      <h2 class="hh rv" ${rv(.1)}>It plugs in.<br><em>Nothing gets ripped out.</em></h2>
-      <div class="layers">
-        <div class="ly top" ${rv(.2)}><b>People</b><span>Patient</span><span>Nurse</span><span>Doctor (paper pad)</span><span>Pharmacist</span></div>
-        <div class="ly mid" ${rv(.35)}><b>CareFlow agents</b><span>Booking</span><span>Brief</span><span>Pad reader</span><span>Safety check</span><span>Care plan</span></div>
-        <div class="ly bot" ${rv(.5)}><b>Hospital software</b><span>Patient records</span><span>Lab</span><span>Pharmacy stock</span></div>
-      </div>
-      <div class="ph"><div ${rv(.7)}><b>1 · Pilot</b><span>One OPD wing</span></div><div ${rv(.8)}><b>2 · Extend</b><span>All OPDs and pharmacy</span></div><div ${rv(.9)}><b>3 · Tune</b><span>Doctor feedback, new languages</span></div></div>
-      <p class="dnote rv" ${rv(1)}><b>₹26 lakh</b> setup · <b>₹9 lakh</b> a year to run</p>
-    </div>` },
-  { stage: 3, tag: 'Impact · Cabin', say: 'The result. Paperwork falls from 5.9 to 2.2 minutes, and the 4-minute exam stays fully protected. Prescription errors fall from 3.7 percent to under half a percent. That frees up about 35 visits a day. In rupees, 63 lakh a year.',
-    html: () => `<div class="sl">
-      ${who('Vignesh', 'Impact · Stage 4')}
-      <h2 class="hh rv" ${rv(.1)}>Same pad. Same doctor.<br><em>Half the paperwork.</em></h2>
-      <div class="mts" style="--n:4">
-        ${mt('Cabin paperwork', '5.9 min', '2.2', .25, ' min')}
-        ${mt('Prescription errors', '3.7%', '<0.5%', .4)}
-        ${mt('Exam time', 'never cut', '3.9', .55, ' min kept')}
-        ${mt('Extra visits a day', '', '+35', .7, ' = ₹63L / yr')}
+      ${stageKick(5, 'Pharmacy & Home · The Problem Today')}
+      <div class="story-grid">
+        <div class="story-copy">
+          <h2 class="hh rv" ${rv(.1)}>Exhausted at the counter. <em class="r">Anxious at home.</em></h2>
+          ${dual('Patient View (Fatigue & Fear)', [
+            '<b>20.7-min</b> pharmacy queue at the end of a long visit',
+            'Turned away for out-of-stock brands—hunting outside shops',
+            'Forget verbal instructions & panic if a lab test turns positive'
+          ], 'Hospital View (Revenue Leakage)', [
+            '<b>15–20%</b> of pharmacy revenue walks out the door',
+            'Stock-outs slash capture from <b>86.2% → 47.5%</b> (28m wait)',
+            'Low patient satisfaction (<b>3.04 / 5</b>) hurts repeat visits'
+          ], 'prob', .2)}
+        </div>
+        ${photo('pharmacy_queue.jpg', 'Long pharmacy queues drive families away & leak hospital revenue')}
       </div>
     </div>` },
 
-  /* ---------------- 5 ASHISH ---------------- */
-  { stage: 4, tag: 'Story · Pharmacy', say: 'Thanks Vignesh. The last mile. This is where hospitals lose 15 to 20 percent of pharmacy sales. Tired patients wait 20 minutes, and are turned away for out-of-stock brands.',
+  { stage: 4, tag: 'Stage 5 · CareFlow Solution', say: 'With CareFlow, stock is swapped inside the cabin, so the order goes straight to Senior Counter P-14. Divya picks up a pre-packed bag in 2 minutes while Dad stays seated, and receives a calm Tamil and Hindi WhatsApp care plan with a Day-3 nurse check-in.',
     html: () => `<div class="sl">
-      ${who('Ashish', 'Story · The last mile')}
-      <h2 class="hh rv" ${rv(.1)}>The last mile<br><em class="r">loses patients and sales.</em></h2>
-      <div class="nums">
-        <div class="num rv" ${rv(.25)}><b class="r">20.7 min</b><span>average pharmacy wait</span></div>
-        <div class="num rv" ${rv(.4)}><b class="r">47.5%</b><span>of sales kept when the brand is out of stock</span></div>
-        <div class="num rv" ${rv(.55)}><b class="a">15–20%</b><span>pharmacy sales lost to leakage</span></div>
-      </div>
-    </div>` },
-  { stage: 4, tag: 'Analysis · Stock-outs', say: 'We split pharmacy demand by stock. When the brand is in stock, we keep 86 percent of sales. When it is out, only 47. Those customers also wait 28 minutes instead of 20. With an in-cabin swap, stock-out capture recovers to 82 percent, a 35 point gain, which is the biggest single lever in the whole pharmacy stage.',
-    html: () => `<div class="sl">
-      ${who('Ashish', 'Analysis · Why sales walk out')}
-      <h2 class="hh rv" ${rv(.1)}>A stock-out costs us<br><em class="r">half of the sale.</em></h2>
-      <div class="two">
-        <div>
-          <h5>Share of prescriptions bought here<small>Before → after in-cabin swap</small></h5>
-          <div class="hbars">
-            ${pair('Brand in stock', '920 visits', 86.2, '86.2%', 95.5, '95.5%', .2)}
-            ${pair('Brand out of stock', '80 visits', 47.5, '47.5%', 82.5, '82.5%', .4)}
-          </div>
+      ${stageKick(5, 'Pharmacy & Home · CareFlow Solution')}
+      <div class="story-grid">
+        <div class="story-copy">
+          <h2 class="hh rv" ${rv(.1)}>Pre-packed in 2 minutes.<br><em>Calm recovery in Tamil &amp; Hindi.</em></h2>
+          ${dual('Patient Experience', [
+            'Pre-packed at Senior Counter #P-14 in <b>2 min</b> while Dad stays seated',
+            'One unified UPI bill—no running between billing &amp; pharmacy',
+            'Tamil &amp; Hindi WhatsApp plan: <i>“96% recover in 5–7 days”</i> + Day-3 check-in'
+          ], 'Hospital Value & Revenue', [
+            'Stock-out capture recovers: <b>47.5% → 82.5%</b> (+35 pp)',
+            'Overall in-house pharmacy capture lifts: <b>83.1% → 94.5%</b>',
+            'Recovers <b>+₹52.5 Lakh/yr</b> in retained pharmacy sales'
+          ], 'sol', .2)}
+          ${demoBtn('Live Demo: Pharmacy & Home')}
         </div>
-        <div>
-          <h5>Average pharmacy wait<small>Minutes</small></h5>
-          <div class="hbars">
-            ${bar('In stock', '', 20.1 / .3, '20.1 min', CT, .3)}
-            ${bar('Out of stock', '', 28 / .3, '28.0 min', CR, .45)}
-          </div>
-        </div>
+        ${photo('pharmacy_pickup.jpg', 'Pre-packed bag in 2 minutes while Dad rests comfortably')}
       </div>
-      <div class="ins rv" ${rv(.9)}>💡 Fix the stock-out inside the cabin, and the sale stays: +35 percentage points.</div>
     </div>` },
-  { stage: 4, tag: 'Tools · Pharmacy and home', say: 'Here is what we used. A routing rule that sends the signed prescription straight to the senior counter. The stock-swap rule, done in the cabin. A care-plan agent that sends Tamil, Hindi & English instructions on WhatsApp. A recovery-insight analysis from our own data: 96 percent of similar cases recover in 5 to 7 days. And one bill, one UPI tap. Let us show it live.',
+
+  { stage: 4, tag: 'End-to-End Impact', say: 'Put all five stages together. Every single patient gets 47 minutes of their life back—dropping total hospital time from 97.7 minutes to 50.5 minutes, while keeping the 3.9-minute doctor exam 100% protected.',
     html: () => `<div class="sl">
-      ${who('Ashish', 'Tools · Stage 5 Pharmacy and reassurance')}
-      <h2 class="hh rv" ${rv(.1)}>Packed before she arrives.<br><em>Calm when she gets home.</em></h2>
-      <div class="cards" style="--n:3">
-        ${tool('📦', 'Counter routing', 'Signed prescription goes straight to senior counter P-14.', T_RULE, .2)}
-        ${tool('🔁', 'Stock swap', 'Done in the cabin, so the sale is never lost.', T_RULE, .3)}
-        ${tool('💬', 'Care-plan agent', 'Tamil, Hindi & English plan on WhatsApp: pills, warning signs, review date.', T_AGENT, .4)}
-        ${tool('📊', 'Recovery insight', '“96% of similar cases recover in 5–7 days.” Calm, not scary.', T_ANA, .5)}
-        ${tool('🧾', 'One bill, one tap', 'Consultation and medicines in one UPI payment.', T_RULE, .6)}
-      </div>
-      ${demoBtn('Live Demo: Pharmacy & Home')}
-    </div>` },
-  { stage: 4, tag: 'Impact · Time', say: 'Now put every stage together. Each patient gets 47 minutes back. Check-in, queue, paperwork and pharmacy all shrink. Total time in hospital goes from about 98 minutes to about 50.',
-    html: () => `<div class="sl">
-      ${who('Ashish', 'Expected business impact')}
+      ${stageKick(5, 'End-to-End Impact · Time Given Back')}
       <h2 class="hh rv" ${rv(.1)}>47 minutes given back<br><em>to every patient.</em></h2>
       <div class="hbars">
         ${BASE_SEG.filter(s => s[0] !== 'Doctor exam').map((s, i) => {
           const to = { 'Check-in': 2.3, 'Lobby queue': 35.4, 'Triage': 3.3, 'Paperwork': 2.2, 'Pharmacy': 3.4 }[s[0]];
-          return bar(s[0], `${s[1]} → ${to} min`, s[1] / 47.7 * 100, `−${(s[1] - to).toFixed(1)} min`, CT, .2 + i * .12);
+          return bar(s[0], `${s[1]} → ${to} min`, s[1] / 47.7 * 100, `−${(s[1] - to).toFixed(1)} min`, CT, .2 + i * .1);
         }).join('')}
       </div>
-      <div class="nums rv" ${rv(1)}><div class="num"><b class="t">97.7 → 50.5</b><span>minutes, start to finish (−48%)</span></div></div>
+      <div class="nums rv" ${rv(.8)}><div class="num"><b class="t">97.7 → 50.5 min</b><span>start to finish (−48% faster, 3.9m doctor exam untouched)</span></div></div>
     </div>` },
-  { stage: 4, tag: 'Impact · Value', say: 'And the money. It costs 26 lakh to set up and 9 lakh a year to run. It returns 78 lakh 75 thousand rupees a year in net gain. It pays back in four and a half months. Patient satisfaction rises from 3 to 4.35 out of 5.',
+
+  { stage: 4, tag: 'Business Value & ROI', say: 'And financially, it pays for itself in four and a half months. Setup costs 26 lakh rupees and running costs 9 lakh a year—delivering 78.75 lakh in annual net gain and lifting patient satisfaction from 3.04 to 4.35 out of 5.',
     html: () => `<div class="sl">
-      ${who('Ashish', 'Business value')}
+      ${stageKick(5, 'Business Value & ROI')}
       <h2 class="hh rv" ${rv(.1)}>Costs ₹26 lakh.<br><em>Pays back in 4.5 months.</em></h2>
       <div class="mts" style="--n:4">
-        ${mt('Net gain every year', '₹9L running cost', '₹78.75L', .25)}
-        ${mt('Patient satisfaction', '3.04 / 5', '4.35', .4, ' / 5')}
-        ${mt('Pharmacy sales kept', '83.1%', '94.5%', .55)}
-        ${mt('Slowest 1 in 10 visits', '150 min', '80', .7, ' min')}
+        ${mt('Annual net gain', '₹9L/yr running cost', '₹78.75L', .2)}
+        ${mt('Patient satisfaction', '3.04 / 5', '4.35', .35, ' / 5')}
+        ${mt('Pharmacy capture', '83.1%', '94.5%', .5)}
+        ${mt('Slowest 1 in 10 visits', '150 min', '80', .65, ' min')}
       </div>
     </div>` },
-  { stage: 4, tag: 'Close', say: 'Raghavan and Divya are back home in under an hour. Medicines in hand, instructions in Tamil & Hindi, zero repeat lines. Same doctors, same paper pad. We just fixed the relay. Thank you. We are happy to take questions.',
-    html: () => `<div class="sl center">
-      <div class="kick rv">OPD 2030 · CareFlow</div>
-      <h1 class="mega rv" ${rv(.1)}>Home in <em>under an hour.</em></h1>
-      <p class="sub rv" ${rv(.3)}>Same doctors. Same paper pad. We fixed the relay.</p>
-      <div class="team rv" ${rv(.5)}>${STAGES.map(s => `<span style="--c:${s.color}">${s.who}</span>`).join('')}</div>
-      <p class="sub rv" ${rv(.7)} style="margin-top:2vh">Thank you. Questions?</p>
+
+  /* ---------------- 14. CLOSE ---------------- */
+  { stage: 4, tag: 'Closing', say: 'Raghavan and Divya are back home in under an hour—medicines in hand, instructions in Tamil and Hindi, and zero repeat lines. Same doctors, same paper pad—we just gave patients their time back. Thank you, we are happy to take questions.',
+    html: () => `<div class="sl">
+      <div class="story-grid">
+        <div class="story-copy">
+          <div class="kick rv">OPD 2030 · CareFlow</div>
+          <h1 class="mega rv" ${rv(.1)} style="font-size:clamp(32px,5vw,76px)">Home in <em>under an hour.</em></h1>
+          <p class="sub rv" ${rv(.25)}>Medicines in hand. Instructions in Tamil &amp; Hindi. Zero repeat lines.</p>
+          <p class="sub rv" ${rv(.4)}><b>Same doctors. Same paper pad. Time given back to every patient.</b></p>
+          <p class="sub rv" ${rv(.55)} style="margin-top:1vh;color:var(--tl);font-weight:700">Thank you. Questions?</p>
+        </div>
+        ${photo('home_calm.jpg', 'Back home in under an hour—calm, clear, and cared for')}
+      </div>
     </div>` }
 ];
 
@@ -2634,10 +2767,10 @@ function renderDeck() {
   $('#deck').innerHTML = `
     <div class="dk-top">
       <div class="dk-brand">OPD 2030 · <b>CareFlow</b></div>
-      <div class="dk-stages">${STAGES.map((s, i) => `<button class="dk-st ${i === sg ? 'on' : sg > i ? 'past' : ''}" style="--c:${s.color}" data-stage="${i}"><b>${i + 1}</b><span>${s.who}</span></button>`).join('')}</div>
+      <div class="dk-stages"><button class="dk-st ${sg === -1 ? 'on' : 'past'}" style="--c:#0F766E" data-stage="-1"><b>★</b><span>Intro</span></button>${STAGES.map((s, i) => `<button class="dk-st ${i === sg ? 'on' : sg > i ? 'past' : ''}" style="--c:${s.color}" data-stage="${i}"><b>${i + 1}</b><span>${s.name}</span></button>`).join('')}</div>
       <div class="dock">${dockHTML()}</div>
     </div>
-    <div class="dk-body">${sl.html()}<div class="dk-notes ${notesOn ? 'show' : ''}"><small>Say · ${STAGES[sg].who}</small>${sl.say}</div></div>
+    <div class="dk-body">${sl.html()}<div class="dk-notes ${notesOn ? 'show' : ''}"><small>Speaking Cue · ${sg === -1 ? 'Introduction' : 'Stage ' + (sg + 1) + ' (' + STAGES[sg].name + ')'}</small>${sl.say}</div></div>
     <div class="dk-bot">
       <span>${sl.tag}</span>
       <div class="dk-dots">${same.map(x => `<i class="${x[1] === slideIdx ? 'on' : x[1] < slideIdx ? 'p' : ''}"></i>`).join('')}</div>
@@ -2654,7 +2787,7 @@ function setView(mode) {
   stopAuto();
   if (V.view === 'present') {
     const sg = SLIDES[slideIdx].stage;
-    if (STEP_STAGE[S.step] !== sg || S.step === 0) { S.step = STAGES[sg].demo; if (STAGES[sg].persona) { if (!S.persona) S.persona = {}; S.persona[S.step] = STAGES[sg].persona; } }
+    if (sg < 0) { S.step = 0; } else if (STEP_STAGE[S.step] !== sg || S.step === 0) { S.step = STAGES[sg].demo; if (STAGES[sg].persona) { if (!S.persona) S.persona = {}; S.persona[S.step] = STAGES[sg].persona; } }
   } else if (mode === 'present') {
     const sg = STEP_STAGE[S.step];
     if (SLIDES[slideIdx].stage !== sg) slideIdx = firstSlideOf(sg);
@@ -2668,16 +2801,57 @@ function goSlide(i) {
   render();
 }
 
+/* Arrival analytics and recovery — local synthetic demo, not live APIs */
+function ecModel(rate,cycle,c){const a=rate*cycle/60;if(c<=a)return 0;let term=1,sum=1;for(let i=1;i<c;i++){term*=a/i;sum+=term;}term*=a/c;const b=term/(1-a/c);return 100*(1-b/(sum+b)*Math.exp(-(c/cycle-rate/60)*1.25));}
+function capacityMetrics(){const x=S.cap;let need=1;while(need<30&&ecModel(x.rate,8,need)<95)need++;const a=x.pattern==='aligned'?Array.from({length:20},(_,i)=>i*6):[0,2,6,15,22,30,30,30,31,32,34,45,45,51,62,67,78,86,96,110];let st=Array(x.staff).fill(0),wc=Array(x.chairs).fill(0);const waits=a.map(t=>{let i=st.indexOf(Math.min(...st)),j=wc.indexOf(Math.min(...wc)),start=Math.max(t,st[i],wc[j]);st[i]=start+8;wc[j]=start+x.hold;return start-t+.75;});return {need,ec:ecModel(x.rate,8,x.staff),sl:waits.filter(w=>w<=2).length*5,avg:waits.reduce((a,b)=>a+b,0)/20,waits,capacity:Math.floor(Math.min(x.staff*120/8,x.chairs*120/x.hold))};}
+function dispatchNow(){if(!S.wheelchair)return;const pool=[{id:'C03',eta:45},{id:'C04',eta:90}];S.dispatch=pool.find(r=>!S.rejected.includes(r.id))||null;}
+function arrivalScan(){if(!S.qrScanned){S.qrScanned=true;dispatchNow();}render();}
+function arrivalPhase(){return S.handover?4:S.escort?3:S.pickup?2:S.qrScanned?1:0;}
+function step4Admin(){
+ const op=arrivalPhase(), base=slotMinutes(S.slot)-25, at=slotMinutes(S.slot)-(S.wheelchair?25:15), selected=S.arrivalSelected||'A-14', backup=S.rejected.includes('C03'), phase=['Awaiting arrival','Checked in','Patient received','Escorting','OPD handover'];
+ const rows=[['A-12','Patient A',base-10,'Ortho','C01','W01','Completed'],['A-13','Patient B',base-5,'Cardiology','C02','W02','Escorting'],['A-14','Raghavan S.',at,'Gen. Med.',S.wheelchair?(S.dispatch?.id||(!S.qrScanned?'C03':'—')):'—',S.wheelchair?'W03':'—',phase[op]],['A-15','Patient D',base+5,'Neurology','C01','W04','Preparing'],['A-16','Patient E',base+10,'Ortho','—','—','Reserved']];
+ const r=rows.find(x=>x[0]===selected)||rows[2], main=r[0]==='A-14', actual=x=>x[0]==='A-14'?(op?fmtTime(at):'—'):['A-12','A-13'].includes(x[0])?fmtTime(x[2]):'—';
+ const detail=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;const t=doctorTimes();
+ const staff=[['C01','Preparing','A-15'],['C02','Escorting','A-13'],['C03',backup?'Unavailable':!S.wheelchair?'Available':op===4?(S.staffReturned?'Available':'Returning'):op>=2?'Assisting':op===1?'Receiving':'Ready at Gate 1',backup?'Allocation withdrawn':S.wheelchair?'A-14':'Gate 1'],['C04',backup?(op===4?(S.staffReturned?'Available':'Returning'):op>=2?'Assisting':'Receiving'):'Standby',backup?'A-14':'Gate 1 · backup']];
+ desk('Gate & Queue Admin','Gate 1 · Assisted Care · Live operations',`
+ <div class="muted">${fmtTime(at+[-1,0,1,2,6][op])} · Morning shift · Simulated</div>
+ <div class="kpi four">${[[8+(S.wheelchair&&op>0?1:0),'Assisted arrivals'],[S.wheelchair&&op===1?1:0,'Awaiting pickup'],[1+(S.wheelchair&&(op===2||op===3)?1:0),'In assistance'],['2 min','Pickup target']].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join('')}</div>
+ <h3 style="margin:0">Live assisted arrival queue</h3><div style="overflow-x:auto"><table><thead><tr><th>Patient / Token</th><th>Scheduled</th><th>Actual</th><th>OPD</th><th>Status</th></tr></thead><tbody>${rows.map(x=>`<tr style="${x[0]===selected?'background:var(--teal-l)':''}"><td><button class="gate-token" data-arrival-patient="${x[0]}">${x[0]}</button><div class="muted">${x[1]}</div></td><td>${fmtTime(x[2])}</td><td>${actual(x)}</td><td>${x[3]}</td><td><span class="pill ${['Completed','OPD handover','Patient received'].includes(x[6])?'g':'s'}">${x[0]==='A-14'&&!S.wheelchair?'Gate 2 · ':''}${x[6]}</span></td></tr>`).join('')}</tbody></table></div>
+ <h3 style="margin:0">Concierge availability</h3><div class="grid2">${staff.map(x=>`<div class="card"><h4>${x[0]} <span class="pill ${x[1]==='Unavailable'?'a':'t'}">${x[1]}</span></h4><div class="muted">${x[2]}</div></div>`).join('')}</div>
+ <h3 style="margin:0">Wheelchair inventory</h3><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${Array.from({length:8},(_,i)=>{let st=i<2?'In use':i===2?(S.chairReturned||!S.wheelchair?'Available':op>=2?'In use':'Ready'):i===3?'Reserved':i>5?'Standby':'Available';return `<div class="vt"><b>♿ W0${i+1}</b><small>${st}</small></div>`}).join('')}</div><div class="muted">Wheelchairs remain allocated until return is confirmed.</div>
+ <h3 style="margin:0">Selected patient — ${r[0]}</h3><div class="vp-details"><b>${r[1]}${main?', 72 years':''}</b>${detail('Scheduled arrival',fmtTime(r[2]))}${detail('Actual arrival',actual(r))}${detail('Assigned concierge',r[4])}${detail('Assigned wheelchair',r[5])}${detail('Destination',main?'Block A · Second Floor':r[3]+' OPD')}${detail('Operational status',r[6])}${main?`<hr>${detail('Estimated pickup',!S.wheelchair?'Not required':op===0?'Ready':op===1?(S.dispatch?S.dispatch.eta+' seconds':'Awaiting assistance'):'Received')}`:''}</div>
+ ${main?`<div class="card"><h4>Arrival progress</h4>${['QR check-in','Patient received & identity verified','Escort to OPD','OPD lounge handover'].map((x,i)=>`<div style="padding:5px 0">${op>i?'✓':op===i?'●':'○'} ${x}</div>`).join('')}${op<4?`<button class="btn" id="arrivalAdvance" ${op===1&&S.wheelchair&&!S.dispatch?'disabled':''}>${!S.wheelchair&&op===1?'Confirm OPD arrival':['Confirm QR check-in','Confirm patient received','Begin escort','Confirm OPD handover'][op]}</button>${S.wheelchair&&op===1&&!backup?'<button class="btn ghost sm" id="arrivalException">Report concierge unavailable</button>':''}`:`<div class="ok">OPD handover completed</div>${S.wheelchair?`<p class="muted">Concierge ${S.staffReturned?'available at Gate 1':'returning to Gate 1'}. Wheelchair ${S.chairReturned?'returned':'remains allocated to patient'}.</p><div class="chips"><button class="btn ghost sm" id="staffReturn" ${S.staffReturned?'disabled':''}>Confirm concierge return</button><button class="btn ghost sm" id="chairReturn" ${S.chairReturned?'disabled':''}>Confirm wheelchair return</button></div>`:''}`}${backup&&op<2?'<div class="note">Backup C04 allocated · revised pickup estimate 90 seconds.</div>':''}</div>`:''}
+ <div class="card"><h4>Doctor Availability</h4><label>Simulated roster event <select id="docDelay"><option value="0" ${!S.doctorDelay?'selected':''}>On schedule</option><option value="30" ${S.doctorDelay===30?'selected':''}>Procedure overrun · 30 min</option><option value="60" ${S.doctorDelay===60?'selected':''}>Procedure overrun · 60 min</option></select></label><table><tr><th>Doctor</th><th>Next appointment</th><th>Status</th></tr><tr><td>Dr. Arvind Menon</td><td>${t.original}${S.doctorDelay?' (est.)':''}</td><td>${S.doctorDelay?S.doctorDelay+'m delay':'On schedule'}</td></tr><tr><td>Dr. Meera Rao</td><td>${t.alternative}</td><td>${S.doctorChoice==='switch'?'Reserved for A-14':'Available (demo)'}</td></tr></table>${S.doctorDelay?`<div class="vp-details">${detail('Affected patient','A-14')}${detail('Potential time saved',t.saved+' min')}${detail('Patient notification',S.qrScanned?'Shown on patient phone':'Pending check-in')}${detail('Patient preference',S.doctorChoice==='switch'?'Switch doctor':S.doctorChoice==='wait'?'Wait for original doctor':'Awaiting patient choice')}</div>`:''}</div>
+ <div class="chips"><button class="btn ghost" data-persona="patient">View patient phone</button><button class="btn ghost" id="arrivalReset">Reset arrival scenario</button></div>`);
+ document.querySelectorAll('[data-arrival-patient]').forEach(b=>b.onclick=()=>{S.arrivalSelected=b.dataset.arrivalPatient;render();});
+ if($('#arrivalAdvance'))$('#arrivalAdvance').onclick=()=>{if(op===0){arrivalScan();return;}if(!S.wheelchair||op===3)S.handover=true;else if(op===1)S.pickup=true;else if(op===2)S.escort=true;render();};
+ if($('#arrivalException'))$('#arrivalException').onclick=()=>{S.rejected.push('C03');dispatchNow();render();};
+ if($('#staffReturn'))$('#staffReturn').onclick=()=>{S.staffReturned=true;render();};if($('#chairReturn'))$('#chairReturn').onclick=()=>{S.chairReturned=true;render();};
+ $('#arrivalReset').onclick=()=>{Object.assign(S,{qrScanned:false,dispatch:null,rejected:[],pickup:false,escort:false,handover:false,staffReturned:false,chairReturned:false,doctorDelay:0,doctorChoice:null,arrivalSelected:'A-14'});render();};
+}
+
+function arrivalSlot(){return fmtTime(slotMinutes(S.slot)-(S.wheelchair?25:15));}
+function fmtTime(n){return `${Math.floor(n/60)%12||12}:${String(n%60).padStart(2,'0')} ${n>=720?'PM':'AM'}`;}
+function doctorTimes(){const m=/^(\d+):(\d+) (AM|PM)$/.exec(S.slot);const base=m?(+m[1]%12+(m[3]==='PM'?12:0))*60+ +m[2]:615;return {original:fmtTime(base+S.doctorDelay),alternative:fmtTime(base+10),saved:Math.max(0,S.doctorDelay-10)};}
+function analyticsPanel(){const x=S.cap,m=capacityMetrics();return `<div class="card indigo"><h4>Capacity intelligence <span class="pill i">Calculated demo</span></h4><p class="muted">Synthetic inputs · Erlang-C assumes stationary arrivals and sufficient chairs. DES sample: 20 assisted arrivals, fixed 8-minute cycle, 45s travel. Not a live forecast.</p><div class="grid2">${[['rate','Forecast assisted / hour',5,40],['staff','Active concierges',1,10],['chairs','Wheelchairs',1,20],['hold','Chair occupancy (min)',10,90]].map(([k,l,min,max])=>`<label>${l}: <b>${x[k]}</b><input style="width:100%" type="range" min="${min}" max="${max}" value="${x[k]}" data-cap="${k}"></label>`).join('')}</div><label>DES arrival pattern <select id="capPattern"><option value="cluster" ${x.pattern==='cluster'?'selected':''}>Clustered</option><option value="aligned" ${x.pattern==='aligned'?'selected':''}>Aligned slots</option></select></label><div class="kpi"><div><strong>${m.need}</strong>Required staff</div><div><strong>${m.ec.toFixed(1)}%</strong>Erlang-C ≤2m</div><div><strong>${m.sl}%</strong>DES ≤2m</div></div><p>DES mean pickup: <b>${m.avg.toFixed(2)} min</b> · aggregate throughput estimate: ${m.capacity}/2h (not guaranteed booking slots).</p><div class="muted">${m.need>x.staff?'Capacity gap: '+(m.need-x.staff)+' staff. Evaluate standby / supervisor approval.':'Staff estimate meets target; check equipment and downstream queues separately.'}</div><button class="btn sm ghost" id="capRefresh">Simulate next 15-min forecast</button><p class="muted">Daily DES → approved calendar · booking overlap check → Visit Pass · rolling Erlang-C → readiness · QR → dispatch · feedback → replan. Production services proposed, not connected.</p></div>`;}
+function arrivalComplete(){return S.qrScanned&&S.handover&&(!S.doctorDelay||!!S.doctorChoice);}
+function patientArrivalPanel(){const op=arrivalPhase();return `<div class="vp-gate" style="text-align:center;padding:18px"><div style="font-size:32px">${op===4?'✓':op>=2?'↗':S.wheelchair?'♿':'↗'}</div><b>${op===4?'You have arrived at your OPD':!S.wheelchair?'Proceed to your OPD lounge':op===3?'You are being escorted to your OPD':op===2?'Your attendant has received you':S.dispatch?'Your attendant is on the way':'Assistance is being arranged'}</b>${S.wheelchair&&op===1&&S.dispatch?`<small>Estimated pickup time</small><div style="font-size:24px;font-weight:800">${S.dispatch.eta} seconds</div>`:S.wheelchair&&op===3?'<small>Estimated travel time · 4 minutes</small>':''}<p>${op===4?'Please make yourself comfortable. We will notify you when your doctor is ready.':!S.wheelchair?'Follow the directions to Block A, Second Floor.':op===1?'Please wait at the assisted drop-off point. Our team will receive you shortly.':'Your attendant will guide you to the General Medicine OPD lounge.'}</p>${!S.wheelchair&&!S.handover?'<button class="btn sm" id="selfOPD">I have reached the OPD lounge</button>':''}</div>`;}
+
+function patientRecoveryPanel(){const t=doctorTimes();return S.doctorDelay?`<div class="card amber"><h4>Appointment update</h4><p>Dr. Arvind Menon is attending an urgent procedure. We apologise for the delay.</p><p>Original appointment: ${S.slot}<br>Estimated revised time: <b>${t.original}</b> (+${S.doctorDelay} min)</p><p>Alternatively, Dr. Meera Rao (General Medicine) is expected to be available at <b>${t.alternative}</b>. You could save about ${t.saved} minutes.</p><div class="chips"><button class="btn sm ${S.doctorChoice==='wait'?'':'ghost'}" data-doc-choice="wait">Wait for Dr. Arvind</button><button class="btn sm ${S.doctorChoice==='switch'?'':'ghost'}" data-doc-choice="switch">Choose Dr. Meera</button></div><p class="muted">${S.doctorChoice==='switch'?'Your choice: Dr. Meera Rao · '+t.alternative:S.doctorChoice==='wait'?'Your original doctor is retained.':'Please choose your preference.'} Times are estimates and may change.</p></div>`:'<div class="card green"><h4>Doctor on schedule</h4>Dr. Arvind Menon · '+S.slot+'</div>';}
+function recoveryPanel(){const t=doctorTimes();return `<div class="card indigo"><h4>Service Recovery Agent</h4><label>Simulated roster event <select id="docDelay"><option value="0" ${!S.doctorDelay?'selected':''}>On schedule</option><option value="30" ${S.doctorDelay===30?'selected':''}>Urgent procedure · 30 min delay</option><option value="60" ${S.doctorDelay===60?'selected':''}>Procedure overrun · 60 min delay</option></select></label><p>${S.doctorDelay?'[estimate] Original '+t.original+' · eligible covering doctor '+t.alternative+' · potential saving '+t.saved+' min.':'Roster on schedule.'}</p><p class="muted">${S.doctorChoice?'Patient choice received: '+S.doctorChoice:'Await patient choice in Demo View; no automatic switch.'} Synthetic roster; suitability and reservation require clinical and operational validation in production.</p></div>`;}
+function dispatchPanel(){return `<div class="card indigo"><h4>Concierge Dispatch Agent</h4><p>${!S.wheelchair?'Gate 2 · independent arrival':S.dispatch?`Assigned ${S.dispatch.id} · wheelchair W03 · pickup ETA ${S.dispatch.eta}s`:'No feasible assignment; escalate to welcome desk.'}</p><p class="muted">Goal ≤120s · reserve → dispatch → verify → replan.</p>${S.wheelchair&&S.dispatch&&!S.pickup?'<div class="chips"><button class="btn sm" id="pickupYes">Confirm staff pickup &amp; identity</button><button class="btn ghost sm" id="pickupNo">Staff declines → replan</button></div>':''}${S.pickup&&!S.handover?'<p>Pickup confirmed; escort to OPD lounge.</p>':''}${(!S.wheelchair||S.pickup)&&!S.handover?'<button class="btn sm" id="handoverYes">Confirm OPD lounge handover</button>':''}${S.handover?'<div class="ok">OPD handover confirmed. Release concierge after return; track wheelchair separately.</div>':''}<p class="muted">${S.rejected.length?'Rejected: '+S.rejected.join(', '):''}</p></div>`;}
+function enhanceArrival(){if(V.view==='agent'&&(S.step===3||S.step===4))return;const root=$('#stage');if(!root)return;const agent=V.view==='agent';const target=root.querySelector('.ag')||root.querySelector('.phone .body')||root.querySelector('.desk .pad');if(!target)return;let extra='';if(S.step===3&&agent)extra=analyticsPanel();if(S.step===4&&agent){extra=analyticsPanel()+(!S.qrScanned?'<button class="btn sm" id="agentScan">Simulate QR scan</button>':dispatchPanel()+recoveryPanel());}if(extra){const el=document.createElement('section');el.style.cssText='display:flex;flex-direction:column;gap:10px;flex:none';el.innerHTML=extra;target.prepend(el);}root.querySelectorAll('[data-cap]').forEach(b=>b.onchange=()=>{S.cap[b.dataset.cap]=+b.value;render();});if($('#capPattern'))$('#capPattern').onchange=e=>{S.cap.pattern=e.target.value;render();};if($('#capRefresh'))$('#capRefresh').onclick=()=>{S.cap.rate=Math.min(40,S.cap.rate+3);render();};if($('#agentScan'))$('#agentScan').onclick=()=>{S.qrScanned=true;dispatchNow();render();};if($('#pickupYes'))$('#pickupYes').onclick=()=>{S.pickup=true;S.escort=true;render();};if($('#pickupNo'))$('#pickupNo').onclick=()=>{S.rejected.push(S.dispatch.id);S.dispatch=null;dispatchNow();render();};if($('#handoverYes'))$('#handoverYes').onclick=()=>{S.handover=true;render();};if($('#selfOPD'))$('#selfOPD').onclick=()=>{S.handover=true;render();};if($('#docDelay'))$('#docDelay').onchange=e=>{S.doctorDelay=+e.target.value;S.doctorChoice=null;render();};root.querySelectorAll('[data-doc-choice]').forEach(b=>b.onclick=()=>{S.doctorChoice=b.dataset.docChoice;render();});}
+function syncCoveringDoctor(){if(S.doctorChoice!=='switch'||S.step<5||S.step>9)return;const walker=document.createTreeWalker($('#stage'),NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;n.nodeValue=n.nodeValue.replace(/Dr\. Arvind Menon|Dr\. Arvind/g,'Dr. Meera Rao');}document.querySelectorAll('#personaBar button').forEach(b=>{b.textContent=b.textContent.replace(/Dr\. Arvind/g,'Dr. Meera Rao');});}
 function render() {
   document.body.dataset.view = V.view;
-  document.body.classList.toggle("way-available", S.step>=3);
+  document.body.classList.toggle('way-available', S.step >= 3);
   location.hash = V.view + '/' + (V.view === 'present' ? slideIdx : S.step);
   $('#dockH').innerHTML = dockHTML();
 
   if (V.view === 'present') { renderDeck(); return; }
 
   $('#stepsNav').innerHTML = STEPS.map((s, i) =>
-    `<button class="${i === S.step ? 'on' : i < S.step ? 'done' : ''}" data-i="${i}" style="--c:${STAGES[STEP_STAGE[i]].color}" title="${STAGES[STEP_STAGE[i]].who}"><span class="od"></span>${s.name}</button>`).join('');
+    `<button class="${i === S.step ? 'on' : i < S.step ? 'done' : ''}" data-i="${i}" style="--c:${STAGES[STEP_STAGE[i]].color}" title="Stage ${STEP_STAGE[i] + 1}: ${STAGES[STEP_STAGE[i]].name}"><span class="od"></span>${s.name}</button>`).join('');
   document.querySelectorAll('#stepsNav button').forEach(b => b.onclick = () => { S.step = +b.dataset.i; render(); });
   $('#progbar').style.width = (S.step / (STEPS.length - 1) * 100) + '%';
   const act = document.querySelector('#stepsNav .on');
@@ -2686,9 +2860,10 @@ function render() {
   if ($('#personaBar')) $('#personaBar').innerHTML = personaBarHTML();
   if (V.view === 'agent') renderAgentView();
   else renderPersonaDemo();
+  enhanceArrival(); syncCoveringDoctor();
 
   $('#backBtn').disabled = S.step === 0;
-  $('#nextBtn').textContent = S.step === STEPS.length - 1 ? 'Restart ↺' : 'Next step →';
+  $('#nextBtn').textContent = S.step === STEPS.length - 1 ? 'Restart ↺' : S.step === 4 && !arrivalComplete() ? 'Preview next step →' : 'Next step →';
 }
 
 // Auto-Play (demo)
@@ -2700,7 +2875,7 @@ function stopAuto() {
 }
 function runAutoStep() {
   if (S.step === 1) { S.chat = 3; S.typing = false; }
-  if (S.step === 4) { S.qrScanned = true; S.triageLogged = true; }
+  if (S.step === 4) { S.qrScanned = true; dispatchNow(); S.pickup=!!S.dispatch; S.handover=true; }
   if (S.step === 6) { S.padCaptured = true; S.genericSwap = true; S.medGemma8mg = true; S.hprSigned = true; }
   if (S.step === 7) { S.optionalLab = true; S.labResult = 'positive'; S.idspSubmitted = true; S.postLabApproved = true; }
   if (S.step === 8) { S.paid = true; }
@@ -2719,21 +2894,22 @@ $('#autoBtn').onclick = () => {
     runAutoStep();
   }, 4000);
 };
-$('#resetBtn').onclick = () => { stopAuto(); S = createInitialState(); lastWayRoute="gate"; render(); };
+$('#resetBtn').onclick = () => { stopAuto(); S = createInitialState(); lastWayRoute = 'gate'; render(); };
 $('#lgChk').onchange = e => { document.body.classList.toggle('large', e.target.checked); };
 $('#langSel').onchange = e => { S.lang = e.target.value; render(); };
 $('#backBtn').onclick = () => { stopAuto(); if (S.step > 0) { S.step--; render(); } };
 $('#nextBtn').onclick = () => {
   stopAuto();
+  // Global navigation is for demo review, not clinical or operational completion.
   if (S.step === STEPS.length - 1) S = createInitialState(); else S.step++;
   render();
 };
 
 // Clicks: dock, deck stage chips, demo buttons
-$('#wayClose').onclick=()=>$('#wayDialog').close();
-$('#wayDialog').addEventListener('click',e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close();}});
+$('#wayClose').onclick = () => $('#wayDialog').close();
+$('#wayDialog').addEventListener('click', e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); } });
 document.addEventListener('click', e => {
-  if(e.target.closest('[data-open-way]')){openWayfinding();return;}
+  if (e.target.closest('[data-open-way]')) { openWayfinding(); return; }
   const m = e.target.closest('[data-mode]'); if (m) { setView(m.dataset.mode); return; }
   const g = e.target.closest('[data-stage]'); if (g) { goSlide(firstSlideOf(+g.dataset.stage)); return; }
   const dp = e.target.closest('[data-persona]'); if (dp) { setPersona(S.step, dp.dataset.persona); return; }
@@ -2744,7 +2920,7 @@ document.addEventListener('click', e => {
 
 // Keyboard
 document.addEventListener('keydown', e => {
-  if ($('#wayDialog').open) return;
+  if ($('#wayDialog') && $('#wayDialog').open) return;
   if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase();
   if (k === 'p') return setView('present');
@@ -2757,6 +2933,7 @@ document.addEventListener('keydown', e => {
     else if (['arrowleft', 'pageup', 'backspace'].includes(k)) { e.preventDefault(); goSlide(slideIdx - 1); }
     else if (k === 'home') goSlide(0);
     else if (k === 'end') goSlide(SLIDES.length - 1);
+    else if (k === '0') goSlide(0);
     else if (/^[1-5]$/.test(k)) goSlide(firstSlideOf(+k - 1));
   } else {
     if (k === 'arrowright' && S.step < STEPS.length - 1) { stopAuto(); S.step++; render(); }
@@ -2774,5 +2951,6 @@ document.addEventListener('keydown', e => {
 })();
 render();
 </script>
-</body>
-</html>
+
+
+</body></html>
