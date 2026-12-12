@@ -290,7 +290,7 @@ def build_deck():
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     blank = prs.slide_layouts[6]
-    TOTAL = 22
+    TOTAL = 23
 
     # =========================================================================
     # SLIDE 1: HERO
@@ -1073,6 +1073,34 @@ def build_deck():
         "Pharmacy API · Redis Streams · WhatsApp Cloud API · Gemini 4 Flash (Local-Language Care Plan) · Deterministic Escalation Rules · Pilot Validation",
         "Appendix A5: Stage 5 Pharmacy & Follow-Up Agent showing patient choice (Pick up vs Buy outside) and Day-3 nurse escalation."
     )
+
+    # =========================================================================
+    # SLIDE 23: APPENDIX A6 — K-MEANS (k=3) & PROCESS MINING ANALYTICS PROOF
+    # =========================================================================
+    s = prs.slides.add_slide(blank)
+    set_bg(s)
+    add_header(s, "Appendix A6", "Quantitative Proof · K-Means (k = 3) & Process Mining (n = 1,000 Visits)", C_TEAL_L, C_TEAL)
+    add_title_two_tone(s, 0.6, 0.74, 12.1, 0.62, "24.8% High-Friction Senior visits drive 67% non-clinical cabin drag.", "", accent=C_TEAL, size=23)
+
+    chart_path = os.path.join(IMG_DIR, "stage4_kmeans_chart.jpg")
+    add_rect(s, 0.6, 1.44, 12.133, 4.72, fill=C_WHITE, line=C_LINE, line_pt=1.1, radius=True)
+    if os.path.exists(chart_path):
+        with Image.open(chart_path) as im:
+            iw, ih = im.size
+        ratio = iw / ih
+        max_w, max_h = 11.85, 4.50
+        if ratio > max_w / max_h:
+            pw, ph = max_w, max_w / ratio
+        else:
+            ph, pw = max_h, max_h * ratio
+        s.shapes.add_picture(chart_path, Inches(0.6 + (12.133 - pw) / 2), Inches(1.44 + (4.72 - ph) / 2), width=Inches(pw), height=Inches(ph))
+
+    add_rect(s, 0.6, 6.26, 12.133, 0.56, fill=C_TEAL_BG, line=C_TEAL_L, line_pt=1.0, radius=True)
+    add_tb(s, 0.82, 6.34, 11.7, 0.38,
+           "📊  Quick Follow-up: 33.4% (5.8m)   ·   Standard Consult: 41.8% (10.4m)   ·   High-Friction Senior/Complex: 24.8% (14.5m, 75% senior)   →   Target saves 3.7m/visit (~30.6 hrs/day at 500 OPD/day).",
+           size=9.5, bold=True, color=C_TEAL, align=PP_ALIGN.CENTER)
+    add_footer(s, "Reproducible Python script included: stage4_opd_kmeans_analysis.py (scikit-learn StandardScaler + KMeans k=3, random_state=42).", 23, TOTAL)
+    add_notes(s, "Appendix A6: K-Means (k=3) & Process Mining visual proof on n=1,000 Indian OPD visits from stage4_opd_kmeans_analysis.py.")
 
     prs.save(OUT_PATH)
     print(f"Successfully generated {OUT_PATH} ({len(prs.slides)} slides)")
