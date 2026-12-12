@@ -342,10 +342,14 @@ def build_deck():
     ]
     sx = 1.15
     for label, fg, bg in stages:
-        add_pill(s, sx, 5.25, 2.1, 0.44, label, bg=bg, fg=fg, size=11, bold=True)
+        add_pill(s, sx, 4.92, 2.1, 0.42, label, bg=bg, fg=fg, size=11, bold=True)
         sx += 2.23
 
-    add_cta(s, 4.95, 6.02, 3.43, 0.46, "▶  Open Interactive Web Demo & Agent View", LIVE_URL, bg=C_TEAL)
+    add_tb(s, 0.8, 5.52, 11.733, 0.38,
+           "Presented by:  Dhanashree Awhad  ·  Sandhya M  ·  Jahnavi Manjunath  ·  Vignesh Thanulingam  ·  Ashish Mokadam",
+           size=12.5, bold=True, color=C_INK, align=PP_ALIGN.CENTER)
+
+    add_cta(s, 4.95, 6.08, 3.43, 0.44, "▶  Open Interactive Web Demo & Agent View", LIVE_URL, bg=C_TEAL)
     add_footer(s, "Basis: OPD 2030 study (n = 1,000 Indian OPD visits); externally validated by Datta (IJCM 2024, Kolkata, n = 432, 98.6m wait).", 1, TOTAL)
     add_notes(s, "Speaker 1 (Dhanashree): Good afternoon, everyone. Let me start with a simple question: why does a patient spend nearly 90 minutes waiting in a hospital for just 4 minutes with a doctor? That is the problem we are solving with OPD 2030 — CareFlow, an Agentic AI experience that gives patients their time back without forcing doctors to change how they work.")
 
