@@ -3155,6 +3155,7 @@ const SLIDES = [
       <h1 class="mega rv" ${rv(.1)}>4 minutes of care.<br><em>90 minutes of waiting.</em></h1>
       <p class="sub rv" ${rv(.25)}>CareFlow uses AI agents to give patients their time back—without changing how doctors work.</p>
       <div class="team rv" ${rv(.4)}>${STAGES.map((s, i) => `<span style="--c:${s.color}">${i + 1} · ${s.name}</span>`).join('')}</div>
+      <div class="rv" style="--d:.5s;margin-top:1.4vh;font-size:clamp(12px,1.05vw,15px);font-weight:700;color:var(--ink);letter-spacing:.01em">Presented by: Dhanashree Awhad · Sandhya M · Jahnavi Manjunath · Vignesh Thanulingam · Ashish Mokadam</div>
     </div>` },
 
   { stage: -1, tag: 'Problem & Study', src: 'Source: OPD 2030 Master Dataset (n = 1,000 OPD visits across 7 specialties); external benchmark: Datta, IJCM 2024 (n = 432).', say: 'Indian hospitals do not have a medical skill problem—every desk runs fast on its own. We analyzed 1,000 outpatient visits and found a 4-minute doctor exam stretches into 97.7 minutes because patients carry paper from counter to counter, with 1 in 4 visits being exhausting senior cases.',
